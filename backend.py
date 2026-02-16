@@ -3,27 +3,19 @@ Backend module providing GraphFoundationModel - a wrapper around LightRAG.
 """
 
 import os
-
+import asyncio
 from lightrag import LightRAG, QueryParam
 from lightrag.llm.openai import openai_complete_if_cache, openai_embed
 from lightrag.utils import EmbeddingFunc
-
-# Default model configuration
-LLM_MODEL = "gpt-5-nano"
-EMBEDDING_MODEL = "text-embedding-3-small"
-EMBEDDING_DIM = 1536
-EMBEDDING_MAX_TOKEN_SIZE = 8192
-WORKING_DIR = "./rag_storage"
-
-
-def _require_openai_api_key() -> str:
-    """Return OPENAI_API_KEY or raise a clear configuration error."""
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key:
-        raise RuntimeError(
-            "Missing OPENAI_API_KEY. Set it in your shell environment before running."
-        )
-    return api_key
+from lightrag.kg.shared_storage import initialize_pipeline_status
+from utils import _require_openai_api_key
+from configs import (
+    LLM_MODEL,
+    EMBEDDING_MODEL,
+    EMBEDDING_DIM,
+    EMBEDDING_MAX_TOKEN_SIZE,
+    WORKING_DIR,
+)
 
 
 async def gpt_5_nano_complete(
@@ -31,12 +23,12 @@ async def gpt_5_nano_complete(
     system_prompt: str | None = None,
     history_messages: list | None = None,
     **kwargs,
-    ) -> str:
+) -> str:
     """Complete a prompt using gpt-5-nano via OpenAI-compatible API."""
     if history_messages is None:
         history_messages = []
     return await openai_complete_if_cache(
-        "gpt-5-nano",
+        LLM_MODEL,
         prompt,
         system_prompt=system_prompt,
         history_messages=history_messages,
@@ -51,7 +43,7 @@ async def _llm_model_func(
     system_prompt: str | None = None,
     history_messages: list | None = None,
     **kwargs,
-    ) -> str:
+) -> str:
     """LLM model function using gpt-5-nano."""
     return await gpt_5_nano_complete(
         prompt,
@@ -82,53 +74,41 @@ class GraphFoundationModel:
     def __init__(self, working_dir: str = WORKING_DIR):
         """
         Initialize the GraphFoundationModel with LightRAG.
-
-        If ./rag_storage (or the given working_dir) already exists,
-        LightRAG will reload from the existing storage.
         """
         self._working_dir = working_dir
+        
+        if not os.path.exists(working_dir):
+            os.makedirs(working_dir)
+
         self._rag = LightRAG(
             working_dir=working_dir,
             llm_model_func=_llm_model_func,
             embedding_func=_create_embedding_func(),
-            llm_model_name=LLM_MODEL,
         )
 
-    def insert(self, text: str) -> str:
+    async def initialize(self):
         """
-        Insert text into the knowledge graph.
+        REQUIRED: Initialize the async storage layers and pipeline status.
+        Must be called before insert/query.
+        """
+        await self._rag.initialize_storages()
+        await initialize_pipeline_status()
 
-        Args:
-            text: The text to insert and index.
-
-        Returns:
-            The document ID(s) of the inserted content.
-
-        Raises:
-            Exception: On API or processing errors.
+    async def insert(self, text: str) -> str:
+        """
+        Asynchronously insert text into the knowledge graph.
         """
         try:
-            return self._rag.insert(text)
+            return await self._rag.ainsert(text)
         except Exception as e:
             raise RuntimeError(f"Insert failed: {e}") from e
 
-    def query(self, text: str, mode: str = "hybrid") -> str:
+    async def query(self, text: str, mode: str = "hybrid") -> str:
         """
-        Query the knowledge graph and generate a response.
-
-        Args:
-            text: The query text.
-            mode: Retrieval mode - "naive", "local", "global", "hybrid", "mix", or "bypass".
-                  Defaults to "hybrid".
-
-        Returns:
-            The generated response string.
-
-        Raises:
-            Exception: On API or processing errors.
+        Asynchronously query the knowledge graph.
         """
         try:
             param = QueryParam(mode=mode)
-            return self._rag.query(text, param=param)
+            return await self._rag.aquery(text, param=param)
         except Exception as e:
             raise RuntimeError(f"Query failed: {e}") from e

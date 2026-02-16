@@ -3,39 +3,34 @@ Orchestrator ("Brain") for classifying user intent into SEARCH vs UPDATE.
 """
 
 import json
-import os
 from typing import Any
 
 from openai import OpenAI
-
-
-MODEL_NAME = "gpt-5-nano"
-
-
-def _require_openai_api_key() -> str:
-    """Return OPENAI_API_KEY or raise a clear configuration error."""
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key:
-        raise RuntimeError(
-            "Missing OPENAI_API_KEY. Set it in your shell environment before running."
-        )
-    return api_key
-
+from utils import _require_openai_api_key
+from configs import LLM_MODEL
 
 def _coerce_json_object(text: str) -> dict[str, Any]:
     """
     Parse model output into a JSON object.
-
     Handles plain JSON and simple fenced markdown wrappers.
     """
     payload = text.strip()
 
+    # Remove markdown code fences if present
     if payload.startswith("```"):
-        payload = payload.strip("`")
-        if payload.startswith("json"):
-            payload = payload[4:].strip()
+        # Strip opening ```json or just ```
+        lines = payload.splitlines()
+        if lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines[-1].startswith("```"):
+            lines = lines[:-1]
+        payload = "\n".join(lines)
 
-    data = json.loads(payload)
+    try:
+        data = json.loads(payload)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"Model output was not valid JSON: {payload}") from e
+        
     if not isinstance(data, dict):
         raise ValueError("Model output was not a JSON object.")
     return data
@@ -53,22 +48,26 @@ def decide_action(user_input: str) -> dict[str, Any]:
     client = OpenAI(api_key=_require_openai_api_key())
 
     system_prompt = (
-        "You are an intent classifier for a graph-memory assistant.\n"
-        "Return ONLY valid JSON with no extra text.\n"
-        "Choose exactly one schema:\n"
-        '1) {"action": "SEARCH", "query": "refined search query"}\n'
-        '2) {"action": "UPDATE", "content": "extracted facts"}\n'
-        "Use SEARCH if the user asks for information.\n"
-        "Use UPDATE if the user provides new facts or corrections.\n"
-        "Do not include markdown code fences."
+        "You are an intent classifier for a graph-memory assistant. "
+        "Your job is to distinguish between retrieval queries and new information.\n\n"
+        "RULES:\n"
+        "1. Return ONLY a JSON object.\n"
+        "2. If the user asks a question, return: {\"action\": \"SEARCH\", \"query\": \"refined search query\"}\n"
+        "3. If the user states a fact or provides new info, return: {\"action\": \"UPDATE\", \"content\": \"extracted facts to memorize\"}\n\n"
+        "EXAMPLES:\n"
+        "User: 'Who is the CEO?' -> {\"action\": \"SEARCH\", \"query\": \"CEO of the company\"}\n"
+        "User: 'The CEO is Jane Doe.' -> {\"action\": \"UPDATE\", \"content\": \"The CEO is Jane Doe.\"}\n"
+        "User: 'Apples are red.' -> {\"action\": \"UPDATE\", \"content\": \"Apples are red.\"}"
     )
 
     response = client.chat.completions.create(
-        model=MODEL_NAME,
+        model=LLM_MODEL,
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_input},
         ],
+        # Force JSON mode to prevent parsing errors
+        response_format={"type": "json_object"} 
     )
 
     content = response.choices[0].message.content or ""
@@ -76,11 +75,22 @@ def decide_action(user_input: str) -> dict[str, Any]:
 
     action = parsed.get("action")
     if action not in {"SEARCH", "UPDATE"}:
-        raise ValueError("Invalid action returned by model. Expected SEARCH or UPDATE.")
+        raise ValueError(f"Invalid action '{action}'. Expected SEARCH or UPDATE.")
 
+    # --- Robustness Fixes ---
+    
+    # Fix 1: If model returns UPDATE but uses 'query' key, swap it to 'content'
+    if action == "UPDATE" and "content" not in parsed and "query" in parsed:
+        parsed["content"] = parsed["query"]
+        
+    # Fix 2: If model returns SEARCH but uses 'content' key, swap it to 'query'
+    if action == "SEARCH" and "query" not in parsed and "content" in parsed:
+        parsed["query"] = parsed["content"]
+
+    # Final Validation
     if action == "SEARCH" and not isinstance(parsed.get("query"), str):
-        raise ValueError("SEARCH action requires a string field: query.")
+        raise ValueError(f"SEARCH action missing 'query' string. Got: {parsed}")
     if action == "UPDATE" and not isinstance(parsed.get("content"), str):
-        raise ValueError("UPDATE action requires a string field: content.")
+        raise ValueError(f"UPDATE action missing 'content' string. Got: {parsed}")
 
     return parsed
