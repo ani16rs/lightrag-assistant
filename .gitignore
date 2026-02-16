@@ -1,0 +1,14 @@
+project_context.md
+
+# LightRAG storage (Do NOT commit this!)
+rag_storage/
+*.graphml
+
+# Environment variables (Keep API keys safe)
+.env
+
+# Python junk
+__pycache__/
+*.pyc
+venv/
+.DS_Store
