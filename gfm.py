@@ -23,7 +23,7 @@ async def gpt_5_nano_complete(
     system_prompt: str | None = None,
     history_messages: list | None = None,
     **kwargs,
-) -> str:
+    ) -> str:
     """Complete a prompt using gpt-5-nano via OpenAI-compatible API."""
     if history_messages is None:
         history_messages = []
@@ -43,7 +43,7 @@ async def _llm_model_func(
     system_prompt: str | None = None,
     history_messages: list | None = None,
     **kwargs,
-) -> str:
+    ) -> str:
     """LLM model function using gpt-5-nano."""
     return await gpt_5_nano_complete(
         prompt,

@@ -1,5 +1,5 @@
 import asyncio
-from backend import GraphFoundationModel
+from gfm import GraphFoundationModel
 from orchestrator import decide_action
 
 async def main():
