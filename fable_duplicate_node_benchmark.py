@@ -1,17 +1,20 @@
 """
 Fable-based duplicate-node benchmark for LightRAG graph optimization.
 
-This script:
-1) Resets/creates a clean working directory
-2) Inserts 3 controlled Tortoise-and-Hare variants
-3) Captures pre-optimization graph metrics
-4) Runs graph optimization
-5) Captures post-optimization metrics
-6) Writes a JSON report for baseline comparison
+Usage:
+    python fable_duplicate_node_benchmark.py --mode forced
+    python fable_duplicate_node_benchmark.py --mode natural
+
+Modes:
+    forced  - Templated fact-lines where only the alias token changes.
+              Guarantees structurally equivalent duplicate nodes.
+    natural - Short fable paragraphs with synonym variations.
+              Realistic extraction; duplicates depend on LLM output.
 """
 
 from __future__ import annotations
 
+import argparse
 import asyncio
 import json
 import os
@@ -22,6 +25,7 @@ from typing import Any
 from configs import WORKING_DIR
 from gfm import GraphFoundationModel
 from graph_optimizer import (
+    _node_neighborhood_signature,
     find_structurally_equivalent_pairs,
     load_graph,
     run_optimization,
@@ -32,39 +36,53 @@ from utils import _require_openai_api_key
 REPORT_FILENAME = "fable_duplicate_node_metrics.json"
 
 
-FABLE_VARIANTS = [
+# ---------------------------------------------------------------------------
+# Forced mode: Rumpelstiltskin with templated facts.
+# True aliases: "Little Man" = "Rumpelstiltskin", "Maiden" = "Queen"
+#
+# CRITICAL: Each variant is fully self-contained — it uses ONLY its own
+# alias for the target entity.  All *other* entity names (anchors) are
+# identical across variants so the extractor gives each alias the same
+# neighbor set.  No two variants share the alias token, preventing
+# LightRAG from merging edges onto one node and inflating its neighbors.
+# ---------------------------------------------------------------------------
+FORCED_VARIANTS: list[tuple[str, str]] = [
     (
-        "variant_a_hare_tortoise_race",
-        (
-            "Hare challenged Tortoise in Race. "
-            "Hare ran through Forest in Race. "
-            "Hare slept beside Tree during Race. "
-            "Tortoise moved steadily through Forest in Race. "
-            "Tortoise reached FinishLine in Race. "
-            "Moral says steady effort wins."
-        ),
+        "forced_little_man",
+        "Little Man spun Straw into Gold for Maiden in Castle. "
+        "Little Man made a Deal with Maiden in Castle. "
+        "Little Man demanded Baby from Maiden. "
+        "King locked Maiden in Castle.",
     ),
     (
-        "variant_b_rabbit_tortoise_race",
-        (
-            "Rabbit challenged Tortoise in Race. "
-            "Rabbit ran through Forest in Race. "
-            "Rabbit slept beside Tree during Race. "
-            "Tortoise moved steadily through Forest in Race. "
-            "Tortoise reached FinishLine in Race. "
-            "Moral says steady effort wins."
-        ),
+        "forced_rumpelstiltskin",
+        "Rumpelstiltskin spun Straw into Gold for Maiden in Castle. "
+        "Rumpelstiltskin made a Deal with Maiden in Castle. "
+        "Rumpelstiltskin demanded Baby from Maiden. "
+        "King locked Maiden in Castle.",
+    ),
+]
+
+
+# ---------------------------------------------------------------------------
+# Natural mode: Rumpelstiltskin told in prose with alias variations.
+# Each variant is self-contained and uses only ONE alias for the character.
+# Anchor entities (Maiden, King, Castle, Straw, Gold, Baby, Deal) stay fixed.
+# ---------------------------------------------------------------------------
+NATURAL_VARIANTS: list[tuple[str, str]] = [
+    (
+        "natural_a_little_man",
+        "A little man appeared in the Castle and offered to help the Maiden. "
+        "The little man spun Straw into Gold for the Maiden overnight. "
+        "The little man struck a Deal with the Maiden for her firstborn Baby. "
+        "The King was pleased and kept the Maiden in the Castle.",
     ),
     (
-        "variant_c_hare_turtle_contest",
-        (
-            "Hare challenged Turtle in Contest. "
-            "Hare ran through Forest in Contest. "
-            "Hare slept beside Tree during Contest. "
-            "Turtle moved steadily through Forest in Contest. "
-            "Turtle reached FinishLine in Contest. "
-            "Moral says steady effort wins."
-        ),
+        "natural_b_rumpelstiltskin",
+        "Rumpelstiltskin appeared in the Castle and offered to help the Maiden. "
+        "Rumpelstiltskin spun Straw into Gold for the Maiden overnight. "
+        "Rumpelstiltskin struck a Deal with the Maiden for her firstborn Baby. "
+        "The King was pleased and kept the Maiden in the Castle.",
     ),
 ]
 
@@ -80,7 +98,6 @@ def _extract_merged_aliases_from_graph(working_dir: str) -> list[dict[str, str]]
     merged: list[dict[str, str]] = []
     for node in graph.nodes():
         aliases_raw = graph.nodes[node].get("aliases", "")
-        aliases = []
         if isinstance(aliases_raw, list):
             aliases = [str(a).strip() for a in aliases_raw if str(a).strip()]
         else:
@@ -94,6 +111,15 @@ def _extract_merged_aliases_from_graph(working_dir: str) -> list[dict[str, str]]
     return sorted(merged, key=lambda item: (item["kept_node"], item["merged_alias"]))
 
 
+def _dump_node_signatures(working_dir: str) -> None:
+    """Print each node's neighborhood signature for debugging."""
+    graph = load_graph(working_dir)
+    print("[Diagnostics] Node neighborhood signatures:")
+    for node in sorted(graph.nodes()):
+        sig = _node_neighborhood_signature(graph, str(node))
+        print(f"  {node:20s} -> {sorted(sig)}")
+
+
 def _graph_snapshot(working_dir: str) -> dict[str, Any]:
     graph = load_graph(working_dir)
     pairs = find_structurally_equivalent_pairs(graph)
@@ -105,23 +131,31 @@ def _graph_snapshot(working_dir: str) -> dict[str, Any]:
     }
 
 
-async def _seed_fable_variants(working_dir: str) -> None:
+async def _seed_variants(
+    working_dir: str, variants: list[tuple[str, str]]
+) -> None:
     rag_model = GraphFoundationModel(working_dir=working_dir)
     await rag_model.initialize()
-    for name, text in FABLE_VARIANTS:
+    for name, text in variants:
         print(f"[Seed] Inserting {name}...")
         await rag_model.insert(text)
         print(f"[Seed] Inserted {name}.")
 
 
-def _build_report(pre: dict[str, Any], post: dict[str, Any], working_dir: str) -> dict[str, Any]:
+def _build_report(
+    mode: str,
+    pre: dict[str, Any],
+    post: dict[str, Any],
+    working_dir: str,
+) -> dict[str, Any]:
     removed_nodes = pre["nodes"] - post["nodes"]
     compression_rate = (removed_nodes / pre["nodes"] * 100.0) if pre["nodes"] else 0.0
     merged_aliases = _extract_merged_aliases_from_graph(working_dir)
     return {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "mode": mode,
         "working_dir": working_dir,
-        "dataset": "The Tortoise and the Hare (3 controlled variants)",
+        "dataset": "Rumpelstiltskin",
         "metrics": {
             "nodes_before": pre["nodes"],
             "nodes_after": post["nodes"],
@@ -141,15 +175,32 @@ def _build_report(pre: dict[str, Any], post: dict[str, Any], working_dir: str) -
 
 
 async def main() -> None:
-    # LightRAG embedding/extraction path requires OPENAI_API_KEY in env.
+    parser = argparse.ArgumentParser(
+        description="Fable duplicate-node benchmark for graph optimizer."
+    )
+    parser.add_argument(
+        "--mode",
+        choices=["forced", "natural"],
+        default="forced",
+        help="forced = templated facts (guaranteed duplicates); "
+        "natural = prose fable paragraphs (realistic extraction).",
+    )
+    args = parser.parse_args()
+    mode: str = args.mode
+
     _require_openai_api_key()
 
+    variants = FORCED_VARIANTS if mode == "forced" else NATURAL_VARIANTS
+
     working_dir = WORKING_DIR
+    print(f"[Benchmark] Mode: {mode}")
     print(f"[Benchmark] Resetting working directory: {working_dir}")
     _reset_working_dir(working_dir)
 
-    print("[Benchmark] Seeding fable variants...")
-    await _seed_fable_variants(working_dir)
+    print(f"[Benchmark] Seeding {len(variants)} variant(s)...")
+    await _seed_variants(working_dir, variants)
+
+    _dump_node_signatures(working_dir)
 
     print("[Benchmark] Collecting pre-optimization metrics...")
     pre = _graph_snapshot(working_dir)
@@ -173,7 +224,7 @@ async def main() -> None:
         f"edges={post['edges']} candidates={post['num_candidate_pairs']}"
     )
 
-    report = _build_report(pre, post, working_dir)
+    report = _build_report(mode, pre, post, working_dir)
     report_path = os.path.join(working_dir, REPORT_FILENAME)
     with open(report_path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)

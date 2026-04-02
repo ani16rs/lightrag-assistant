@@ -38,20 +38,17 @@ def load_graph(working_dir: str = "./rag_storage") -> nx.Graph:
     return nx.read_graphml(path)
 
 
-def _node_neighborhood_signature(G: nx.Graph, node: str) -> frozenset[tuple[str, str]]:
+def _node_neighborhood_signature(G: nx.Graph, node: str) -> frozenset[str]:
     """
-    Build a canonical signature of a node's neighborhood: for each neighbor,
-    the edge's relationship type (keywords) so that structural equivalence
-    means same neighbors and same relationship types.
+    Build a canonical signature of a node's neighborhood: the set of
+    neighbor names.  Two nodes with the same neighbor set are structurally
+    equivalent candidates for semantic verification.
+
+    Edge keywords are intentionally excluded because LLM extraction produces
+    slightly different keyword strings for semantically identical relations,
+    making exact-match on keywords too strict to ever find real duplicates.
     """
-    sig = []
-    for neighbor in G.neighbors(node):
-        edge_data = G.edges.get((node, neighbor)) or G.edges.get((neighbor, node))
-        rel = (edge_data or {}).get(EDGE_RELATION_KEY, "")
-        # Normalize: treat missing and empty the same
-        rel_key = str(rel).strip() if rel else ""
-        sig.append((str(neighbor), rel_key))
-    return frozenset(sig)
+    return frozenset(str(n) for n in G.neighbors(node))
 
 
 def find_structurally_equivalent_pairs(G: nx.Graph) -> list[tuple[str, str]]:
@@ -67,7 +64,7 @@ def find_structurally_equivalent_pairs(G: nx.Graph) -> list[tuple[str, str]]:
         return []
 
     nodes = list(G.nodes())
-    signatures: dict[str, frozenset[tuple[str, str]]] = {}
+    signatures: dict[str, frozenset[str]] = {}
     for n in nodes:
         signatures[str(n)] = _node_neighborhood_signature(G, str(n))
 
@@ -235,6 +232,7 @@ def run_optimization(working_dir: str | None = None) -> None:
             print(f"[Graph Optimizer] LLM verification failed for ({a!r}, {b!r}): {e}")
             continue
         if not result.get("identical", False):
+            print(f"[Graph Optimizer] Skipped ({a!r}, {b!r}): not identical — {result.get('reason', 'no reason')[:80]}")
             continue
         # Decide which to keep (e.g. shorter or lexicographically first)
         keep, remove = (a, b) if len(a) <= len(b) else (b, a)

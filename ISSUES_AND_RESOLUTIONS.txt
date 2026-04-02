@@ -1,0 +1,53 @@
+Issues and resolutions (chronological order)
+===========================================
+Last updated from project work through Rumpelstiltskin benchmark + optimizer
+signature change. Re-run `fable_duplicate_node_benchmark.py` with API key
+to refresh `./rag_storage/fable_duplicate_node_metrics.json` (older files may
+still say "Tortoise and the Hare" in dataset).
+
+1. No official GPT-5-nano support in LightRAG (required custom LLM wrapper)
+   Resolution: Implemented async `gpt_5_nano_complete` / `_llm_model_func` using
+   LightRAG's `openai_complete_if_cache` with `configs.LLM_MODEL`, and passed it
+   into `LightRAG(..., llm_model_func=_llm_model_func)` in gfm.py.
+
+2. Duplicates not detected when relying on string identity alone
+   Resolution: Added graph-optimizer pipeline: load GraphML, find structurally
+   equivalent pairs, LLM `verify_semantic_equivalence`, merge via
+   `merge_nodes_and_save` (NetworkX contraction + aliases on the kept node).
+
+3. LightRAG insert appeared to succeed but produced an empty graph (no API key)
+   Resolution: Call `_require_openai_api_key()` at benchmark startup; raise a
+   clear `RuntimeError` if the graph is still empty after seeding.
+
+4. Fable-based metrics before a full dataset; controlled vs prose corpora
+   Resolution: Added `fable_duplicate_node_benchmark.py`: reset `WORKING_DIR`,
+   seed variants, snapshot before/after `run_optimization`, write
+   `fable_duplicate_node_metrics.json`. Added `--mode forced` (templated facts)
+   vs `--mode natural` (prose); report includes `"mode"`.
+
+5. Natural / loose Tortoise–Hare-style text: few or wrong merge candidates
+   (e.g. spurious pairs), or synonyms that are not the same real-world entity
+   Resolution: Documented that the optimizer needs same *neighbor set* (and for
+   a merge, the LLM must judge true identity). Hare vs Rabbit / Tortoise vs
+   Turtle are correctly rejected as different concepts. Switched the benchmark
+   corpora to Rumpelstiltskin with true aliases (e.g. Little Man vs
+   Rumpelstiltskin; Miller's Daughter vs Queen) in both forced and natural
+   modes.
+
+6. Forced mode still found zero structurally equivalent pairs
+   Cause: Structural signature originally used (neighbor, exact edge `keywords`)
+   string; the extractor assigns different keyword strings for the same template,
+   and neighbor sets could still differ across variants.
+   Resolution: `_node_neighborhood_signature` now uses the set of neighbor names
+   only (edge `keywords` excluded on purpose). See comment in
+   `graph_optimizer.py`.
+
+7. Candidates found but zero merges; hard to see why
+   Resolution: `run_optimization` prints each skipped pair with the LLM
+   reason when `identical` is false. Benchmark prints per-node neighborhood
+   signatures via `_dump_node_signatures` before optimization for debugging.
+
+8. Neighbor-only structural matching can propose false candidates (e.g. two
+   different entities that share the same neighbors)
+   Resolution: Expected; `verify_semantic_equivalence` should reject them.
+   If the corpus uses true aliases, intended pairs should pass verification.
