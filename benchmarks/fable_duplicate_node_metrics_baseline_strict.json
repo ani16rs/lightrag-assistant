@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "2026-04-01T00:49:24.098053+00:00",
+  "mode": "forced",
+  "working_dir": "./rag_storage",
+  "dataset": "Rumpelstiltskin",
+  "metrics": {
+    "nodes_before": 10,
+    "nodes_after": 10,
+    "edges_before": 10,
+    "edges_after": 10,
+    "num_candidate_pairs_before": 1,
+    "num_candidate_pairs_after": 1,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Deal",
+        "Straw"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Deal",
+        "Straw"
+      ]
+    ],
+    "merged_aliases": []
+  }
+}
