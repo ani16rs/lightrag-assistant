@@ -1,0 +1,36 @@
+{
+  "timestamp_utc": "2026-04-05T23:02:08.781329+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Rumpelstiltskin",
+  "metrics": {
+    "nodes_before": 9,
+    "nodes_after": 8,
+    "edges_before": 9,
+    "edges_after": 7,
+    "num_candidate_pairs_before": 1,
+    "num_candidate_pairs_after": 0,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 11.11
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Little Man",
+        "Rumpelstiltskin"
+      ]
+    ],
+    "candidate_pairs_after": [],
+    "merged_aliases": [
+      {
+        "kept_node": "Little Man",
+        "merged_alias": "Rumpelstiltskin"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.5,
+    "min_shared_neighbors": 2
+  }
+}

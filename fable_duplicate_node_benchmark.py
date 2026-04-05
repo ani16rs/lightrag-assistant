@@ -2,14 +2,18 @@
 Fable-based duplicate-node benchmark for LightRAG graph optimization.
 
 Usage:
-    python fable_duplicate_node_benchmark.py --mode forced
-    python fable_duplicate_node_benchmark.py --mode natural
+    python fable_duplicate_node_benchmark.py --mode forced --strategy strict
+    python fable_duplicate_node_benchmark.py --mode forced --strategy relaxed
 
 Modes:
     forced  - Templated fact-lines where only the alias token changes.
               Guarantees structurally equivalent duplicate nodes.
     natural - Short fable paragraphs with synonym variations.
               Realistic extraction; duplicates depend on LLM output.
+
+Strategies:
+    strict  - Exact neighbor-set equality (original behaviour).
+    relaxed - Jaccard similarity threshold with min-shared-neighbor guard.
 """
 
 from __future__ import annotations
@@ -25,6 +29,9 @@ from typing import Any
 from configs import WORKING_DIR
 from gfm import GraphFoundationModel
 from graph_optimizer import (
+    GRAPH_FILENAME,
+    MIN_SHARED_NEIGHBORS,
+    NEIGHBOR_JACCARD_THRESHOLD,
     _node_neighborhood_signature,
     find_structurally_equivalent_pairs,
     load_graph,
@@ -120,9 +127,20 @@ def _dump_node_signatures(working_dir: str) -> None:
         print(f"  {node:20s} -> {sorted(sig)}")
 
 
-def _graph_snapshot(working_dir: str) -> dict[str, Any]:
+def _graph_snapshot(
+    working_dir: str,
+    *,
+    strategy: str = "strict",
+    jaccard_threshold: float = NEIGHBOR_JACCARD_THRESHOLD,
+    min_shared_neighbors: int = MIN_SHARED_NEIGHBORS,
+) -> dict[str, Any]:
     graph = load_graph(working_dir)
-    pairs = find_structurally_equivalent_pairs(graph)
+    pairs = find_structurally_equivalent_pairs(
+        graph,
+        strategy=strategy,
+        jaccard_threshold=jaccard_threshold,
+        min_shared_neighbors=min_shared_neighbors,
+    )
     return {
         "nodes": graph.number_of_nodes(),
         "edges": graph.number_of_edges(),
@@ -144,16 +162,21 @@ async def _seed_variants(
 
 def _build_report(
     mode: str,
+    strategy: str,
     pre: dict[str, Any],
     post: dict[str, Any],
     working_dir: str,
+    *,
+    jaccard_threshold: float = NEIGHBOR_JACCARD_THRESHOLD,
+    min_shared_neighbors: int = MIN_SHARED_NEIGHBORS,
 ) -> dict[str, Any]:
     removed_nodes = pre["nodes"] - post["nodes"]
     compression_rate = (removed_nodes / pre["nodes"] * 100.0) if pre["nodes"] else 0.0
     merged_aliases = _extract_merged_aliases_from_graph(working_dir)
-    return {
+    report: dict[str, Any] = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "mode": mode,
+        "strategy": strategy,
         "working_dir": working_dir,
         "dataset": "Rumpelstiltskin",
         "metrics": {
@@ -172,6 +195,12 @@ def _build_report(
             "merged_aliases": merged_aliases,
         },
     }
+    if strategy == "relaxed":
+        report["relaxed_params"] = {
+            "jaccard_threshold": jaccard_threshold,
+            "min_shared_neighbors": min_shared_neighbors,
+        }
+    return report
 
 
 async def main() -> None:
@@ -185,15 +214,23 @@ async def main() -> None:
         help="forced = templated facts (guaranteed duplicates); "
         "natural = prose fable paragraphs (realistic extraction).",
     )
+    parser.add_argument(
+        "--strategy",
+        choices=["strict", "relaxed"],
+        default="strict",
+        help="strict = exact neighbor-set match (original); "
+        "relaxed = Jaccard similarity threshold.",
+    )
     args = parser.parse_args()
     mode: str = args.mode
+    strategy: str = args.strategy
 
     _require_openai_api_key()
 
     variants = FORCED_VARIANTS if mode == "forced" else NATURAL_VARIANTS
 
     working_dir = WORKING_DIR
-    print(f"[Benchmark] Mode: {mode}")
+    print(f"[Benchmark] Mode: {mode}  Strategy: {strategy}")
     print(f"[Benchmark] Resetting working directory: {working_dir}")
     _reset_working_dir(working_dir)
 
@@ -202,8 +239,13 @@ async def main() -> None:
 
     _dump_node_signatures(working_dir)
 
+    graphml_src = os.path.join(working_dir, GRAPH_FILENAME)
+    pre_graphml_tmp = os.path.join(working_dir, "_pre_optimization.graphml")
+    if os.path.exists(graphml_src):
+        shutil.copy2(graphml_src, pre_graphml_tmp)
+
     print("[Benchmark] Collecting pre-optimization metrics...")
-    pre = _graph_snapshot(working_dir)
+    pre = _graph_snapshot(working_dir, strategy=strategy)
     if pre["nodes"] == 0:
         raise RuntimeError(
             "Graph is empty after seeding. Verify OPENAI credentials and model access, "
@@ -215,20 +257,44 @@ async def main() -> None:
     )
 
     print("[Benchmark] Running optimizer...")
-    run_optimization(working_dir=working_dir)
+    run_optimization(working_dir=working_dir, strategy=strategy)
 
     print("[Benchmark] Collecting post-optimization metrics...")
-    post = _graph_snapshot(working_dir)
+    post = _graph_snapshot(working_dir, strategy=strategy)
     print(
         f"[Benchmark] After optimization: nodes={post['nodes']} "
         f"edges={post['edges']} candidates={post['num_candidate_pairs']}"
     )
 
-    report = _build_report(mode, pre, post, working_dir)
+    report = _build_report(mode, strategy, pre, post, working_dir)
+
     report_path = os.path.join(working_dir, REPORT_FILENAME)
     with open(report_path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
     print(f"[Benchmark] Metrics written to: {report_path}")
+
+    benchmarks_dir = os.path.join(os.path.dirname(working_dir) or ".", "benchmarks")
+    os.makedirs(benchmarks_dir, exist_ok=True)
+    ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    archive_name = f"fable_duplicate_node_metrics_{strategy}_{ts}.json"
+    archive_path = os.path.join(benchmarks_dir, archive_name)
+    shutil.copy2(report_path, archive_path)
+    print(f"[Benchmark] Archived to: {archive_path}")
+
+    if os.path.exists(pre_graphml_tmp):
+        pre_graph_archive = os.path.join(
+            benchmarks_dir, f"graph_pre_{strategy}_{ts}.graphml"
+        )
+        shutil.copy2(pre_graphml_tmp, pre_graph_archive)
+        os.remove(pre_graphml_tmp)
+        print(f"[Benchmark] Pre-optimization graph archived to: {pre_graph_archive}")
+
+    if os.path.exists(graphml_src):
+        post_graph_archive = os.path.join(
+            benchmarks_dir, f"graph_post_{strategy}_{ts}.graphml"
+        )
+        shutil.copy2(graphml_src, post_graph_archive)
+        print(f"[Benchmark] Post-optimization graph archived to: {post_graph_archive}")
 
 
 if __name__ == "__main__":

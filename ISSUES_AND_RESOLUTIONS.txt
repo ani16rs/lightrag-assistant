@@ -1,9 +1,11 @@
 Issues and resolutions (chronological order)
 ===========================================
-Last updated from project work through Rumpelstiltskin benchmark + optimizer
-signature change. Re-run `fable_duplicate_node_benchmark.py` with API key
-to refresh `./rag_storage/fable_duplicate_node_metrics.json` (older files may
-still say "Tortoise and the Hare" in dataset).
+Last updated from agent transcript 96d46cfc-14ad-455a-b037-24dc45ca0b83
+(optimizer relaxation, baseline benchmarks/, strict vs relaxed A/B) and current
+code in graph_optimizer.py and fable_duplicate_node_benchmark.py.
+
+Fresh runs still write `./rag_storage/fable_duplicate_node_metrics.json` and also
+archive to `./benchmarks/fable_duplicate_node_metrics_<strategy>.json`.
 
 1. No official GPT-5-nano support in LightRAG (required custom LLM wrapper)
    Resolution: Implemented async `gpt_5_nano_complete` / `_llm_model_func` using
@@ -27,7 +29,7 @@ still say "Tortoise and the Hare" in dataset).
 
 5. Natural / loose Tortoise–Hare-style text: few or wrong merge candidates
    (e.g. spurious pairs), or synonyms that are not the same real-world entity
-   Resolution: Documented that the optimizer needs same *neighbor set* (and for
+   Resolution: Documented that the optimizer needs structural overlap (and for
    a merge, the LLM must judge true identity). Hare vs Rabbit / Tortoise vs
    Turtle are correctly rejected as different concepts. Switched the benchmark
    corpora to Rumpelstiltskin with true aliases (e.g. Little Man vs
@@ -51,3 +53,39 @@ still say "Tortoise and the Hare" in dataset).
    different entities that share the same neighbors)
    Resolution: Expected; `verify_semantic_equivalence` should reject them.
    If the corpus uses true aliases, intended pairs should pass verification.
+
+9. Need a frozen baseline before changing structural matching + a fair compare
+   workflow
+   Resolution: Commit pinned metrics under `benchmarks/` (e.g.
+   `fable_duplicate_node_metrics_baseline_strict.json` before Jaccard work,
+   recorded at commit d7b011a). Re-run the same benchmark after code changes
+   and `diff` JSON reports. Optional: copy `graph_chunk_entity_relation.graphml`
+   after seeding (before optimization) and re-run only `run_optimization` on
+   that file to isolate optimizer changes from re-seeding variance.
+
+10. Exact neighbor-set equality (`strict`) still missed intended alias pairs when
+    extraction split or drifted neighbors, while sometimes surfacing unhelpful
+    pairs (e.g. Castle/King) that the LLM correctly skipped
+    Resolution: Dual runtime strategies in `find_structurally_equivalent_pairs`
+    and `run_optimization`: `strategy="strict"` keeps exact neighbor-set
+    equality; `strategy="relaxed"` uses Jaccard similarity on neighbor sets with
+    `NEIGHBOR_JACCARD_THRESHOLD` (default 0.5), `MIN_SHARED_NEIGHBORS` (default
+    2), via `_jaccard_similarity` (returns 0.0 if both neighborhoods are empty
+    so isolated nodes are not matched). Direct edges between the pair are still
+    excluded. LLM verification remains the merge gate.
+
+11. Reproducible A/B without maintaining two codebases
+    Resolution: `fable_duplicate_node_benchmark.py` accepts
+    `--strategy strict|relaxed` (default `strict`), threads the same parameters
+    into `_graph_snapshot` and `run_optimization`, and adds `"strategy"` to the
+    JSON report; relaxed runs also include `"relaxed_params"` (threshold and min
+    shared neighbors). Each run copies the report to
+    `benchmarks/fable_duplicate_node_metrics_<strategy>.json`.
+
+12. Example strict vs relaxed outcome (same forced Rumpelstiltskin corpus, local
+    run): strict reported one candidate pair (e.g. Castle/King), zero merges,
+    no compression; relaxed surfaced Little Man / Rumpelstiltskin, LLM merged
+    them (~11% node compression in that run). Use:
+    `diff -u benchmarks/fable_duplicate_node_metrics_strict.json benchmarks/fable_duplicate_node_metrics_relaxed.json`
+    — exact numbers vary
+    with extraction and model.

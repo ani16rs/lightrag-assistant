@@ -21,6 +21,18 @@ GRAPH_FILENAME = "graph_chunk_entity_relation.graphml"
 # Edge attribute used as "relationship type" for structural equivalence (LightRAG uses "keywords")
 EDGE_RELATION_KEY = "keywords"
 
+# Relaxed matching defaults
+NEIGHBOR_JACCARD_THRESHOLD = 0.5
+MIN_SHARED_NEIGHBORS = 2
+
+
+def _jaccard_similarity(a: frozenset[str], b: frozenset[str]) -> float:
+    """Jaccard index of two sets.  Returns 0.0 when the union is empty."""
+    union = a | b
+    if not union:
+        return 0.0
+    return len(a & b) / len(union)
+
 
 def load_graph(working_dir: str = "./rag_storage") -> nx.Graph:
     """
@@ -51,14 +63,23 @@ def _node_neighborhood_signature(G: nx.Graph, node: str) -> frozenset[str]:
     return frozenset(str(n) for n in G.neighbors(node))
 
 
-def find_structurally_equivalent_pairs(G: nx.Graph) -> list[tuple[str, str]]:
+def find_structurally_equivalent_pairs(
+    G: nx.Graph,
+    *,
+    strategy: str = "strict",
+    jaccard_threshold: float = NEIGHBOR_JACCARD_THRESHOLD,
+    min_shared_neighbors: int = MIN_SHARED_NEIGHBORS,
+) -> list[tuple[str, str]]:
     """
-    Find all pairs of nodes that are structurally equivalent: same set of
-    neighbors and same relationship types on the edges to those neighbors.
+    Find candidate duplicate-node pairs based on neighborhood overlap.
+
+    Strategies:
+        strict  - Exact neighbor-set equality (original behaviour).
+        relaxed - Jaccard similarity >= *jaccard_threshold* with at least
+                  *min_shared_neighbors* common neighbors.
 
     Returns:
-        List of tuples (node_a, node_b) with node_a < node_b lexicographically
-        to avoid duplicates and ensure consistent ordering.
+        List of (node_a, node_b) sorted lexicographically per pair.
     """
     if G.number_of_nodes() == 0:
         return []
@@ -69,7 +90,7 @@ def find_structurally_equivalent_pairs(G: nx.Graph) -> list[tuple[str, str]]:
         signatures[str(n)] = _node_neighborhood_signature(G, str(n))
 
     pairs: list[tuple[str, str]] = []
-    seen = set()
+    seen: set[tuple[str, str]] = set()
     for i in range(len(nodes)):
         for j in range(i + 1, len(nodes)):
             a, b = str(nodes[i]), str(nodes[j])
@@ -78,10 +99,20 @@ def find_structurally_equivalent_pairs(G: nx.Graph) -> list[tuple[str, str]]:
             key = (a, b) if a < b else (b, a)
             if key in seen:
                 continue
-            if signatures[a] != signatures[b]:
-                continue
-            # Same signature and both have the same neighborhood (and edge types)
-            # Exclude pairs that are direct neighbors (would create self-loops when merged)
+
+            sig_a, sig_b = signatures[a], signatures[b]
+
+            if strategy == "relaxed":
+                if not sig_a or not sig_b:
+                    continue
+                if len(sig_a & sig_b) < min_shared_neighbors:
+                    continue
+                if _jaccard_similarity(sig_a, sig_b) < jaccard_threshold:
+                    continue
+            else:
+                if sig_a != sig_b:
+                    continue
+
             if G.has_edge(a, b):
                 continue
             seen.add(key)
@@ -191,15 +222,27 @@ def merge_nodes_and_save(
     return H
 
 
-def run_optimization(working_dir: str | None = None) -> None:
+def run_optimization(
+    working_dir: str | None = None,
+    *,
+    strategy: str = "strict",
+    jaccard_threshold: float = NEIGHBOR_JACCARD_THRESHOLD,
+    min_shared_neighbors: int = MIN_SHARED_NEIGHBORS,
+) -> None:
     """
-    Self-healing pipeline: load graph -> find structurally equivalent pairs
-    -> verify with LLM -> merge confirmed pairs -> save. Prints compression
-    rate and which nodes were merged.
+    Self-healing pipeline: load graph -> find candidate pairs -> verify with
+    LLM -> merge confirmed pairs -> save.
+
+    Args:
+        strategy: ``"strict"`` (exact neighbor-set match) or ``"relaxed"``
+            (Jaccard similarity with guardrails).
+        jaccard_threshold: Minimum Jaccard index for relaxed mode.
+        min_shared_neighbors: Minimum shared-neighbor count for relaxed mode.
     """
     if working_dir is None:
         working_dir = WORKING_DIR
 
+    print(f"[Graph Optimizer] Strategy: {strategy}")
     print("[Graph Optimizer] Loading graph...")
     G = load_graph(working_dir)
     initial_nodes = G.number_of_nodes()
@@ -210,8 +253,13 @@ def run_optimization(working_dir: str | None = None) -> None:
 
     print(f"[Graph Optimizer] Loaded: {initial_nodes} nodes, {initial_edges} edges.")
 
-    pairs = find_structurally_equivalent_pairs(G)
-    print(f"[Graph Optimizer] Found {len(pairs)} structurally equivalent pair(s).")
+    pairs = find_structurally_equivalent_pairs(
+        G,
+        strategy=strategy,
+        jaccard_threshold=jaccard_threshold,
+        min_shared_neighbors=min_shared_neighbors,
+    )
+    print(f"[Graph Optimizer] Found {len(pairs)} candidate pair(s) ({strategy}).")
 
     if not pairs:
         print("[Graph Optimizer] No candidate pairs to verify. Done.")

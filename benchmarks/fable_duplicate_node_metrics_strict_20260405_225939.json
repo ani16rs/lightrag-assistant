@@ -1,13 +1,14 @@
 {
-  "timestamp_utc": "2026-04-01T00:49:24.098053+00:00",
+  "timestamp_utc": "2026-04-05T22:59:39.633965+00:00",
   "mode": "forced",
+  "strategy": "strict",
   "working_dir": "./rag_storage",
   "dataset": "Rumpelstiltskin",
   "metrics": {
-    "nodes_before": 10,
-    "nodes_after": 10,
-    "edges_before": 10,
-    "edges_after": 10,
+    "nodes_before": 9,
+    "nodes_after": 9,
+    "edges_before": 11,
+    "edges_after": 11,
     "num_candidate_pairs_before": 1,
     "num_candidate_pairs_after": 1,
     "num_merged_pairs": 0,
@@ -16,14 +17,14 @@
   "details": {
     "candidate_pairs_before": [
       [
-        "Deal",
-        "Straw"
+        "Castle",
+        "King"
       ]
     ],
     "candidate_pairs_after": [
       [
-        "Deal",
-        "Straw"
+        "Castle",
+        "King"
       ]
     ],
     "merged_aliases": []
