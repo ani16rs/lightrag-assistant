@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-04-06T01:30:58.806784+00:00",
+  "mode": "forced",
+  "strategy": "strict",
+  "working_dir": "./rag_storage",
+  "dataset": "Cinderella",
+  "metrics": {
+    "nodes_before": 9,
+    "nodes_after": 9,
+    "edges_before": 8,
+    "edges_after": 8,
+    "num_candidate_pairs_before": 0,
+    "num_candidate_pairs_after": 0,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "details": {
+    "candidate_pairs_before": [],
+    "candidate_pairs_after": [],
+    "merged_aliases": []
+  }
+}

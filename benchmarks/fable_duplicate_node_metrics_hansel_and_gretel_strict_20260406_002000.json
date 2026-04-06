@@ -1,0 +1,41 @@
+{
+  "timestamp_utc": "2026-04-06T00:20:00.138654+00:00",
+  "mode": "forced",
+  "strategy": "strict",
+  "working_dir": "./rag_storage",
+  "dataset": "Hansel And Gretel",
+  "metrics": {
+    "nodes_before": 7,
+    "nodes_after": 6,
+    "edges_before": 9,
+    "edges_after": 7,
+    "num_candidate_pairs_before": 2,
+    "num_candidate_pairs_after": 1,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 14.29
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Old Woman",
+        "Witch"
+      ],
+      [
+        "Gretel",
+        "Hansel"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Gretel",
+        "Hansel"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Witch",
+        "merged_alias": "Old Woman"
+      }
+    ]
+  }
+}

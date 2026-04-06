@@ -1,0 +1,36 @@
+{
+  "timestamp_utc": "2026-04-06T01:33:55.240135+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Cinderella",
+  "metrics": {
+    "nodes_before": 9,
+    "nodes_after": 9,
+    "edges_before": 9,
+    "edges_after": 9,
+    "num_candidate_pairs_before": 1,
+    "num_candidate_pairs_after": 1,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Carriage",
+        "Magical Woman"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Carriage",
+        "Magical Woman"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.5,
+    "min_shared_neighbors": 2
+  }
+}

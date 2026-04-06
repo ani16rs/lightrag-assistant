@@ -2,8 +2,13 @@
 Fable-based duplicate-node benchmark for LightRAG graph optimization.
 
 Usage:
-    python fable_duplicate_node_benchmark.py --mode forced --strategy strict
-    python fable_duplicate_node_benchmark.py --mode forced --strategy relaxed
+    python fable_duplicate_node_benchmark.py --story rumpelstiltskin --mode forced --strategy strict
+    python fable_duplicate_node_benchmark.py --story hansel_and_gretel --mode forced --strategy relaxed
+
+Stories:
+    rumpelstiltskin   - "Little Man" vs "Rumpelstiltskin" aliases.
+    hansel_and_gretel  - "Witch" vs "Old Woman" aliases.
+    cinderella         - "Fairy Godmother" vs "Magical Woman" aliases.
 
 Modes:
     forced  - Templated fact-lines where only the alias token changes.
@@ -44,8 +49,9 @@ REPORT_FILENAME = "fable_duplicate_node_metrics.json"
 
 
 # ---------------------------------------------------------------------------
-# Forced mode: Rumpelstiltskin with templated facts.
-# True aliases: "Little Man" = "Rumpelstiltskin", "Maiden" = "Queen"
+# Story registry.
+#
+# Each entry maps a story id to (forced_variants, natural_variants).
 #
 # CRITICAL: Each variant is fully self-contained — it uses ONLY its own
 # alias for the target entity.  All *other* entity names (anchors) are
@@ -53,7 +59,8 @@ REPORT_FILENAME = "fable_duplicate_node_metrics.json"
 # neighbor set.  No two variants share the alias token, preventing
 # LightRAG from merging edges onto one node and inflating its neighbors.
 # ---------------------------------------------------------------------------
-FORCED_VARIANTS: list[tuple[str, str]] = [
+
+_RUMPELSTILTSKIN_FORCED: list[tuple[str, str]] = [
     (
         "forced_little_man",
         "Little Man spun Straw into Gold for Maiden in Castle. "
@@ -70,13 +77,7 @@ FORCED_VARIANTS: list[tuple[str, str]] = [
     ),
 ]
 
-
-# ---------------------------------------------------------------------------
-# Natural mode: Rumpelstiltskin told in prose with alias variations.
-# Each variant is self-contained and uses only ONE alias for the character.
-# Anchor entities (Maiden, King, Castle, Straw, Gold, Baby, Deal) stay fixed.
-# ---------------------------------------------------------------------------
-NATURAL_VARIANTS: list[tuple[str, str]] = [
+_RUMPELSTILTSKIN_NATURAL: list[tuple[str, str]] = [
     (
         "natural_a_little_man",
         "A little man appeared in the Castle and offered to help the Maiden. "
@@ -92,6 +93,82 @@ NATURAL_VARIANTS: list[tuple[str, str]] = [
         "The King was pleased and kept the Maiden in the Castle.",
     ),
 ]
+
+# Hansel and Gretel — aliases: "Witch" vs "Old Woman"
+# Anchors: Hansel, Gretel, Cottage, Forest, Oven
+_HANSEL_AND_GRETEL_FORCED: list[tuple[str, str]] = [
+    (
+        "forced_witch",
+        "Witch lured Hansel and Gretel to Cottage in Forest. "
+        "Witch trapped Hansel in Cottage. "
+        "Witch forced Gretel to work at Oven. "
+        "Hansel and Gretel escaped from Cottage into Forest.",
+    ),
+    (
+        "forced_old_woman",
+        "Old Woman lured Hansel and Gretel to Cottage in Forest. "
+        "Old Woman trapped Hansel in Cottage. "
+        "Old Woman forced Gretel to work at Oven. "
+        "Hansel and Gretel escaped from Cottage into Forest.",
+    ),
+]
+
+_HANSEL_AND_GRETEL_NATURAL: list[tuple[str, str]] = [
+    (
+        "natural_a_witch",
+        "A wicked Witch lived in a Cottage deep in the Forest. "
+        "The Witch lured Hansel and Gretel inside with sweets. "
+        "The Witch locked Hansel in a cage and made Gretel tend the Oven. "
+        "Hansel and Gretel outsmarted the Witch and fled into the Forest.",
+    ),
+    (
+        "natural_b_old_woman",
+        "An Old Woman lived in a Cottage deep in the Forest. "
+        "The Old Woman lured Hansel and Gretel inside with sweets. "
+        "The Old Woman locked Hansel in a cage and made Gretel tend the Oven. "
+        "Hansel and Gretel outsmarted the Old Woman and fled into the Forest.",
+    ),
+]
+
+# Cinderella — aliases: "Fairy Godmother" vs "Magical Woman"
+# Anchors: Cinderella, Pumpkin, Carriage, Glass Slipper, Ball, Palace, Prince
+_CINDERELLA_FORCED: list[tuple[str, str]] = [
+    (
+        "forced_fairy_godmother",
+        "Fairy Godmother transformed Pumpkin into Carriage for Cinderella. "
+        "Fairy Godmother gave Glass Slipper to Cinderella. "
+        "Fairy Godmother sent Cinderella to Ball at Palace. "
+        "Prince danced with Cinderella at Ball.",
+    ),
+    (
+        "forced_magical_woman",
+        "Magical Woman transformed Pumpkin into Carriage for Cinderella. "
+        "Magical Woman gave Glass Slipper to Cinderella. "
+        "Magical Woman sent Cinderella to Ball at Palace. "
+        "Prince danced with Cinderella at Ball.",
+    ),
+]
+
+_CINDERELLA_NATURAL: list[tuple[str, str]] = [
+    (
+        "natural_a_fairy_godmother",
+        "The Fairy Godmother appeared and transformed a Pumpkin into a golden Carriage for Cinderella. "
+        "The Fairy Godmother gifted Cinderella a Glass Slipper and sent her to the Ball at the Palace. "
+        "The Prince was enchanted and danced with Cinderella at the Ball.",
+    ),
+    (
+        "natural_b_magical_woman",
+        "A Magical Woman appeared and transformed a Pumpkin into a golden Carriage for Cinderella. "
+        "The Magical Woman gifted Cinderella a Glass Slipper and sent her to the Ball at the Palace. "
+        "The Prince was enchanted and danced with Cinderella at the Ball.",
+    ),
+]
+
+STORY_REGISTRY: dict[str, tuple[list[tuple[str, str]], list[tuple[str, str]]]] = {
+    "rumpelstiltskin": (_RUMPELSTILTSKIN_FORCED, _RUMPELSTILTSKIN_NATURAL),
+    "hansel_and_gretel": (_HANSEL_AND_GRETEL_FORCED, _HANSEL_AND_GRETEL_NATURAL),
+    "cinderella": (_CINDERELLA_FORCED, _CINDERELLA_NATURAL),
+}
 
 
 def _reset_working_dir(working_dir: str) -> None:
@@ -167,6 +244,7 @@ def _build_report(
     post: dict[str, Any],
     working_dir: str,
     *,
+    story: str = "rumpelstiltskin",
     jaccard_threshold: float = NEIGHBOR_JACCARD_THRESHOLD,
     min_shared_neighbors: int = MIN_SHARED_NEIGHBORS,
 ) -> dict[str, Any]:
@@ -178,7 +256,7 @@ def _build_report(
         "mode": mode,
         "strategy": strategy,
         "working_dir": working_dir,
-        "dataset": "Rumpelstiltskin",
+        "dataset": story.replace("_", " ").title(),
         "metrics": {
             "nodes_before": pre["nodes"],
             "nodes_after": post["nodes"],
@@ -208,6 +286,12 @@ async def main() -> None:
         description="Fable duplicate-node benchmark for graph optimizer."
     )
     parser.add_argument(
+        "--story",
+        choices=sorted(STORY_REGISTRY),
+        default="rumpelstiltskin",
+        help="Which fable to benchmark (default: rumpelstiltskin).",
+    )
+    parser.add_argument(
         "--mode",
         choices=["forced", "natural"],
         default="forced",
@@ -222,15 +306,17 @@ async def main() -> None:
         "relaxed = Jaccard similarity threshold.",
     )
     args = parser.parse_args()
+    story: str = args.story
     mode: str = args.mode
     strategy: str = args.strategy
 
     _require_openai_api_key()
 
-    variants = FORCED_VARIANTS if mode == "forced" else NATURAL_VARIANTS
+    forced_variants, natural_variants = STORY_REGISTRY[story]
+    variants = forced_variants if mode == "forced" else natural_variants
 
     working_dir = WORKING_DIR
-    print(f"[Benchmark] Mode: {mode}  Strategy: {strategy}")
+    print(f"[Benchmark] Story: {story}  Mode: {mode}  Strategy: {strategy}")
     print(f"[Benchmark] Resetting working directory: {working_dir}")
     _reset_working_dir(working_dir)
 
@@ -266,7 +352,7 @@ async def main() -> None:
         f"edges={post['edges']} candidates={post['num_candidate_pairs']}"
     )
 
-    report = _build_report(mode, strategy, pre, post, working_dir)
+    report = _build_report(mode, strategy, pre, post, working_dir, story=story)
 
     report_path = os.path.join(working_dir, REPORT_FILENAME)
     with open(report_path, "w", encoding="utf-8") as f:
@@ -276,14 +362,14 @@ async def main() -> None:
     benchmarks_dir = os.path.join(os.path.dirname(working_dir) or ".", "benchmarks")
     os.makedirs(benchmarks_dir, exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-    archive_name = f"fable_duplicate_node_metrics_{strategy}_{ts}.json"
+    archive_name = f"fable_duplicate_node_metrics_{story}_{strategy}_{ts}.json"
     archive_path = os.path.join(benchmarks_dir, archive_name)
     shutil.copy2(report_path, archive_path)
     print(f"[Benchmark] Archived to: {archive_path}")
 
     if os.path.exists(pre_graphml_tmp):
         pre_graph_archive = os.path.join(
-            benchmarks_dir, f"graph_pre_{strategy}_{ts}.graphml"
+            benchmarks_dir, f"graph_pre_{story}_{strategy}_{ts}.graphml"
         )
         shutil.copy2(pre_graphml_tmp, pre_graph_archive)
         os.remove(pre_graphml_tmp)
@@ -291,7 +377,7 @@ async def main() -> None:
 
     if os.path.exists(graphml_src):
         post_graph_archive = os.path.join(
-            benchmarks_dir, f"graph_post_{strategy}_{ts}.graphml"
+            benchmarks_dir, f"graph_post_{story}_{strategy}_{ts}.graphml"
         )
         shutil.copy2(graphml_src, post_graph_archive)
         print(f"[Benchmark] Post-optimization graph archived to: {post_graph_archive}")

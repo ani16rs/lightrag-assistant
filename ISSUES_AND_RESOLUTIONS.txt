@@ -1,11 +1,12 @@
 Issues and resolutions (chronological order)
 ===========================================
-Last updated from agent transcript 96d46cfc-14ad-455a-b037-24dc45ca0b83
-(optimizer relaxation, baseline benchmarks/, strict vs relaxed A/B) and current
-code in graph_optimizer.py and fable_duplicate_node_benchmark.py.
+Last updated from agent transcripts 96d46cfc-14ad-455a-b037-24dc45ca0b83
+(optimizer relaxation, benchmark archiving) and 415443c7-4b1b-409e-9221-2bb1b02b4cce
+(testing roadmap, multi-story benchmark, Hansel/Gretel runs, Cinderella story).
 
-Fresh runs still write `./rag_storage/fable_duplicate_node_metrics.json` and also
-archive to `./benchmarks/fable_duplicate_node_metrics_<strategy>.json`.
+Each run still overwrites `./rag_storage/fable_duplicate_node_metrics.json` (latest
+convenience copy). Archives under `./benchmarks/` use UTC timestamps and include
+story id + strategy in the basename so runs do not clobber each other.
 
 1. No official GPT-5-nano support in LightRAG (required custom LLM wrapper)
    Resolution: Implemented async `gpt_5_nano_complete` / `_llm_model_func` using
@@ -79,8 +80,9 @@ archive to `./benchmarks/fable_duplicate_node_metrics_<strategy>.json`.
     `--strategy strict|relaxed` (default `strict`), threads the same parameters
     into `_graph_snapshot` and `run_optimization`, and adds `"strategy"` to the
     JSON report; relaxed runs also include `"relaxed_params"` (threshold and min
-    shared neighbors). Each run copies the report to
-    `benchmarks/fable_duplicate_node_metrics_<strategy>.json`.
+    shared neighbors). Each run archives the report under `benchmarks/` with a
+    name like `fable_duplicate_node_metrics_<story>_<strategy>_<YYYYMMDD_HHMMSS>.json`
+    (see items 13–14 for timestamp + graphml).
 
 12. Example strict vs relaxed outcome (same forced Rumpelstiltskin corpus, local
     run): strict reported one candidate pair (e.g. Castle/King), zero merges,
@@ -88,4 +90,47 @@ archive to `./benchmarks/fable_duplicate_node_metrics_<strategy>.json`.
     them (~11% node compression in that run). Use:
     `diff -u benchmarks/fable_duplicate_node_metrics_strict.json benchmarks/fable_duplicate_node_metrics_relaxed.json`
     — exact numbers vary
-    with extraction and model.
+    with extraction and model. (Older fixed names may still exist locally; new runs
+    use timestamped names — item 13.)
+
+13. Archiving `benchmarks/fable_duplicate_node_metrics_<strategy>.json` on every
+    run overwrote prior results
+    Resolution: Append UTC time to the archive basename with
+    `datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")`, e.g.
+    `fable_duplicate_node_metrics_rumpelstiltskin_relaxed_20260405_224053.json`.
+
+14. Need a durable before/after graph alongside JSON for inspection or diff
+    Resolution: After seeding, copy live GraphML to `rag_storage/_pre_optimization.graphml`;
+    after optimization, archive `graph_pre_<story>_<strategy>_<ts>.graphml` and
+    `graph_post_<story>_<strategy>_<ts>.graphml` into `benchmarks/` using the same
+    `ts` as the JSON, then delete the temp pre file.
+
+15. Testing roadmap: more fables vs Walmart–Amazon CSV; commands run manually
+    Resolution: Documented order — finish multi-fable benchmark behavior first;
+    defer CSV ingestion (rows → text → `GraphFoundationModel.insert`, reuse
+    optimizer + archiving, optional labeled-pair metrics) until fables are stable.
+    All benchmark commands are executed locally by the operator (no agent/CI
+    assumption).
+
+16. Single-story benchmark limited generalization; `dataset` field was fixed
+    Resolution: `STORY_REGISTRY` maps story id → `(forced_variants, natural_variants)`.
+    CLI `--story <id>` (default `rumpelstiltskin`); `_build_report` sets `dataset`
+    from the story id (title-cased label). Archive filenames include `story` so
+    different corpora do not collide.
+
+17. Hansel and Gretel forced-mode validation (local run, transcript 415443c7)
+    Alias pair Witch vs Old Woman with shared anchors (Hansel, Gretel, Cottage,
+    Forest, Oven, etc.). Both strict and relaxed merged Old Woman into Witch
+    (~14.3% node compression in that run). Relaxed surfaced more structural
+    candidates (e.g. six vs two pre-optimization) and extra LLM skips for
+    non-identical pairs (Cottage/Witch, Forest/Witch, siblings); intended merge
+    still occurred. Archives examples:
+    `fable_duplicate_node_metrics_hansel_and_gretel_strict_20260406_002000.json`,
+    `graph_pre_hansel_and_gretel_relaxed_20260406_003312.graphml`, etc.
+
+18. Third benchmark story for alias testing
+    Resolution: Added `cinderella` to `STORY_REGISTRY` with forced + natural
+    variants using Fairy Godmother vs Magical Woman (shared anchors such as
+    Cinderella, Ball, Palace, Prince, slipper/carriage motifs — see
+    `fable_duplicate_node_benchmark.py`). Run e.g.
+    `python3 fable_duplicate_node_benchmark.py --story cinderella --mode forced --strategy relaxed`.
