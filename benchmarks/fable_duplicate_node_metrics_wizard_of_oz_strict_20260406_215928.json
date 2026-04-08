@@ -1,0 +1,32 @@
+{
+  "timestamp_utc": "2026-04-06T21:59:28.960387+00:00",
+  "mode": "forced",
+  "strategy": "strict",
+  "working_dir": "./rag_storage",
+  "dataset": "Wizard Of Oz",
+  "metrics": {
+    "nodes_before": 22,
+    "nodes_after": 22,
+    "edges_before": 41,
+    "edges_after": 41,
+    "num_candidate_pairs_before": 1,
+    "num_candidate_pairs_after": 1,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Kansas",
+        "Toto"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Kansas",
+        "Toto"
+      ]
+    ],
+    "merged_aliases": []
+  }
+}

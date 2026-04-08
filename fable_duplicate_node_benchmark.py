@@ -9,6 +9,8 @@ Stories:
     rumpelstiltskin   - "Little Man" vs "Rumpelstiltskin" aliases.
     hansel_and_gretel  - "Witch" vs "Old Woman" aliases.
     cinderella         - "Fairy Godmother" vs "Magical Woman" aliases.
+    wizard_of_oz       - 3 alias pairs, ~20-30 nodes. Strict should miss all;
+                         relaxed should find them.
 
 Modes:
     forced  - Templated fact-lines where only the alias token changes.
@@ -164,10 +166,90 @@ _CINDERELLA_NATURAL: list[tuple[str, str]] = [
     ),
 ]
 
+# Wizard of Oz — THREE alias pairs for a larger graph (~20-30 nodes).
+#   "Dorothy" vs "Kansas Girl"
+#   "Wicked Witch" vs "Evil Sorceress"
+#   "Wizard" vs "Great Oz"
+# Anchors (identical in both variants): Toto, Kansas, Tornado, Munchkinland,
+#   Ruby Slippers, Glinda, Yellow Brick Road, Emerald City, Scarecrow,
+#   Tin Woodman, Cowardly Lion, Flying Monkeys, Water, Brain, Heart, Courage
+#
+# Because each variant swaps ALL THREE alias tokens, the neighbor sets of
+# any alias pair will differ on the *other* alias names.  Strict mode should
+# miss every pair; relaxed mode (Jaccard ~0.75+) should surface all three.
+_WIZARD_OF_OZ_FORCED: list[tuple[str, str]] = [
+    (
+        "forced_dorothy",
+        "Dorothy lived in Kansas with Toto. "
+        "Tornado carried Dorothy from Kansas to Munchkinland. "
+        "Glinda gave Ruby Slippers to Dorothy in Munchkinland. "
+        "Dorothy followed Yellow Brick Road to Emerald City with Scarecrow and Tin Woodman and Cowardly Lion. "
+        "Wicked Witch sent Flying Monkeys after Dorothy in Munchkinland. "
+        "Wicked Witch threatened Scarecrow and Tin Woodman and Cowardly Lion. "
+        "Dorothy defeated Wicked Witch with Water. "
+        "Wizard ruled Emerald City. "
+        "Dorothy met Wizard in Emerald City. "
+        "Scarecrow asked Wizard for Brain in Emerald City. "
+        "Tin Woodman asked Wizard for Heart in Emerald City. "
+        "Cowardly Lion asked Wizard for Courage in Emerald City. "
+        "Dorothy returned to Kansas with Toto and Ruby Slippers.",
+    ),
+    (
+        "forced_kansas_girl",
+        "Kansas Girl lived in Kansas with Toto. "
+        "Tornado carried Kansas Girl from Kansas to Munchkinland. "
+        "Glinda gave Ruby Slippers to Kansas Girl in Munchkinland. "
+        "Kansas Girl followed Yellow Brick Road to Emerald City with Scarecrow and Tin Woodman and Cowardly Lion. "
+        "Evil Sorceress sent Flying Monkeys after Kansas Girl in Munchkinland. "
+        "Evil Sorceress threatened Scarecrow and Tin Woodman and Cowardly Lion. "
+        "Kansas Girl defeated Evil Sorceress with Water. "
+        "Great Oz ruled Emerald City. "
+        "Kansas Girl met Great Oz in Emerald City. "
+        "Scarecrow asked Great Oz for Brain in Emerald City. "
+        "Tin Woodman asked Great Oz for Heart in Emerald City. "
+        "Cowardly Lion asked Great Oz for Courage in Emerald City. "
+        "Kansas Girl returned to Kansas with Toto and Ruby Slippers.",
+    ),
+]
+
+_WIZARD_OF_OZ_NATURAL: list[tuple[str, str]] = [
+    (
+        "natural_a_dorothy",
+        "Dorothy lived a quiet life in Kansas with her dog Toto. "
+        "One day a fierce Tornado swept Dorothy from Kansas to the land of Munchkinland. "
+        "The kind Glinda presented Dorothy with the magical Ruby Slippers in Munchkinland. "
+        "Dorothy journeyed along the Yellow Brick Road toward the Emerald City, "
+        "joined by the Scarecrow, the Tin Woodman, and the Cowardly Lion. "
+        "The Wicked Witch who ruled Munchkinland sent her Flying Monkeys after Dorothy. "
+        "The Wicked Witch also threatened the Scarecrow, the Tin Woodman, and the Cowardly Lion. "
+        "Dorothy defeated the Wicked Witch by dousing her with Water. "
+        "The great Wizard held court in the Emerald City. "
+        "Dorothy sought help from the Wizard, the Scarecrow asked the Wizard for a Brain, "
+        "the Tin Woodman begged the Wizard for a Heart, and the Cowardly Lion requested Courage. "
+        "At last Dorothy used the Ruby Slippers to return to Kansas with Toto.",
+    ),
+    (
+        "natural_b_kansas_girl",
+        "A Kansas Girl lived a quiet life in Kansas with her dog Toto. "
+        "One day a fierce Tornado swept the Kansas Girl from Kansas to the land of Munchkinland. "
+        "The kind Glinda presented the Kansas Girl with the magical Ruby Slippers in Munchkinland. "
+        "The Kansas Girl journeyed along the Yellow Brick Road toward the Emerald City, "
+        "joined by the Scarecrow, the Tin Woodman, and the Cowardly Lion. "
+        "The Evil Sorceress who ruled Munchkinland sent her Flying Monkeys after the Kansas Girl. "
+        "The Evil Sorceress also threatened the Scarecrow, the Tin Woodman, and the Cowardly Lion. "
+        "The Kansas Girl defeated the Evil Sorceress by dousing her with Water. "
+        "The Great Oz held court in the Emerald City. "
+        "The Kansas Girl sought help from the Great Oz, the Scarecrow asked the Great Oz for a Brain, "
+        "the Tin Woodman begged the Great Oz for a Heart, and the Cowardly Lion requested Courage. "
+        "At last the Kansas Girl used the Ruby Slippers to return to Kansas with Toto.",
+    ),
+]
+
 STORY_REGISTRY: dict[str, tuple[list[tuple[str, str]], list[tuple[str, str]]]] = {
     "rumpelstiltskin": (_RUMPELSTILTSKIN_FORCED, _RUMPELSTILTSKIN_NATURAL),
     "hansel_and_gretel": (_HANSEL_AND_GRETEL_FORCED, _HANSEL_AND_GRETEL_NATURAL),
     "cinderella": (_CINDERELLA_FORCED, _CINDERELLA_NATURAL),
+    "wizard_of_oz": (_WIZARD_OF_OZ_FORCED, _WIZARD_OF_OZ_NATURAL),
 }
 
 
