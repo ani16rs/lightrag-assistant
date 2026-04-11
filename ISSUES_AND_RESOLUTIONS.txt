@@ -1,13 +1,15 @@
 Issues and resolutions (chronological order)
 ===========================================
 Last updated from agent transcripts
-96d46cfc-14ad-455a-b037-24dc45ca0b83 (optimizer A/B, archives, git baseline)
-and 415443c7-4b1b-409e-9221-2bb1b02b4cce (testing roadmap, multi-story bench,
-Wizard of Oz / Dorothy–Kansas Girl / multi-pass note).
+96d46cfc-14ad-455a-b037-24dc45ca0b83 (optimizer A/B, archives, git baseline),
+415443c7-4b1b-409e-9221-2bb1b02b4cce (testing roadmap, multi-story bench), and
+f9e9e3a0-a081-4269-b8db-080abfd51be0 (multi-pass optimizer, per-fable
+single_pass/multi_pass archives, stale-pair crash fix).
 
 Each run still overwrites `./rag_storage/fable_duplicate_node_metrics.json`
-(latest convenience copy). Historical copies live under `./benchmarks/` with
-UTC timestamps and story id in the basename (see items 13-14).
+(latest convenience copy). Historical copies live under
+`./benchmarks/<fable>/single_pass/` or `.../multi_pass/` with UTC timestamps
+and story id in the basename (see items 13-14, 20).
 
 1. No official GPT-5-nano support in LightRAG (required custom LLM wrapper)
    Resolution: Implemented async `gpt_5_nano_complete` / `_llm_model_func` using
@@ -143,15 +145,9 @@ UTC timestamps and story id in the basename (see items 13-14).
     *other* aliases as different strings (Wicked Witch vs Evil Sorceress, Wizard
     vs Great Oz), which inflates the union and lowers Jaccard until those nodes
     are unified.
-    **Multiple passes:** `run_optimization` currently computes candidates once
-    from the initial graph and walks that list; it does **not** re-run structural
-    matching after each merge. After the two successful merges, neighbor names
-    align more (e.g. Evil Sorceress and Great Oz collapse onto Wicked Witch and
-    Wizard), so a **second pass** that re-computes Jaccard on the updated graph
-    would be expected to surface Dorothy / Kansas Girl above threshold (cascading
-    merges). Optional future work: iterative passes until no merges, or tune
-    threshold / corpus; lowering threshold alone increases false-positive
-    candidates and LLM cost.
+    **Follow-up:** Multi-pass optimization (items 20–21) re-runs candidate
+    discovery on the updated graph so Dorothy / Kansas Girl can merge after
+    other alias pairs unify; see transcript f9e9e3a0-a081-4269-b8db-080abfd51be0.
 
 19. Progress sync from transcripts 96d46cfc and 415443c7 (manual-run workflow):
     fable benchmarking is now a repeatable in-repo loop with story selection
@@ -160,3 +156,35 @@ UTC timestamps and story id in the basename (see items 13-14).
     pre/post GraphML snapshots under `benchmarks/`. Current direction remains:
     finish fable validation first, then move to Walmart-Amazon CSV ingestion
     and the same optimizer/archiving pipeline.
+
+20. Multi-pass graph optimization and per-fable archive layout (transcript
+    f9e9e3a0-a081-4269-b8db-080abfd51be0)
+    Issue: Single-pass `run_optimization` could not merge pairs that only
+    become structural candidates after earlier merges (e.g. Wizard of Oz:
+    Dorothy / Kansas Girl after Wicked Witch / Evil Sorceress and Wizard /
+    Great Oz unify).
+    Resolution: `run_optimization(..., max_passes=N)` loops passes: each pass
+    recomputes `find_structurally_equivalent_pairs` on the current graph, runs
+    LLM verification + merges, stops when there are no candidates, no accepted
+    merges, or max passes. Returns a dict (`total_passes_run`, `converged`,
+    `per_pass`, etc.). Benchmark adds `--passes` (default 1). Archives route to
+    `benchmarks/<STORY_FOLDER_MAP[story]>/single_pass/` when `--passes 1`, else
+    `.../multi_pass/` (e.g. `benchmarks/oz/multi_pass/`). For `--passes > 1`,
+    JSON report adds `max_passes`, `total_passes_run`, `converged`, `per_pass`.
+
+21. Multi-pass first run crashed mid-pass (stale candidate pairs)
+    Issue: Within one pass the code iterates the candidate list computed at the
+    start of that pass. After merging (e.g. Great Oz → Wizard), a later pair in
+    the same list could still name a removed node. `_context_for` called
+    `current.neighbors(...)` before checking membership → `NetworkXError: The
+    node ... is not in the graph`. Single-pass often avoided this because context
+    used the initial graph; multi-pass / using `current` for context exposed it.
+    Resolution: Before `_context_for` and verification, skip the pair if
+    `not current.has_node(a) or not current.has_node(b)` (stale pair after an
+    earlier merge in the same pass).
+
+22. Multi-pass validation (Wizard of Oz, forced, relaxed, local run after fix):
+    Two passes merged all three intended alias pairs (22 → 19 nodes, ~13.6%
+    compression in that run); pass 2 picked up Kansas Girl → Dorothy after pass
+    1 merges. Stale pairs in the pass-1 list (e.g. referencing nodes already
+    contracted) are skipped by the guard in item 21.

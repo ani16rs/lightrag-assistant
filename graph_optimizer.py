@@ -228,83 +228,156 @@ def run_optimization(
     strategy: str = "strict",
     jaccard_threshold: float = NEIGHBOR_JACCARD_THRESHOLD,
     min_shared_neighbors: int = MIN_SHARED_NEIGHBORS,
-) -> None:
+    max_passes: int = 1,
+) -> dict[str, Any]:
     """
     Self-healing pipeline: load graph -> find candidate pairs -> verify with
-    LLM -> merge confirmed pairs -> save.
+    LLM -> merge confirmed pairs -> save.  Repeats up to *max_passes* times,
+    recomputing candidates on the updated graph each pass, until convergence
+    (zero merges) or the pass cap is reached.
 
     Args:
         strategy: ``"strict"`` (exact neighbor-set match) or ``"relaxed"``
             (Jaccard similarity with guardrails).
         jaccard_threshold: Minimum Jaccard index for relaxed mode.
         min_shared_neighbors: Minimum shared-neighbor count for relaxed mode.
+        max_passes: Maximum optimization passes.  ``1`` preserves original
+            single-pass behaviour.
+
+    Returns:
+        Dict with keys ``total_passes_run``, ``converged``, ``per_pass``
+        (list of per-pass snapshots), and overall summary fields.
     """
     if working_dir is None:
         working_dir = WORKING_DIR
 
-    print(f"[Graph Optimizer] Strategy: {strategy}")
+    print(f"[Graph Optimizer] Strategy: {strategy}  max_passes: {max_passes}")
     print("[Graph Optimizer] Loading graph...")
-    G = load_graph(working_dir)
-    initial_nodes = G.number_of_nodes()
-    initial_edges = G.number_of_edges()
+    current = load_graph(working_dir)
+    initial_nodes = current.number_of_nodes()
+    initial_edges = current.number_of_edges()
+
+    empty_result: dict[str, Any] = {
+        "total_passes_run": 0,
+        "converged": True,
+        "per_pass": [],
+        "initial_nodes": initial_nodes,
+        "initial_edges": initial_edges,
+        "final_nodes": initial_nodes,
+        "final_edges": initial_edges,
+    }
+
     if initial_nodes == 0:
         print("[Graph Optimizer] Graph is empty. Nothing to optimize.")
-        return
+        return empty_result
 
     print(f"[Graph Optimizer] Loaded: {initial_nodes} nodes, {initial_edges} edges.")
 
-    pairs = find_structurally_equivalent_pairs(
-        G,
-        strategy=strategy,
-        jaccard_threshold=jaccard_threshold,
-        min_shared_neighbors=min_shared_neighbors,
-    )
-    print(f"[Graph Optimizer] Found {len(pairs)} candidate pair(s) ({strategy}).")
+    per_pass_results: list[dict[str, Any]] = []
+    converged = False
 
-    if not pairs:
-        print("[Graph Optimizer] No candidate pairs to verify. Done.")
-        return
+    for pass_num in range(1, max_passes + 1):
+        pass_nodes_before = current.number_of_nodes()
+        pass_edges_before = current.number_of_edges()
 
-    # Build minimal context per pair (neighbor names) for LLM
-    def context_for(a: str, b: str) -> str:
-        neighbors = set(G.neighbors(a)) | set(G.neighbors(b))
-        return "Neighbors: " + ", ".join(sorted(neighbors)[:15])
+        pairs = find_structurally_equivalent_pairs(
+            current,
+            strategy=strategy,
+            jaccard_threshold=jaccard_threshold,
+            min_shared_neighbors=min_shared_neighbors,
+        )
+        print(
+            f"[Graph Optimizer] Pass {pass_num}/{max_passes}: "
+            f"{len(pairs)} candidate pair(s) ({strategy})."
+        )
 
-    merged: list[tuple[str, str]] = []
-    current = G
-    for (a, b) in pairs:
-        context = context_for(a, b)
-        try:
-            result = verify_semantic_equivalence(a, b, context)
-        except Exception as e:
-            print(f"[Graph Optimizer] LLM verification failed for ({a!r}, {b!r}): {e}")
-            continue
-        if not result.get("identical", False):
-            print(f"[Graph Optimizer] Skipped ({a!r}, {b!r}): not identical — {result.get('reason', 'no reason')[:80]}")
-            continue
-        # Decide which to keep (e.g. shorter or lexicographically first)
-        keep, remove = (a, b) if len(a) <= len(b) else (b, a)
-        if not current.has_node(keep) or not current.has_node(remove):
-            continue
-        print(f"[Graph Optimizer] Merging: {remove!r} -> {keep!r}  (reason: {result.get('reason', '')[:60]}...)")
-        current = merge_nodes_and_save(current, keep, remove, working_dir)
-        merged.append((keep, remove))
+        if not pairs:
+            per_pass_results.append({
+                "pass": pass_num,
+                "nodes_before": pass_nodes_before,
+                "nodes_after": pass_nodes_before,
+                "edges_before": pass_edges_before,
+                "edges_after": pass_edges_before,
+                "num_candidate_pairs": 0,
+                "num_merges": 0,
+                "merged_pairs": [],
+            })
+            converged = True
+            print(f"[Graph Optimizer] Pass {pass_num}: no candidates. Converged.")
+            break
+
+        def _context_for(a: str, b: str) -> str:
+            neighbors = set(current.neighbors(a)) | set(current.neighbors(b))
+            return "Neighbors: " + ", ".join(sorted(neighbors)[:15])
+
+        pass_merged: list[tuple[str, str]] = []
+        for a, b in pairs:
+            if not current.has_node(a) or not current.has_node(b):
+                continue
+            context = _context_for(a, b)
+            try:
+                result = verify_semantic_equivalence(a, b, context)
+            except Exception as e:
+                print(f"[Graph Optimizer] LLM verification failed for ({a!r}, {b!r}): {e}")
+                continue
+            if not result.get("identical", False):
+                print(
+                    f"[Graph Optimizer] Skipped ({a!r}, {b!r}): "
+                    f"not identical — {result.get('reason', 'no reason')[:80]}"
+                )
+                continue
+            keep, remove = (a, b) if len(a) <= len(b) else (b, a)
+            if not current.has_node(keep) or not current.has_node(remove):
+                continue
+            print(
+                f"[Graph Optimizer] Pass {pass_num}: merging {remove!r} -> {keep!r}  "
+                f"(reason: {result.get('reason', '')[:60]}...)"
+            )
+            current = merge_nodes_and_save(current, keep, remove, working_dir)
+            pass_merged.append((keep, remove))
+
+        pass_nodes_after = current.number_of_nodes()
+        pass_edges_after = current.number_of_edges()
+
+        per_pass_results.append({
+            "pass": pass_num,
+            "nodes_before": pass_nodes_before,
+            "nodes_after": pass_nodes_after,
+            "edges_before": pass_edges_before,
+            "edges_after": pass_edges_after,
+            "num_candidate_pairs": len(pairs),
+            "num_merges": len(pass_merged),
+            "merged_pairs": list(pass_merged),
+        })
+
+        if not pass_merged:
+            converged = True
+            print(f"[Graph Optimizer] Pass {pass_num}: no merges accepted. Converged.")
+            break
 
     final_nodes = current.number_of_nodes()
     final_edges = current.number_of_edges()
+    total_passes = len(per_pass_results)
     removed_count = initial_nodes - final_nodes
-    if initial_nodes > 0:
-        rate = (removed_count / initial_nodes) * 100
-    else:
-        rate = 0.0
+    rate = (removed_count / initial_nodes * 100) if initial_nodes > 0 else 0.0
 
     print("[Graph Optimizer] ---- Summary ----")
+    print(f"  Passes run: {total_passes}  (converged: {converged})")
     print(f"  Nodes: {initial_nodes} -> {final_nodes}  (removed {removed_count})")
     print(f"  Edges: {initial_edges} -> {final_edges}")
     print(f"  Compression rate (nodes): {rate:.1f}%")
-    print("  Merged pairs:")
-    for keep, remove in merged:
-        print(f"    - {remove!r} merged into {keep!r}")
-    if not merged:
-        print("    (none)")
+    for pr in per_pass_results:
+        print(f"  Pass {pr['pass']}: {pr['num_merges']} merge(s)")
+        for keep, remove in pr["merged_pairs"]:
+            print(f"    - {remove!r} merged into {keep!r}")
     print("[Graph Optimizer] Done.")
+
+    return {
+        "total_passes_run": total_passes,
+        "converged": converged,
+        "per_pass": per_pass_results,
+        "initial_nodes": initial_nodes,
+        "initial_edges": initial_edges,
+        "final_nodes": final_nodes,
+        "final_edges": final_edges,
+    }

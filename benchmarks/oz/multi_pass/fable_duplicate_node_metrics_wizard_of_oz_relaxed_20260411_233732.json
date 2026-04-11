@@ -1,0 +1,200 @@
+{
+  "timestamp_utc": "2026-04-11T23:37:32.654358+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Wizard Of Oz",
+  "metrics": {
+    "nodes_before": 22,
+    "nodes_after": 19,
+    "edges_before": 42,
+    "edges_after": 25,
+    "num_candidate_pairs_before": 16,
+    "num_candidate_pairs_after": 14,
+    "num_merged_pairs": 3,
+    "compression_rate_percent": 13.64
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Kansas",
+        "Toto"
+      ],
+      [
+        "Tornado",
+        "Toto"
+      ],
+      [
+        "Toto",
+        "Yellow Brick Road"
+      ],
+      [
+        "Kansas",
+        "Tornado"
+      ],
+      [
+        "Kansas",
+        "Yellow Brick Road"
+      ],
+      [
+        "Tornado",
+        "Yellow Brick Road"
+      ],
+      [
+        "Scarecrow",
+        "Tin Woodman"
+      ],
+      [
+        "Cowardly Lion",
+        "Scarecrow"
+      ],
+      [
+        "Flying Monkeys",
+        "Scarecrow"
+      ],
+      [
+        "Cowardly Lion",
+        "Tin Woodman"
+      ],
+      [
+        "Flying Monkeys",
+        "Tin Woodman"
+      ],
+      [
+        "Cowardly Lion",
+        "Flying Monkeys"
+      ],
+      [
+        "Wicked Witch",
+        "Wizard"
+      ],
+      [
+        "Evil Sorceress",
+        "Wicked Witch"
+      ],
+      [
+        "Great Oz",
+        "Wizard"
+      ],
+      [
+        "Evil Sorceress",
+        "Great Oz"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Emerald City",
+        "Scarecrow"
+      ],
+      [
+        "Emerald City",
+        "Tin Woodman"
+      ],
+      [
+        "Cowardly Lion",
+        "Emerald City"
+      ],
+      [
+        "Scarecrow",
+        "Tin Woodman"
+      ],
+      [
+        "Cowardly Lion",
+        "Scarecrow"
+      ],
+      [
+        "Flying Monkeys",
+        "Scarecrow"
+      ],
+      [
+        "Scarecrow",
+        "Water"
+      ],
+      [
+        "Cowardly Lion",
+        "Tin Woodman"
+      ],
+      [
+        "Flying Monkeys",
+        "Tin Woodman"
+      ],
+      [
+        "Tin Woodman",
+        "Water"
+      ],
+      [
+        "Cowardly Lion",
+        "Flying Monkeys"
+      ],
+      [
+        "Cowardly Lion",
+        "Water"
+      ],
+      [
+        "Wicked Witch",
+        "Wizard"
+      ],
+      [
+        "Flying Monkeys",
+        "Water"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Dorothy",
+        "merged_alias": "Kansas Girl"
+      },
+      {
+        "kept_node": "Wicked Witch",
+        "merged_alias": "Evil Sorceress"
+      },
+      {
+        "kept_node": "Wizard",
+        "merged_alias": "Great Oz"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.5,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 2,
+  "total_passes_run": 2,
+  "converged": false,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 22,
+      "nodes_after": 20,
+      "edges_before": 42,
+      "edges_after": 34,
+      "num_candidate_pairs": 16,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Wicked Witch",
+          "Evil Sorceress"
+        ],
+        [
+          "Wizard",
+          "Great Oz"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 20,
+      "nodes_after": 19,
+      "edges_before": 34,
+      "edges_after": 25,
+      "num_candidate_pairs": 27,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Dorothy",
+          "Kansas Girl"
+        ]
+      ]
+    }
+  ]
+}

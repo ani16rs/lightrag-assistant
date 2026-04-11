@@ -4,6 +4,7 @@ Fable-based duplicate-node benchmark for LightRAG graph optimization.
 Usage:
     python fable_duplicate_node_benchmark.py --story rumpelstiltskin --mode forced --strategy strict
     python fable_duplicate_node_benchmark.py --story hansel_and_gretel --mode forced --strategy relaxed
+    python fable_duplicate_node_benchmark.py --story wizard_of_oz --mode forced --strategy relaxed --passes 5
 
 Stories:
     rumpelstiltskin   - "Little Man" vs "Rumpelstiltskin" aliases.
@@ -21,6 +22,11 @@ Modes:
 Strategies:
     strict  - Exact neighbor-set equality (original behaviour).
     relaxed - Jaccard similarity threshold with min-shared-neighbor guard.
+
+Passes:
+    1       - Single-pass optimisation (default, original behaviour).
+    >1      - Multi-pass: repeat candidate search on the updated graph until
+              convergence (zero merges) or the pass cap is reached.
 """
 
 from __future__ import annotations
@@ -252,6 +258,13 @@ STORY_REGISTRY: dict[str, tuple[list[tuple[str, str]], list[tuple[str, str]]]] =
     "wizard_of_oz": (_WIZARD_OF_OZ_FORCED, _WIZARD_OF_OZ_NATURAL),
 }
 
+STORY_FOLDER_MAP: dict[str, str] = {
+    "rumpelstiltskin": "rumplestiltskin",
+    "hansel_and_gretel": "hansel_gretel",
+    "cinderella": "cinderella",
+    "wizard_of_oz": "oz",
+}
+
 
 def _reset_working_dir(working_dir: str) -> None:
     if os.path.exists(working_dir):
@@ -329,6 +342,8 @@ def _build_report(
     story: str = "rumpelstiltskin",
     jaccard_threshold: float = NEIGHBOR_JACCARD_THRESHOLD,
     min_shared_neighbors: int = MIN_SHARED_NEIGHBORS,
+    max_passes: int = 1,
+    optimization_result: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     removed_nodes = pre["nodes"] - post["nodes"]
     compression_rate = (removed_nodes / pre["nodes"] * 100.0) if pre["nodes"] else 0.0
@@ -360,6 +375,25 @@ def _build_report(
             "jaccard_threshold": jaccard_threshold,
             "min_shared_neighbors": min_shared_neighbors,
         }
+    if max_passes > 1 and optimization_result is not None:
+        report["max_passes"] = max_passes
+        report["total_passes_run"] = optimization_result["total_passes_run"]
+        report["converged"] = optimization_result["converged"]
+        per_pass_serializable = []
+        for pp in optimization_result["per_pass"]:
+            per_pass_serializable.append({
+                "pass": pp["pass"],
+                "nodes_before": pp["nodes_before"],
+                "nodes_after": pp["nodes_after"],
+                "edges_before": pp["edges_before"],
+                "edges_after": pp["edges_after"],
+                "num_candidate_pairs": pp["num_candidate_pairs"],
+                "num_merges": pp["num_merges"],
+                "merged_pairs": [
+                    list(pair) for pair in pp["merged_pairs"]
+                ],
+            })
+        report["per_pass"] = per_pass_serializable
     return report
 
 
@@ -387,10 +421,18 @@ async def main() -> None:
         help="strict = exact neighbor-set match (original); "
         "relaxed = Jaccard similarity threshold.",
     )
+    parser.add_argument(
+        "--passes",
+        type=int,
+        default=1,
+        help="Max optimization passes (1 = single-pass, >1 = multi-pass "
+        "until convergence or cap). Default: 1.",
+    )
     args = parser.parse_args()
     story: str = args.story
     mode: str = args.mode
     strategy: str = args.strategy
+    max_passes: int = args.passes
 
     _require_openai_api_key()
 
@@ -398,7 +440,10 @@ async def main() -> None:
     variants = forced_variants if mode == "forced" else natural_variants
 
     working_dir = WORKING_DIR
-    print(f"[Benchmark] Story: {story}  Mode: {mode}  Strategy: {strategy}")
+    print(
+        f"[Benchmark] Story: {story}  Mode: {mode}  "
+        f"Strategy: {strategy}  Passes: {max_passes}"
+    )
     print(f"[Benchmark] Resetting working directory: {working_dir}")
     _reset_working_dir(working_dir)
 
@@ -425,7 +470,9 @@ async def main() -> None:
     )
 
     print("[Benchmark] Running optimizer...")
-    run_optimization(working_dir=working_dir, strategy=strategy)
+    opt_result = run_optimization(
+        working_dir=working_dir, strategy=strategy, max_passes=max_passes,
+    )
 
     print("[Benchmark] Collecting post-optimization metrics...")
     post = _graph_snapshot(working_dir, strategy=strategy)
@@ -434,15 +481,29 @@ async def main() -> None:
         f"edges={post['edges']} candidates={post['num_candidate_pairs']}"
     )
 
-    report = _build_report(mode, strategy, pre, post, working_dir, story=story)
+    report = _build_report(
+        mode,
+        strategy,
+        pre,
+        post,
+        working_dir,
+        story=story,
+        max_passes=max_passes,
+        optimization_result=opt_result,
+    )
 
     report_path = os.path.join(working_dir, REPORT_FILENAME)
     with open(report_path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
     print(f"[Benchmark] Metrics written to: {report_path}")
 
-    benchmarks_dir = os.path.join(os.path.dirname(working_dir) or ".", "benchmarks")
+    # Archive to benchmarks/<fable_folder>/<single_pass|multi_pass>/
+    benchmarks_root = os.path.join(os.path.dirname(working_dir) or ".", "benchmarks")
+    fable_folder = STORY_FOLDER_MAP.get(story, story)
+    pass_folder = "multi_pass" if max_passes > 1 else "single_pass"
+    benchmarks_dir = os.path.join(benchmarks_root, fable_folder, pass_folder)
     os.makedirs(benchmarks_dir, exist_ok=True)
+
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     archive_name = f"fable_duplicate_node_metrics_{story}_{strategy}_{ts}.json"
     archive_path = os.path.join(benchmarks_dir, archive_name)
