@@ -6,7 +6,9 @@ Last updated from agent transcripts
 f9e9e3a0-a081-4269-b8db-080abfd51be0 (multi-pass optimizer, per-fable
 single_pass/multi_pass archives, stale-pair crash fix), and
 7c6e00e3-8771-4df0-88a5-73d18cf4c860 (ground-truth ER metrics P/R/F1,
-extraction-variance behavior on Wizard of Oz).
+extraction-variance behavior on Wizard of Oz), and
+59cd205b-5ff4-44c0-a962-551cbacf122e (thesis handoff, metric inventory,
+implementation priority order, where ground truth comes from).
 
 Each run still overwrites `./rag_storage/fable_duplicate_node_metrics.json`
 (latest convenience copy). Historical copies live under
@@ -234,3 +236,35 @@ and story id in the basename (see items 13-14, 20).
     (higher FP / more LLM calls). Use **`--mode forced`** first when validating
     ER metrics so failures are easier to attribute to the optimizer vs prose
     extraction noise.
+
+28. Roadmap and priority order (transcript 59cd205b, spring 2026)
+    Recommended sequence was: (1) multi-pass optimization so later passes see
+    an updated graph — implemented later (see item 20, transcript f9e9e3a0);
+    (2) ground-truth merge quality (precision / recall / F1) on fables —
+    implemented (items 23–24, transcript 7c6e00e3); (3) benchmark ergonomics
+    and sweeps; (4) retrieval / answer-quality before vs after; (5) public ER
+    data (e.g. Walmart–Amazon) after fables are solid; (6) scaling / cost
+    logging. Items (3)–(6) remain open or partial depending on repo state.
+
+29. Where “known” alias pairs come from (transcript 59cd205b)
+    They are not inferred from the graph automatically. The benchmark author
+    defines parallel forced (or natural) variants that swap exactly one surface
+    name per duplicate entity while keeping anchor strings identical — so the
+    intended equivalences are **ground truth by construction**, documented in
+    comments and now in `EXPECTED_ALIAS_PAIRS` for scoring.
+
+30. Roadblock: **unlabeled** corpora (news, sports commentary, arbitrary web text)
+    Issue: Classical ER **precision / recall / F1** require a set of true
+    duplicate pairs. Without labels, there is nothing to compare `merged_aliases`
+    against; an empty or ad-hoc `EXPECTED_ALIAS_PAIRS` does not measure real
+    correctness. This is a fundamental limitation of supervised-style metrics,
+    not something `er_metrics` can fix alone.
+    Resolution / direction (discussed in 7c6e00e3 and 59cd205b, **not** shipped
+    as a full feature set): use **proxy** signals that need no gold pairs, e.g.
+    candidate **acceptance rate** (merges vs structural candidates), post-opt
+    **residual candidate** counts, optional **verifier confidence** in JSON,
+    **self-consistency** re-checks on a sample of merges, lightweight **graph**
+    heuristics (degree / components), and **downstream retrieval** quality
+    (pre/post `aquery` with a judge) — trade off cost vs signal. Labeled fable
+    `er_metrics` and unlabeled proxies are complementary; implement proxies under
+    a separate report key (e.g. `runtime_quality`) when pursued.
