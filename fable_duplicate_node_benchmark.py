@@ -258,12 +258,84 @@ STORY_REGISTRY: dict[str, tuple[list[tuple[str, str]], list[tuple[str, str]]]] =
     "wizard_of_oz": (_WIZARD_OF_OZ_FORCED, _WIZARD_OF_OZ_NATURAL),
 }
 
+# ---------------------------------------------------------------------------
+# Ground-truth alias pairs per story.
+#
+# Used to compute entity-resolution precision / recall / F1 by comparing
+# the optimizer's merged aliases against these known-correct pairs.
+# Each pair is an unordered frozenset of two entity names.
+# ---------------------------------------------------------------------------
+
+EXPECTED_ALIAS_PAIRS: dict[str, set[frozenset[str]]] = {
+    "rumpelstiltskin": {
+        frozenset({"Little Man", "Rumpelstiltskin"}),
+    },
+    "hansel_and_gretel": {
+        frozenset({"Witch", "Old Woman"}),
+    },
+    "cinderella": {
+        frozenset({"Fairy Godmother", "Magical Woman"}),
+    },
+    "wizard_of_oz": {
+        frozenset({"Dorothy", "Kansas Girl"}),
+        frozenset({"Wicked Witch", "Evil Sorceress"}),
+        frozenset({"Wizard", "Great Oz"}),
+    },
+}
+
 STORY_FOLDER_MAP: dict[str, str] = {
     "rumpelstiltskin": "rumplestiltskin",
     "hansel_and_gretel": "hansel_gretel",
     "cinderella": "cinderella",
     "wizard_of_oz": "oz",
 }
+
+
+def _normalize_pair(a: str, b: str) -> frozenset[str]:
+    """Canonical form for comparing merge pairs case-insensitively."""
+    return frozenset({a.strip().lower(), b.strip().lower()})
+
+
+def _compute_er_metrics(
+    merged_aliases: list[dict[str, str]],
+    expected_pairs: set[frozenset[str]],
+) -> dict[str, Any]:
+    """Compare predicted merges against ground-truth alias pairs.
+
+    Returns dict with tp, fp, fn, precision, recall, f1,
+    plus missed_pairs and spurious_merges for diagnostics.
+    """
+    predicted = {
+        _normalize_pair(m["kept_node"], m["merged_alias"])
+        for m in merged_aliases
+    }
+    expected_norm = {
+        frozenset({s.lower() for s in pair})
+        for pair in expected_pairs
+    }
+
+    tp = len(predicted & expected_norm)
+    fp = len(predicted - expected_norm)
+    fn = len(expected_norm - predicted)
+
+    precision = tp / (tp + fp) if (tp + fp) else 0.0
+    recall = tp / (tp + fn) if (tp + fn) else 0.0
+    f1 = (2 * precision * recall / (precision + recall)
+          if (precision + recall) else 0.0)
+
+    missed = [sorted(p) for p in (expected_norm - predicted)]
+    spurious = [sorted(p) for p in (predicted - expected_norm)]
+
+    return {
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "precision": round(precision, 4),
+        "recall": round(recall, 4),
+        "f1": round(f1, 4),
+        "missed_pairs": missed,
+        "spurious_merges": spurious,
+    }
 
 
 def _reset_working_dir(working_dir: str) -> None:
@@ -348,6 +420,9 @@ def _build_report(
     removed_nodes = pre["nodes"] - post["nodes"]
     compression_rate = (removed_nodes / pre["nodes"] * 100.0) if pre["nodes"] else 0.0
     merged_aliases = _extract_merged_aliases_from_graph(working_dir)
+    expected = EXPECTED_ALIAS_PAIRS.get(story, set())
+    er_metrics = _compute_er_metrics(merged_aliases, expected)
+
     report: dict[str, Any] = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "mode": mode,
@@ -364,6 +439,7 @@ def _build_report(
             "num_merged_pairs": len(merged_aliases),
             "compression_rate_percent": round(compression_rate, 2),
         },
+        "er_metrics": er_metrics,
         "details": {
             "candidate_pairs_before": pre["candidate_pairs"],
             "candidate_pairs_after": post["candidate_pairs"],
@@ -491,6 +567,17 @@ async def main() -> None:
         max_passes=max_passes,
         optimization_result=opt_result,
     )
+
+    er = report["er_metrics"]
+    print(
+        f"[Benchmark] ER metrics: P={er['precision']:.2f}  "
+        f"R={er['recall']:.2f}  F1={er['f1']:.2f}  "
+        f"(TP={er['tp']} FP={er['fp']} FN={er['fn']})"
+    )
+    if er["missed_pairs"]:
+        print(f"[Benchmark] Missed pairs: {er['missed_pairs']}")
+    if er["spurious_merges"]:
+        print(f"[Benchmark] Spurious merges: {er['spurious_merges']}")
 
     report_path = os.path.join(working_dir, REPORT_FILENAME)
     with open(report_path, "w", encoding="utf-8") as f:

@@ -4,7 +4,9 @@ Last updated from agent transcripts
 96d46cfc-14ad-455a-b037-24dc45ca0b83 (optimizer A/B, archives, git baseline),
 415443c7-4b1b-409e-9221-2bb1b02b4cce (testing roadmap, multi-story bench), and
 f9e9e3a0-a081-4269-b8db-080abfd51be0 (multi-pass optimizer, per-fable
-single_pass/multi_pass archives, stale-pair crash fix).
+single_pass/multi_pass archives, stale-pair crash fix), and
+7c6e00e3-8771-4df0-88a5-73d18cf4c860 (ground-truth ER metrics P/R/F1,
+extraction-variance behavior on Wizard of Oz).
 
 Each run still overwrites `./rag_storage/fable_duplicate_node_metrics.json`
 (latest convenience copy). Historical copies live under
@@ -184,7 +186,51 @@ and story id in the basename (see items 13-14, 20).
     earlier merge in the same pass).
 
 22. Multi-pass validation (Wizard of Oz, forced, relaxed, local run after fix):
-    Two passes merged all three intended alias pairs (22 → 19 nodes, ~13.6%
-    compression in that run); pass 2 picked up Kansas Girl → Dorothy after pass
-    1 merges. Stale pairs in the pass-1 list (e.g. referencing nodes already
-    contracted) are skipped by the guard in item 21.
+    In a favorable extraction, two passes merged all three intended alias pairs
+    (e.g. 22 → 19 nodes, ~13.6% compression); pass 2 picked up Kansas Girl →
+    Dorothy after pass 1 merges. With different LightRAG extractions, two passes
+    may only merge two of three pairs (see item 27). Stale pairs in the pass-1
+    list (e.g. referencing nodes already contracted) are skipped by the guard
+    in item 21.
+
+23. Benchmark reported compression but not merge **correctness** vs known aliases
+    Resolution (transcript 7c6e00e3): In `fable_duplicate_node_benchmark.py`,
+    added `EXPECTED_ALIAS_PAIRS` (per-story frozensets), `_normalize_pair` for
+    case-insensitive unordered pairs, `_compute_er_metrics` (TP/FP/FN,
+    precision/recall/F1, `missed_pairs`, `spurious_merges`). `_build_report`
+    adds `"er_metrics"`; `main()` prints an ER summary and lists missed/spurious
+    pairs when non-empty. `graph_optimizer.py` unchanged.
+
+24. No structured ground truth before ER metrics
+    Prior state: alias intent only in comments and variant prose; humans inferred
+    correctness from `merged_aliases`. `EXPECTED_ALIAS_PAIRS` is the first
+    machine-comparable registry for scoring.
+
+25. Ground-truth P/R/F1 require **labeled** duplicate pairs
+    Issue: For open-ended text (e.g. news) with no `EXPECTED_ALIAS_PAIRS`,
+    traditional ER precision/recall/F1 are undefined; empty expected set yields
+    no meaningful correctness signal.
+    Resolution: Treat these metrics as **evaluation/benchmark-only** on stories
+    (or any corpus where pairs are declared). Unlabeled “runtime quality”
+    signals (acceptance rate, verifier confidence, re-checks, retrieval before/
+    after) were discussed as optional follow-ups, not implemented here.
+
+26. ER metrics are computed on the **final** post-optimization graph only
+    They use cumulative `merged_aliases` from the GraphML alias fields, not
+    per-pass intermediate graphs. Per-pass P/R/F1 would need extra wiring if
+    required later.
+
+27. Wizard of Oz: **which** alias pair fails varies across runs (often 2/3 merges
+    with `--passes 2`)
+    Issue: Not a bug in ER metrics or the optimizer logic. **LightRAG entity/
+    relation extraction** (`ainsert`) is variable: parallel forced variants can
+    yield different relation counts and neighborhoods for “the same” template,
+    so one pair may share only one neighbor and fall below `MIN_SHARED_NEIGHBORS`
+    (2) and/or `NEIGHBOR_JACCARD_THRESHOLD` (0.5) — it never becomes a candidate.
+    Merge order in pass 1 also depends on the extracted graph.
+    Mitigation: Use **`--passes` large enough** (e.g. 5): merging some pairs
+    collapses alias “pollution” in shared neighborhoods so remaining pairs can
+    cross the threshold in a later pass (cascade). Alternatively tune thresholds
+    (higher FP / more LLM calls). Use **`--mode forced`** first when validating
+    ER metrics so failures are easier to attribute to the optimizer vs prose
+    extraction noise.
