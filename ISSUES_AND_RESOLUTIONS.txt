@@ -10,7 +10,7 @@ extraction-variance behavior on Wizard of Oz), and
 59cd205b-5ff4-44c0-a962-551cbacf122e (thesis handoff, metric inventory,
 implementation priority order, where ground truth comes from).
 
-Each run still overwrites `./rag_storage/fable_duplicate_node_metrics.json`
+Each run still overwrites `./rag_storage/duplicate_node_metrics.json`
 (latest convenience copy). Historical copies live under
 `./benchmarks/<fable>/single_pass/` or `.../multi_pass/` with UTC timestamps
 and story id in the basename (see items 13-14, 20).
@@ -30,9 +30,9 @@ and story id in the basename (see items 13-14, 20).
    clear `RuntimeError` if the graph is still empty after seeding.
 
 4. Fable-based metrics before a full dataset; controlled vs prose corpora
-   Resolution: Added `fable_duplicate_node_benchmark.py`: reset `WORKING_DIR`,
+   Resolution: Added `duplicate_node_benchmark.py`: reset `WORKING_DIR`,
    seed variants, snapshot before/after `run_optimization`, write
-   `fable_duplicate_node_metrics.json`. Added `--mode forced` (templated facts)
+   `duplicate_node_metrics.json`. Added `--mode forced` (templated facts)
    vs `--mode natural` (prose); report includes `"mode"`.
 
 5. Natural / loose Tortoise–Hare-style text: few or wrong merge candidates
@@ -65,7 +65,7 @@ and story id in the basename (see items 13-14, 20).
 9. Need a frozen baseline before changing structural matching + a fair compare
    workflow
    Resolution: Commit pinned metrics under `benchmarks/` (e.g.
-   `fable_duplicate_node_metrics_baseline_strict.json` before Jaccard work,
+   `duplicate_node_metrics_baseline_strict.json` before Jaccard work,
    recorded at commit d7b011a). Re-run the same benchmark after code changes
    and `diff` JSON reports. Optional: copy `graph_chunk_entity_relation.graphml`
    after seeding (before optimization) and re-run only `run_optimization` on
@@ -83,7 +83,7 @@ and story id in the basename (see items 13-14, 20).
     excluded. LLM verification remains the merge gate.
 
 11. Reproducible A/B without maintaining two codebases
-    Resolution: `fable_duplicate_node_benchmark.py` accepts
+    Resolution: `duplicate_node_benchmark.py` accepts
     `--strategy strict|relaxed` (default `strict`), threads the same parameters
     into `_graph_snapshot` and `run_optimization`, and adds `"strategy"` to the
     JSON report; relaxed runs also include `"relaxed_params"` (threshold and min
@@ -97,9 +97,9 @@ and story id in the basename (see items 13-14, 20).
     you archived under `benchmarks/` — exact numbers vary with extraction and model.
 
 13. Re-running the benchmark overwrote prior archived JSON when the archive name
-    was only `fable_duplicate_node_metrics_{strategy}.json`.
+    was only `duplicate_node_metrics_{strategy}.json`.
     Resolution: Include a UTC stamp in the archive basename, e.g.
-    `fable_duplicate_node_metrics_{story}_{strategy}_%Y%m%d_%H%M%S.json`, so
+    `duplicate_node_metrics_{story}_{strategy}_%Y%m%d_%H%M%S.json`, so
     each run accumulates a new file in `benchmarks/`.
 
 14. Need a durable visual record of the graph before vs after optimization.
@@ -113,7 +113,7 @@ and story id in the basename (see items 13-14, 20).
 
 15. Scaling tests beyond one fable; Walmart–Amazon CSV later; commands run locally
     Resolution: Adopted a testing roadmap: you run all terminal commands
-    manually. Phase A — `STORY_REGISTRY` in `fable_duplicate_node_benchmark.py`
+    manually. Phase A — `STORY_REGISTRY` in `duplicate_node_benchmark.py`
     maps story id → `(forced_variants, natural_variants)`; CLI `--story <id>`
     (default `rumpelstiltskin`); `"dataset"` in the report derives from the story
     id. Phase B — optional forced/natural × strict/relaxed matrix. Phase C —
@@ -196,7 +196,7 @@ and story id in the basename (see items 13-14, 20).
     in item 21.
 
 23. Benchmark reported compression but not merge **correctness** vs known aliases
-    Resolution (transcript 7c6e00e3): In `fable_duplicate_node_benchmark.py`,
+    Resolution (transcript 7c6e00e3): In `duplicate_node_benchmark.py`,
     added `EXPECTED_ALIAS_PAIRS` (per-story frozensets), `_normalize_pair` for
     case-insensitive unordered pairs, `_compute_er_metrics` (TP/FP/FN,
     precision/recall/F1, `missed_pairs`, `spurious_merges`). `_build_report`

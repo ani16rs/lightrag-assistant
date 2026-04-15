@@ -1,0 +1,182 @@
+{
+  "timestamp_utc": "2026-04-14T01:49:07.447023+00:00",
+  "mode": "forced",
+  "strategy": "strict",
+  "working_dir": "./rag_storage",
+  "dataset": "Wizard Of Oz",
+  "metrics": {
+    "nodes_before": 22,
+    "nodes_after": 22,
+    "edges_before": 41,
+    "edges_after": 41,
+    "num_candidate_pairs_before": 15,
+    "num_candidate_pairs_after": 15,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "dorothy",
+        "kansas girl"
+      ],
+      [
+        "great oz",
+        "wizard"
+      ],
+      [
+        "evil sorceress",
+        "wicked witch"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Kansas",
+        "Toto"
+      ],
+      [
+        "Kansas",
+        "Tornado"
+      ],
+      [
+        "Kansas",
+        "Munchkinland"
+      ],
+      [
+        "Tornado",
+        "Toto"
+      ],
+      [
+        "Munchkinland",
+        "Toto"
+      ],
+      [
+        "Munchkinland",
+        "Tornado"
+      ],
+      [
+        "Scarecrow",
+        "Tin Woodman"
+      ],
+      [
+        "Cowardly Lion",
+        "Scarecrow"
+      ],
+      [
+        "Cowardly Lion",
+        "Tin Woodman"
+      ],
+      [
+        "Brain",
+        "Water"
+      ],
+      [
+        "Heart",
+        "Water"
+      ],
+      [
+        "Courage",
+        "Water"
+      ],
+      [
+        "Brain",
+        "Heart"
+      ],
+      [
+        "Brain",
+        "Courage"
+      ],
+      [
+        "Courage",
+        "Heart"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Kansas",
+        "Toto"
+      ],
+      [
+        "Kansas",
+        "Tornado"
+      ],
+      [
+        "Kansas",
+        "Munchkinland"
+      ],
+      [
+        "Tornado",
+        "Toto"
+      ],
+      [
+        "Munchkinland",
+        "Toto"
+      ],
+      [
+        "Munchkinland",
+        "Tornado"
+      ],
+      [
+        "Scarecrow",
+        "Tin Woodman"
+      ],
+      [
+        "Cowardly Lion",
+        "Scarecrow"
+      ],
+      [
+        "Cowardly Lion",
+        "Tin Woodman"
+      ],
+      [
+        "Brain",
+        "Water"
+      ],
+      [
+        "Heart",
+        "Water"
+      ],
+      [
+        "Courage",
+        "Water"
+      ],
+      [
+        "Brain",
+        "Heart"
+      ],
+      [
+        "Brain",
+        "Courage"
+      ],
+      [
+        "Courage",
+        "Heart"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "max_passes": 2,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 22,
+      "nodes_after": 22,
+      "edges_before": 41,
+      "edges_after": 41,
+      "num_candidate_pairs": 15,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

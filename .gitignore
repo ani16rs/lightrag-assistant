@@ -1,5 +1,6 @@
 project_context.md
 
+report/
 # LightRAG storage (Do NOT commit this!)
 rag_storage/
 *.graphml

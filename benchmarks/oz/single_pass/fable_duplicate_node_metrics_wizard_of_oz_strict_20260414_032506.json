@@ -1,0 +1,127 @@
+{
+  "timestamp_utc": "2026-04-14T03:25:06.152144+00:00",
+  "mode": "natural",
+  "strategy": "strict",
+  "working_dir": "./rag_storage",
+  "dataset": "Wizard Of Oz",
+  "metrics": {
+    "nodes_before": 23,
+    "nodes_after": 23,
+    "edges_before": 45,
+    "edges_after": 45,
+    "num_candidate_pairs_before": 10,
+    "num_candidate_pairs_after": 10,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "evil sorceress",
+        "wicked witch"
+      ],
+      [
+        "great oz",
+        "wizard"
+      ],
+      [
+        "dorothy",
+        "kansas girl"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Tornado",
+        "Toto"
+      ],
+      [
+        "Scarecrow",
+        "Tin Woodman"
+      ],
+      [
+        "Cowardly Lion",
+        "Scarecrow"
+      ],
+      [
+        "Cowardly Lion",
+        "Tin Woodman"
+      ],
+      [
+        "Brain",
+        "Heart"
+      ],
+      [
+        "Brain",
+        "Courage"
+      ],
+      [
+        "Brain",
+        "Wizard's Court"
+      ],
+      [
+        "Courage",
+        "Heart"
+      ],
+      [
+        "Heart",
+        "Wizard's Court"
+      ],
+      [
+        "Courage",
+        "Wizard's Court"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Tornado",
+        "Toto"
+      ],
+      [
+        "Scarecrow",
+        "Tin Woodman"
+      ],
+      [
+        "Cowardly Lion",
+        "Scarecrow"
+      ],
+      [
+        "Cowardly Lion",
+        "Tin Woodman"
+      ],
+      [
+        "Brain",
+        "Heart"
+      ],
+      [
+        "Brain",
+        "Courage"
+      ],
+      [
+        "Brain",
+        "Wizard's Court"
+      ],
+      [
+        "Courage",
+        "Heart"
+      ],
+      [
+        "Heart",
+        "Wizard's Court"
+      ],
+      [
+        "Courage",
+        "Wizard's Court"
+      ]
+    ],
+    "merged_aliases": []
+  }
+}

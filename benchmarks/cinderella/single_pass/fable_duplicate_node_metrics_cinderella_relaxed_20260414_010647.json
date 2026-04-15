@@ -1,0 +1,41 @@
+{
+  "timestamp_utc": "2026-04-14T01:06:47.006215+00:00",
+  "mode": "natural",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Cinderella",
+  "metrics": {
+    "nodes_before": 9,
+    "nodes_after": 9,
+    "edges_before": 11,
+    "edges_after": 11,
+    "num_candidate_pairs_before": 0,
+    "num_candidate_pairs_after": 0,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "fairy godmother",
+        "magical woman"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [],
+    "candidate_pairs_after": [],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.5,
+    "min_shared_neighbors": 2
+  }
+}

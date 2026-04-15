@@ -1,0 +1,83 @@
+{
+  "timestamp_utc": "2026-04-14T00:35:11.517243+00:00",
+  "mode": "natural",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Hansel And Gretel",
+  "metrics": {
+    "nodes_before": 9,
+    "nodes_after": 8,
+    "edges_before": 11,
+    "edges_after": 8,
+    "num_candidate_pairs_before": 6,
+    "num_candidate_pairs_after": 4,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 11.11
+  },
+  "er_metrics": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "missed_pairs": [],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Forest",
+        "Witch"
+      ],
+      [
+        "Old Woman",
+        "Witch"
+      ],
+      [
+        "Cottage",
+        "Hansel"
+      ],
+      [
+        "Cottage",
+        "Gretel"
+      ],
+      [
+        "Forest",
+        "Old Woman"
+      ],
+      [
+        "Gretel",
+        "Hansel"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Forest",
+        "Witch"
+      ],
+      [
+        "Cottage",
+        "Hansel"
+      ],
+      [
+        "Cottage",
+        "Gretel"
+      ],
+      [
+        "Gretel",
+        "Hansel"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Witch",
+        "merged_alias": "Old Woman"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.5,
+    "min_shared_neighbors": 2
+  }
+}

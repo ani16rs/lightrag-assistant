@@ -1,0 +1,212 @@
+{
+  "timestamp_utc": "2026-04-14T03:38:46.893745+00:00",
+  "mode": "natural",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Wizard Of Oz",
+  "metrics": {
+    "nodes_before": 22,
+    "nodes_after": 20,
+    "edges_before": 39,
+    "edges_after": 24,
+    "num_candidate_pairs_before": 34,
+    "num_candidate_pairs_after": 6,
+    "num_merged_pairs": 2,
+    "compression_rate_percent": 9.09
+  },
+  "er_metrics": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.6667,
+    "f1": 0.8,
+    "missed_pairs": [
+      [
+        "evil sorceress",
+        "wicked witch"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Dorothy",
+        "Kansas Girl"
+      ],
+      [
+        "Kansas",
+        "Toto"
+      ],
+      [
+        "Tornado",
+        "Toto"
+      ],
+      [
+        "Munchkinland",
+        "Toto"
+      ],
+      [
+        "Ruby Slippers",
+        "Toto"
+      ],
+      [
+        "Toto",
+        "Yellow Brick Road"
+      ],
+      [
+        "Tin Woodman",
+        "Toto"
+      ],
+      [
+        "Cowardly Lion",
+        "Toto"
+      ],
+      [
+        "Flying Monkeys",
+        "Toto"
+      ],
+      [
+        "Kansas",
+        "Tornado"
+      ],
+      [
+        "Kansas",
+        "Munchkinland"
+      ],
+      [
+        "Kansas",
+        "Ruby Slippers"
+      ],
+      [
+        "Kansas",
+        "Yellow Brick Road"
+      ],
+      [
+        "Kansas",
+        "Tin Woodman"
+      ],
+      [
+        "Cowardly Lion",
+        "Kansas"
+      ],
+      [
+        "Flying Monkeys",
+        "Kansas"
+      ],
+      [
+        "Munchkinland",
+        "Tornado"
+      ],
+      [
+        "Ruby Slippers",
+        "Tornado"
+      ],
+      [
+        "Tornado",
+        "Yellow Brick Road"
+      ],
+      [
+        "Tin Woodman",
+        "Tornado"
+      ],
+      [
+        "Cowardly Lion",
+        "Tornado"
+      ],
+      [
+        "Flying Monkeys",
+        "Tornado"
+      ],
+      [
+        "Munchkinland",
+        "Ruby Slippers"
+      ],
+      [
+        "Munchkinland",
+        "Yellow Brick Road"
+      ],
+      [
+        "Munchkinland",
+        "Tin Woodman"
+      ],
+      [
+        "Cowardly Lion",
+        "Munchkinland"
+      ],
+      [
+        "Flying Monkeys",
+        "Munchkinland"
+      ],
+      [
+        "Ruby Slippers",
+        "Yellow Brick Road"
+      ],
+      [
+        "Scarecrow",
+        "Tin Woodman"
+      ],
+      [
+        "Cowardly Lion",
+        "Scarecrow"
+      ],
+      [
+        "Flying Monkeys",
+        "Scarecrow"
+      ],
+      [
+        "Great Oz",
+        "Wizard"
+      ],
+      [
+        "Cowardly Lion",
+        "Tin Woodman"
+      ],
+      [
+        "Flying Monkeys",
+        "Water"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Evil Sorceress",
+        "Wicked Witch"
+      ],
+      [
+        "Scarecrow",
+        "Tin Woodman"
+      ],
+      [
+        "Cowardly Lion",
+        "Scarecrow"
+      ],
+      [
+        "Flying Monkeys",
+        "Scarecrow"
+      ],
+      [
+        "Cowardly Lion",
+        "Tin Woodman"
+      ],
+      [
+        "Flying Monkeys",
+        "Water"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Dorothy",
+        "merged_alias": "Kansas Girl"
+      },
+      {
+        "kept_node": "Wizard",
+        "merged_alias": "Great Oz"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.5,
+    "min_shared_neighbors": 2
+  }
+}

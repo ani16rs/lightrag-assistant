@@ -1,0 +1,110 @@
+{
+  "timestamp_utc": "2026-04-14T02:59:04.432311+00:00",
+  "mode": "forced",
+  "strategy": "strict",
+  "working_dir": "./rag_storage",
+  "dataset": "Wizard Of Oz",
+  "metrics": {
+    "nodes_before": 22,
+    "nodes_after": 22,
+    "edges_before": 41,
+    "edges_after": 41,
+    "num_candidate_pairs_before": 6,
+    "num_candidate_pairs_after": 6,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "dorothy",
+        "kansas girl"
+      ],
+      [
+        "great oz",
+        "wizard"
+      ],
+      [
+        "evil sorceress",
+        "wicked witch"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Kansas",
+        "Toto"
+      ],
+      [
+        "Kansas",
+        "Tornado"
+      ],
+      [
+        "Kansas",
+        "Water"
+      ],
+      [
+        "Tornado",
+        "Toto"
+      ],
+      [
+        "Toto",
+        "Water"
+      ],
+      [
+        "Tornado",
+        "Water"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Kansas",
+        "Toto"
+      ],
+      [
+        "Kansas",
+        "Tornado"
+      ],
+      [
+        "Kansas",
+        "Water"
+      ],
+      [
+        "Tornado",
+        "Toto"
+      ],
+      [
+        "Toto",
+        "Water"
+      ],
+      [
+        "Tornado",
+        "Water"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "max_passes": 3,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 22,
+      "nodes_after": 22,
+      "edges_before": 41,
+      "edges_after": 41,
+      "num_candidate_pairs": 6,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

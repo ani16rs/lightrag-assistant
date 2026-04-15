@@ -1,0 +1,68 @@
+[
+  {
+    "id": "rumpelstiltskin",
+    "category": "fables",
+    "title": "Rumpelstiltskin",
+    "alias_pairs": [
+      ["Little Man", "Rumpelstiltskin"]
+    ],
+    "forced_variants": [
+      ["forced_little_man", "Little Man spun Straw into Gold for Maiden in Castle. Little Man made a Deal with Maiden in Castle. Little Man demanded Baby from Maiden. King locked Maiden in Castle."],
+      ["forced_rumpelstiltskin", "Rumpelstiltskin spun Straw into Gold for Maiden in Castle. Rumpelstiltskin made a Deal with Maiden in Castle. Rumpelstiltskin demanded Baby from Maiden. King locked Maiden in Castle."]
+    ],
+    "natural_variants": [
+      ["natural_a_little_man", "A little man appeared in the Castle and offered to help the Maiden. The little man spun Straw into Gold for the Maiden overnight. The little man struck a Deal with the Maiden for her firstborn Baby. The King was pleased and kept the Maiden in the Castle."],
+      ["natural_b_rumpelstiltskin", "Rumpelstiltskin appeared in the Castle and offered to help the Maiden. Rumpelstiltskin spun Straw into Gold for the Maiden overnight. Rumpelstiltskin struck a Deal with the Maiden for her firstborn Baby. The King was pleased and kept the Maiden in the Castle."]
+    ]
+  },
+  {
+    "id": "hansel_and_gretel",
+    "category": "fables",
+    "title": "Hansel And Gretel",
+    "alias_pairs": [
+      ["Witch", "Old Woman"]
+    ],
+    "forced_variants": [
+      ["forced_witch", "Witch lured Hansel and Gretel to Cottage in Forest. Witch trapped Hansel in Cottage. Witch forced Gretel to work at Oven. Hansel and Gretel escaped from Cottage into Forest."],
+      ["forced_old_woman", "Old Woman lured Hansel and Gretel to Cottage in Forest. Old Woman trapped Hansel in Cottage. Old Woman forced Gretel to work at Oven. Hansel and Gretel escaped from Cottage into Forest."]
+    ],
+    "natural_variants": [
+      ["natural_a_witch", "A wicked Witch lived in a Cottage deep in the Forest. The Witch lured Hansel and Gretel inside with sweets. The Witch locked Hansel in a cage and made Gretel tend the Oven. Hansel and Gretel outsmarted the Witch and fled into the Forest."],
+      ["natural_b_old_woman", "An Old Woman lived in a Cottage deep in the Forest. The Old Woman lured Hansel and Gretel inside with sweets. The Old Woman locked Hansel in a cage and made Gretel tend the Oven. Hansel and Gretel outsmarted the Old Woman and fled into the Forest."]
+    ]
+  },
+  {
+    "id": "cinderella",
+    "category": "fables",
+    "title": "Cinderella",
+    "alias_pairs": [
+      ["Fairy Godmother", "Magical Woman"]
+    ],
+    "forced_variants": [
+      ["forced_fairy_godmother", "Fairy Godmother transformed Pumpkin into Carriage for Cinderella. Fairy Godmother gave Glass Slipper to Cinderella. Fairy Godmother sent Cinderella to Ball at Palace. Prince danced with Cinderella at Ball."],
+      ["forced_magical_woman", "Magical Woman transformed Pumpkin into Carriage for Cinderella. Magical Woman gave Glass Slipper to Cinderella. Magical Woman sent Cinderella to Ball at Palace. Prince danced with Cinderella at Ball."]
+    ],
+    "natural_variants": [
+      ["natural_a_fairy_godmother", "The Fairy Godmother appeared and transformed a Pumpkin into a golden Carriage for Cinderella. The Fairy Godmother gifted Cinderella a Glass Slipper and sent her to the Ball at the Palace. The Prince was enchanted and danced with Cinderella at the Ball."],
+      ["natural_b_magical_woman", "A Magical Woman appeared and transformed a Pumpkin into a golden Carriage for Cinderella. The Magical Woman gifted Cinderella a Glass Slipper and sent her to the Ball at the Palace. The Prince was enchanted and danced with Cinderella at the Ball."]
+    ]
+  },
+  {
+    "id": "wizard_of_oz",
+    "category": "fables",
+    "title": "Wizard Of Oz",
+    "alias_pairs": [
+      ["Dorothy", "Kansas Girl"],
+      ["Wicked Witch", "Evil Sorceress"],
+      ["Wizard", "Great Oz"]
+    ],
+    "forced_variants": [
+      ["forced_dorothy", "Dorothy lived in Kansas with Toto. Tornado carried Dorothy from Kansas to Munchkinland. Glinda gave Ruby Slippers to Dorothy in Munchkinland. Dorothy followed Yellow Brick Road to Emerald City with Scarecrow and Tin Woodman and Cowardly Lion. Wicked Witch sent Flying Monkeys after Dorothy in Munchkinland. Wicked Witch threatened Scarecrow and Tin Woodman and Cowardly Lion. Dorothy defeated Wicked Witch with Water. Wizard ruled Emerald City. Dorothy met Wizard in Emerald City. Scarecrow asked Wizard for Brain in Emerald City. Tin Woodman asked Wizard for Heart in Emerald City. Cowardly Lion asked Wizard for Courage in Emerald City. Dorothy returned to Kansas with Toto and Ruby Slippers."],
+      ["forced_kansas_girl", "Kansas Girl lived in Kansas with Toto. Tornado carried Kansas Girl from Kansas to Munchkinland. Glinda gave Ruby Slippers to Kansas Girl in Munchkinland. Kansas Girl followed Yellow Brick Road to Emerald City with Scarecrow and Tin Woodman and Cowardly Lion. Evil Sorceress sent Flying Monkeys after Kansas Girl in Munchkinland. Evil Sorceress threatened Scarecrow and Tin Woodman and Cowardly Lion. Kansas Girl defeated Evil Sorceress with Water. Great Oz ruled Emerald City. Kansas Girl met Great Oz in Emerald City. Scarecrow asked Great Oz for Brain in Emerald City. Tin Woodman asked Great Oz for Heart in Emerald City. Cowardly Lion asked Great Oz for Courage in Emerald City. Kansas Girl returned to Kansas with Toto and Ruby Slippers."]
+    ],
+    "natural_variants": [
+      ["natural_a_dorothy", "Dorothy lived a quiet life in Kansas with her dog Toto. One day a fierce Tornado swept Dorothy from Kansas to the land of Munchkinland. The kind Glinda presented Dorothy with the magical Ruby Slippers in Munchkinland. Dorothy journeyed along the Yellow Brick Road toward the Emerald City, joined by the Scarecrow, the Tin Woodman, and the Cowardly Lion. The Wicked Witch who ruled Munchkinland sent her Flying Monkeys after Dorothy. The Wicked Witch also threatened the Scarecrow, the Tin Woodman, and the Cowardly Lion. Dorothy defeated the Wicked Witch by dousing her with Water. The great Wizard held court in the Emerald City. Dorothy sought help from the Wizard, the Scarecrow asked the Wizard for a Brain, the Tin Woodman begged the Wizard for a Heart, and the Cowardly Lion requested Courage. At last Dorothy used the Ruby Slippers to return to Kansas with Toto."],
+      ["natural_b_kansas_girl", "A Kansas Girl lived a quiet life in Kansas with her dog Toto. One day a fierce Tornado swept the Kansas Girl from Kansas to the land of Munchkinland. The kind Glinda presented the Kansas Girl with the magical Ruby Slippers in Munchkinland. The Kansas Girl journeyed along the Yellow Brick Road toward the Emerald City, joined by the Scarecrow, the Tin Woodman, and the Cowardly Lion. The Evil Sorceress who ruled Munchkinland sent her Flying Monkeys after the Kansas Girl. The Evil Sorceress also threatened the Scarecrow, the Tin Woodman, and the Cowardly Lion. The Kansas Girl defeated the Evil Sorceress by dousing her with Water. The Great Oz held court in the Emerald City. The Kansas Girl sought help from the Great Oz, the Scarecrow asked the Great Oz for a Brain, the Tin Woodman begged the Great Oz for a Heart, and the Cowardly Lion requested Courage. At last the Kansas Girl used the Ruby Slippers to return to Kansas with Toto."]
+    ]
+  }
+]

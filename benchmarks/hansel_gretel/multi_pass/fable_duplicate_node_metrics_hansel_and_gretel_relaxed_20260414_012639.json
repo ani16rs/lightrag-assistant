@@ -1,0 +1,98 @@
+{
+  "timestamp_utc": "2026-04-14T01:26:39.909955+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Hansel And Gretel",
+  "metrics": {
+    "nodes_before": 7,
+    "nodes_after": 7,
+    "edges_before": 11,
+    "edges_after": 11,
+    "num_candidate_pairs_before": 5,
+    "num_candidate_pairs_after": 5,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "old woman",
+        "witch"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Cottage",
+        "Witch"
+      ],
+      [
+        "Forest",
+        "Witch"
+      ],
+      [
+        "Old Woman",
+        "Witch"
+      ],
+      [
+        "Cottage",
+        "Old Woman"
+      ],
+      [
+        "Forest",
+        "Old Woman"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Cottage",
+        "Witch"
+      ],
+      [
+        "Forest",
+        "Witch"
+      ],
+      [
+        "Old Woman",
+        "Witch"
+      ],
+      [
+        "Cottage",
+        "Old Woman"
+      ],
+      [
+        "Forest",
+        "Old Woman"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.5,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 2,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 7,
+      "nodes_after": 7,
+      "edges_before": 11,
+      "edges_after": 11,
+      "num_candidate_pairs": 5,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}
