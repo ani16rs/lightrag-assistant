@@ -1,1 +1,297 @@
-[]
+[
+  {
+    "id": "news_001",
+    "category": "news",
+    "title": "Greenfield Mayoral Election",
+    "alias_pairs": [
+      ["Mayor Whitfield", "City Leader"],
+      ["Clara Voss", "The Challenger"],
+      ["Downtown Plaza", "Central Square"],
+      ["Reform Bill", "New Policy"],
+      ["Greenfield Gazette", "Local Newspaper"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Mayor Whitfield announced Reform Bill at Downtown Plaza in Greenfield. Clara Voss opposed Reform Bill at Rally in Greenfield. Greenfield Gazette reported on Mayor Whitfield and Clara Voss before Election Day. City Council debated Reform Bill in Greenfield. Voters gathered at Downtown Plaza on Election Day. Clara Voss held Rally near Downtown Plaza. Greenfield Gazette endorsed Mayor Whitfield before Election Day."],
+      ["forced_b", "City Leader announced New Policy at Central Square in Greenfield. The Challenger opposed New Policy at Rally in Greenfield. Local Newspaper reported on City Leader and The Challenger before Election Day. City Council debated New Policy in Greenfield. Voters gathered at Central Square on Election Day. The Challenger held Rally near Central Square. Local Newspaper endorsed City Leader before Election Day."]
+    ],
+    "natural_variants": [
+      ["natural_a", "In Greenfield, Mayor Whitfield unveiled an ambitious Reform Bill during a packed event at Downtown Plaza, drawing both praise and protest from local Voters. Clara Voss, the leading opposition figure, held a rival Rally nearby and sharply criticised the Reform Bill before the City Council. The Greenfield Gazette covered both camps extensively, ultimately endorsing Mayor Whitfield days before Election Day as Voters across Greenfield prepared to head to the polls."],
+      ["natural_b", "In Greenfield, the City Leader unveiled an ambitious New Policy during a packed event at Central Square, drawing both praise and protest from local Voters. The Challenger, the leading opposition figure, held a rival Rally nearby and sharply criticised the New Policy before the City Council. The Local Newspaper covered both camps extensively, ultimately endorsing the City Leader days before Election Day as Voters across Greenfield prepared to head to the polls."]
+    ]
+  },
+  {
+    "id": "news_002",
+    "category": "news",
+    "title": "Orion Tech Merger",
+    "alias_pairs": [
+      ["Helena Marsh", "The CEO"],
+      ["Orion Technologies", "The Tech Giant"],
+      ["Pinnacle Software", "The Startup"],
+      ["Acquisition Deal", "Corporate Merger"],
+      ["Atlas Fund", "The Investment Group"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Helena Marsh led Orion Technologies in Silicon Valley. Orion Technologies pursued Acquisition Deal with Pinnacle Software. Atlas Fund backed Acquisition Deal at Board of Directors meeting. Shareholders approved Acquisition Deal for Orion Technologies. Helena Marsh announced Acquisition Deal at Press Conference. Pinnacle Software joined Orion Technologies after Quarterly Report. Atlas Fund increased stake in Orion Technologies through Acquisition Deal."],
+      ["forced_b", "The CEO led The Tech Giant in Silicon Valley. The Tech Giant pursued Corporate Merger with The Startup. The Investment Group backed Corporate Merger at Board of Directors meeting. Shareholders approved Corporate Merger for The Tech Giant. The CEO announced Corporate Merger at Press Conference. The Startup joined The Tech Giant after Quarterly Report. The Investment Group increased stake in The Tech Giant through Corporate Merger."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Helena Marsh, who built Orion Technologies into a Silicon Valley powerhouse, surprised Shareholders by announcing an Acquisition Deal with the fast-growing Pinnacle Software at a packed Press Conference. The Atlas Fund had quietly backed the Acquisition Deal for months, securing approval from the Board of Directors just ahead of the latest Quarterly Report. With Pinnacle Software now folded into Orion Technologies, Helena Marsh told reporters the combined entity would reshape the industry."],
+      ["natural_b", "The CEO, who built The Tech Giant into a Silicon Valley powerhouse, surprised Shareholders by announcing a Corporate Merger with the fast-growing Startup at a packed Press Conference. The Investment Group had quietly backed the Corporate Merger for months, securing approval from the Board of Directors just ahead of the latest Quarterly Report. With The Startup now folded into The Tech Giant, The CEO told reporters the combined entity would reshape the industry."]
+    ]
+  },
+  {
+    "id": "news_003",
+    "category": "news",
+    "title": "Arctic Research Discovery",
+    "alias_pairs": [
+      ["Dr. Emil Soren", "The Lead Researcher"],
+      ["Frostholm Station", "The Arctic Lab"],
+      ["Ice Core Sample", "The Frozen Specimen"],
+      ["Polar Institute", "The Research Agency"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Dr. Emil Soren worked at Frostholm Station in Arctic Circle. Polar Institute funded Frostholm Station through Grant Committee. Dr. Emil Soren extracted Ice Core Sample at Frostholm Station. Expedition Team assisted Dr. Emil Soren at Frostholm Station. Ice Core Sample contained Climate Data from Arctic Circle. Polar Institute published findings about Ice Core Sample with University. Grant Committee renewed support for Dr. Emil Soren and Frostholm Station."],
+      ["forced_b", "The Lead Researcher worked at The Arctic Lab in Arctic Circle. The Research Agency funded The Arctic Lab through Grant Committee. The Lead Researcher extracted The Frozen Specimen at The Arctic Lab. Expedition Team assisted The Lead Researcher at The Arctic Lab. The Frozen Specimen contained Climate Data from Arctic Circle. The Research Agency published findings about The Frozen Specimen with University. Grant Committee renewed support for The Lead Researcher and The Arctic Lab."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Dr. Emil Soren and the Expedition Team at Frostholm Station in the Arctic Circle made headlines when they extracted a remarkable Ice Core Sample containing ancient Climate Data. The Polar Institute, which funds the station through the Grant Committee, moved quickly to publish the findings in collaboration with the University. The discovery prompted the Grant Committee to renew long-term support for Dr. Emil Soren and Frostholm Station."],
+      ["natural_b", "The Lead Researcher and the Expedition Team at The Arctic Lab in the Arctic Circle made headlines when they extracted a remarkable Frozen Specimen containing ancient Climate Data. The Research Agency, which funds the station through the Grant Committee, moved quickly to publish the findings in collaboration with the University. The discovery prompted the Grant Committee to renew long-term support for The Lead Researcher and The Arctic Lab."]
+    ]
+  },
+  {
+    "id": "news_004",
+    "category": "news",
+    "title": "Coastal Hurricane Response",
+    "alias_pairs": [
+      ["Governor Hale", "The State Leader"],
+      ["Hurricane Maren", "The Category Five Storm"],
+      ["Port Seward", "The Coastal Town"],
+      ["Relief Corps", "The Aid Organization"],
+      ["Emergency Decree", "The Executive Order"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Hurricane Maren struck Port Seward along Evacuation Route. Governor Hale issued Emergency Decree for Port Seward. Relief Corps deployed to Port Seward after Hurricane Maren. National Guard secured Shelter in Port Seward under Emergency Decree. Governor Hale requested Federal Government assistance for Port Seward. Damage Report showed Hurricane Maren destroyed Evacuation Route near Port Seward. Relief Corps distributed supplies at Shelter after Hurricane Maren."],
+      ["forced_b", "The Category Five Storm struck The Coastal Town along Evacuation Route. The State Leader issued The Executive Order for The Coastal Town. The Aid Organization deployed to The Coastal Town after The Category Five Storm. National Guard secured Shelter in The Coastal Town under The Executive Order. The State Leader requested Federal Government assistance for The Coastal Town. Damage Report showed The Category Five Storm destroyed Evacuation Route near The Coastal Town. The Aid Organization distributed supplies at Shelter after The Category Five Storm."]
+    ],
+    "natural_variants": [
+      ["natural_a", "When Hurricane Maren made landfall at Port Seward, Governor Hale immediately signed an Emergency Decree mobilising the National Guard and opening every available Shelter along the Evacuation Route. The Relief Corps was on the ground within hours, distributing supplies while the Damage Report painted a grim picture of the destruction. Governor Hale appealed to the Federal Government for long-term reconstruction aid as the Relief Corps continued operations across Port Seward."],
+      ["natural_b", "When The Category Five Storm made landfall at The Coastal Town, The State Leader immediately signed The Executive Order mobilising the National Guard and opening every available Shelter along the Evacuation Route. The Aid Organization was on the ground within hours, distributing supplies while the Damage Report painted a grim picture of the destruction. The State Leader appealed to the Federal Government for long-term reconstruction aid as The Aid Organization continued operations across The Coastal Town."]
+    ]
+  },
+  {
+    "id": "news_005",
+    "category": "news",
+    "title": "Quantum Device Launch",
+    "alias_pairs": [
+      ["Sasha Lin", "The Founder"],
+      ["NovaTech", "The Startup"],
+      ["Quantum Lens", "The Prototype Device"],
+      ["Global Tech Expo", "The Industry Convention"],
+      ["Venture Partners", "The Funding Group"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Sasha Lin founded NovaTech with Engineers. NovaTech developed Quantum Lens for Patent Office. Sasha Lin demonstrated Quantum Lens at Global Tech Expo on Demo Stage. Venture Partners funded NovaTech after Keynote Speech at Global Tech Expo. Investors praised Quantum Lens at Global Tech Expo. NovaTech filed Quantum Lens with Patent Office. Venture Partners increased investment in NovaTech after Global Tech Expo."],
+      ["forced_b", "The Founder founded The Startup with Engineers. The Startup developed The Prototype Device for Patent Office. The Founder demonstrated The Prototype Device at The Industry Convention on Demo Stage. The Funding Group funded The Startup after Keynote Speech at The Industry Convention. Investors praised The Prototype Device at The Industry Convention. The Startup filed The Prototype Device with Patent Office. The Funding Group increased investment in The Startup after The Industry Convention."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Sasha Lin took the Demo Stage at the Global Tech Expo to unveil the Quantum Lens, a breakthrough device developed by her team of Engineers at NovaTech. The Keynote Speech drew immediate interest from Investors, and Venture Partners announced a major new funding round for NovaTech on the spot. With a patent filing already lodged at the Patent Office, Sasha Lin told the crowd the Quantum Lens would ship within the year."],
+      ["natural_b", "The Founder took the Demo Stage at The Industry Convention to unveil The Prototype Device, a breakthrough device developed by the team of Engineers at The Startup. The Keynote Speech drew immediate interest from Investors, and The Funding Group announced a major new funding round for The Startup on the spot. With a patent filing already lodged at the Patent Office, The Founder told the crowd The Prototype Device would ship within the year."]
+    ]
+  },
+  {
+    "id": "news_006",
+    "category": "news",
+    "title": "Pacific Trade Pact",
+    "alias_pairs": [
+      ["Ambassador Reyes", "The Chief Diplomat"],
+      ["Pacific Commerce Treaty", "The Trade Accord"],
+      ["Port Caldera", "The Free Trade Zone"],
+      ["Trade Ministry", "The Regulatory Body"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Ambassador Reyes negotiated Pacific Commerce Treaty at Summit Hall. Trade Ministry reviewed Pacific Commerce Treaty before Signing Ceremony. Delegations approved Port Caldera as part of Pacific Commerce Treaty. Ambassador Reyes addressed Delegations about Tariffs at Summit Hall. Trade Ministry designated Port Caldera under Export Regulations. Pacific Commerce Treaty reduced Tariffs through Port Caldera. Ambassador Reyes and Trade Ministry finalised Pacific Commerce Treaty at Signing Ceremony."],
+      ["forced_b", "The Chief Diplomat negotiated The Trade Accord at Summit Hall. The Regulatory Body reviewed The Trade Accord before Signing Ceremony. Delegations approved The Free Trade Zone as part of The Trade Accord. The Chief Diplomat addressed Delegations about Tariffs at Summit Hall. The Regulatory Body designated The Free Trade Zone under Export Regulations. The Trade Accord reduced Tariffs through The Free Trade Zone. The Chief Diplomat and The Regulatory Body finalised The Trade Accord at Signing Ceremony."]
+    ],
+    "natural_variants": [
+      ["natural_a", "After weeks of tense negotiations at Summit Hall, Ambassador Reyes secured the landmark Pacific Commerce Treaty, which Delegations from twelve nations endorsed at a formal Signing Ceremony. The agreement designates Port Caldera as a hub for reduced Tariffs and streamlined Export Regulations. The Trade Ministry is expected to oversee compliance as goods begin flowing through Port Caldera under the new terms that Ambassador Reyes championed."],
+      ["natural_b", "After weeks of tense negotiations at Summit Hall, The Chief Diplomat secured the landmark Trade Accord, which Delegations from twelve nations endorsed at a formal Signing Ceremony. The agreement designates The Free Trade Zone as a hub for reduced Tariffs and streamlined Export Regulations. The Regulatory Body is expected to oversee compliance as goods begin flowing through The Free Trade Zone under the new terms that The Chief Diplomat championed."]
+    ]
+  },
+  {
+    "id": "news_007",
+    "category": "news",
+    "title": "League Doping Scandal",
+    "alias_pairs": [
+      ["Commissioner Drake", "The League Head"],
+      ["Northfield Wolves", "The Championship Team"],
+      ["Viktor Holt", "The Star Athlete"],
+      ["Anti-Doping Board", "The Oversight Panel"],
+      ["Season Trophy", "The Title Award"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Commissioner Drake opened investigation into Northfield Wolves. Viktor Holt played for Northfield Wolves during Season Trophy competition. Anti-Doping Board tested Viktor Holt at Laboratory. Test Results from Laboratory implicated Viktor Holt. Commissioner Drake announced Suspension of Viktor Holt at Press Conference. Northfield Wolves faced Appeals Committee over Season Trophy. Anti-Doping Board recommended Commissioner Drake strip Season Trophy from Northfield Wolves."],
+      ["forced_b", "The League Head opened investigation into The Championship Team. The Star Athlete played for The Championship Team during The Title Award competition. The Oversight Panel tested The Star Athlete at Laboratory. Test Results from Laboratory implicated The Star Athlete. The League Head announced Suspension of The Star Athlete at Press Conference. The Championship Team faced Appeals Committee over The Title Award. The Oversight Panel recommended The League Head strip The Title Award from The Championship Team."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Commissioner Drake rocked the sporting world when he announced at a Press Conference that Viktor Holt, the marquee player of the Northfield Wolves, had failed Test Results from an independent Laboratory. The Anti-Doping Board swiftly recommended Suspension, and the Appeals Committee must now decide whether to strip the Season Trophy from the Northfield Wolves, a decision Commissioner Drake said he would enforce without delay."],
+      ["natural_b", "The League Head rocked the sporting world when he announced at a Press Conference that The Star Athlete, the marquee player of The Championship Team, had failed Test Results from an independent Laboratory. The Oversight Panel swiftly recommended Suspension, and the Appeals Committee must now decide whether to strip The Title Award from The Championship Team, a decision The League Head said he would enforce without delay."]
+    ]
+  },
+  {
+    "id": "news_008",
+    "category": "news",
+    "title": "Mars Colony Mission",
+    "alias_pairs": [
+      ["Captain Yara Osei", "The Mission Commander"],
+      ["Starward", "The Spacecraft"],
+      ["Olympus Base", "The Mars Colony"],
+      ["Global Space Alliance", "The Space Agency"],
+      ["Cryosleep Module", "The Hibernation Pod"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Captain Yara Osei commanded Starward from Launch Pad. Global Space Alliance built Starward for Olympus Base mission. Crew entered Cryosleep Module aboard Starward. Mission Control guided Starward into Mars Orbit. Captain Yara Osei led Crew from Starward to Olympus Base. Supply Cargo arrived at Olympus Base via Starward. Global Space Alliance monitored Olympus Base through Mission Control after Captain Yara Osei landed."],
+      ["forced_b", "The Mission Commander commanded The Spacecraft from Launch Pad. The Space Agency built The Spacecraft for The Mars Colony mission. Crew entered The Hibernation Pod aboard The Spacecraft. Mission Control guided The Spacecraft into Mars Orbit. The Mission Commander led Crew from The Spacecraft to The Mars Colony. Supply Cargo arrived at The Mars Colony via The Spacecraft. The Space Agency monitored The Mars Colony through Mission Control after The Mission Commander landed."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Captain Yara Osei and the Crew lifted off from Launch Pad aboard the Starward, bound for the newly established Olympus Base on Mars. The Global Space Alliance had spent a decade designing the Starward, equipping it with a Cryosleep Module so the Crew could endure the long transit. After Mission Control guided the vessel into Mars Orbit, Captain Yara Osei oversaw the transfer of Supply Cargo to Olympus Base, marking humanity's first permanent foothold on the red planet."],
+      ["natural_b", "The Mission Commander and the Crew lifted off from Launch Pad aboard The Spacecraft, bound for the newly established Mars Colony. The Space Agency had spent a decade designing The Spacecraft, equipping it with a Hibernation Pod so the Crew could endure the long transit. After Mission Control guided the vessel into Mars Orbit, The Mission Commander oversaw the transfer of Supply Cargo to The Mars Colony, marking humanity's first permanent foothold on the red planet."]
+    ]
+  },
+  {
+    "id": "news_009",
+    "category": "news",
+    "title": "Central Bank Crisis",
+    "alias_pairs": [
+      ["Director Farouk", "The Bank Chief"],
+      ["Sovereign Reserve", "The Central Bank"],
+      ["Emergency Rate Cut", "The Monetary Intervention"],
+      ["Market Stability Report", "The Financial Assessment"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Director Farouk led Sovereign Reserve before Parliament. Sovereign Reserve issued Emergency Rate Cut to stabilise Currency. Market Stability Report warned about Inflation in Bond Market. Parliament questioned Director Farouk about Emergency Rate Cut. Treasury Committee reviewed Market Stability Report from Sovereign Reserve. Director Farouk defended Emergency Rate Cut before Treasury Committee. Sovereign Reserve published Market Stability Report after Currency declined."],
+      ["forced_b", "The Bank Chief led The Central Bank before Parliament. The Central Bank issued The Monetary Intervention to stabilise Currency. The Financial Assessment warned about Inflation in Bond Market. Parliament questioned The Bank Chief about The Monetary Intervention. Treasury Committee reviewed The Financial Assessment from The Central Bank. The Bank Chief defended The Monetary Intervention before Treasury Committee. The Central Bank published The Financial Assessment after Currency declined."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Facing a plunging Currency and turbulent Bond Market, Director Farouk convened an emergency session at the Sovereign Reserve and announced a dramatic Emergency Rate Cut aimed at stemming Inflation. The Market Stability Report, released hours later, laid bare the risks to the wider economy. Parliament demanded that Director Farouk justify the Emergency Rate Cut before the Treasury Committee, which is now scrutinising the Sovereign Reserve's handling of the crisis."],
+      ["natural_b", "Facing a plunging Currency and turbulent Bond Market, The Bank Chief convened an emergency session at The Central Bank and announced a dramatic Monetary Intervention aimed at stemming Inflation. The Financial Assessment, released hours later, laid bare the risks to the wider economy. Parliament demanded that The Bank Chief justify The Monetary Intervention before the Treasury Committee, which is now scrutinising The Central Bank's handling of the crisis."]
+    ]
+  },
+  {
+    "id": "news_010",
+    "category": "news",
+    "title": "School Reform Bill",
+    "alias_pairs": [
+      ["Superintendent Graves", "The Education Chief"],
+      ["Bright Futures Act", "The Reform Initiative"],
+      ["Lincoln Preparatory", "The Pilot School"],
+      ["Teachers Union", "The Educators Guild"],
+      ["District Board", "The Oversight Committee"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Superintendent Graves proposed Bright Futures Act to District Board. Teachers Union opposed Bright Futures Act at Public Hearing. Lincoln Preparatory was chosen by Superintendent Graves for Bright Futures Act trial. District Board approved Funding for Lincoln Preparatory. Students at Lincoln Preparatory followed new Curriculum under Bright Futures Act. Teachers Union negotiated with Superintendent Graves before State Legislature. District Board reviewed Bright Futures Act results from Lincoln Preparatory."],
+      ["forced_b", "The Education Chief proposed The Reform Initiative to The Oversight Committee. The Educators Guild opposed The Reform Initiative at Public Hearing. The Pilot School was chosen by The Education Chief for The Reform Initiative trial. The Oversight Committee approved Funding for The Pilot School. Students at The Pilot School followed new Curriculum under The Reform Initiative. The Educators Guild negotiated with The Education Chief before State Legislature. The Oversight Committee reviewed The Reform Initiative results from The Pilot School."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Superintendent Graves unveiled the Bright Futures Act at a heated Public Hearing, proposing sweeping Curriculum changes backed by new Funding from the District Board. The Teachers Union immediately pushed back, arguing that the plan was rushed, but Superintendent Graves selected Lincoln Preparatory as the first trial site. Students at Lincoln Preparatory began the revamped Curriculum while the Teachers Union and the District Board continued to negotiate terms before the State Legislature."],
+      ["natural_b", "The Education Chief unveiled The Reform Initiative at a heated Public Hearing, proposing sweeping Curriculum changes backed by new Funding from The Oversight Committee. The Educators Guild immediately pushed back, arguing that the plan was rushed, but The Education Chief selected The Pilot School as the first trial site. Students at The Pilot School began the revamped Curriculum while The Educators Guild and The Oversight Committee continued to negotiate terms before the State Legislature."]
+    ]
+  },
+  {
+    "id": "news_011",
+    "category": "news",
+    "title": "Factory Pollution Protest",
+    "alias_pairs": [
+      ["Maya Chen", "The Activist Leader"],
+      ["Ironvale Refinery", "The Industrial Plant"],
+      ["Clean River Coalition", "The Environmental Group"],
+      ["Toxic Runoff Report", "The Contamination Study"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Maya Chen led Clean River Coalition to River Delta near Ironvale Refinery. Toxic Runoff Report linked Ironvale Refinery to pollution in River Delta. Protesters from Clean River Coalition gathered at Town Hall. Health Department reviewed Toxic Runoff Report about Ironvale Refinery. Maya Chen presented Toxic Runoff Report to Residents at Town Hall. Clean River Coalition demanded Ironvale Refinery shut down near River Delta. Health Department supported Maya Chen and Clean River Coalition after reviewing Toxic Runoff Report."],
+      ["forced_b", "The Activist Leader led The Environmental Group to River Delta near The Industrial Plant. The Contamination Study linked The Industrial Plant to pollution in River Delta. Protesters from The Environmental Group gathered at Town Hall. Health Department reviewed The Contamination Study about The Industrial Plant. The Activist Leader presented The Contamination Study to Residents at Town Hall. The Environmental Group demanded The Industrial Plant shut down near River Delta. Health Department supported The Activist Leader and The Environmental Group after reviewing The Contamination Study."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Maya Chen rallied the Clean River Coalition at Town Hall after the Toxic Runoff Report revealed that the Ironvale Refinery had been discharging pollutants into the River Delta for years. Protesters demanded the Health Department act on the findings, and Residents voiced outrage at a standing-room-only meeting. Maya Chen vowed that the Clean River Coalition would not rest until the Ironvale Refinery was shut down and the River Delta cleaned up."],
+      ["natural_b", "The Activist Leader rallied The Environmental Group at Town Hall after The Contamination Study revealed that The Industrial Plant had been discharging pollutants into the River Delta for years. Protesters demanded the Health Department act on the findings, and Residents voiced outrage at a standing-room-only meeting. The Activist Leader vowed that The Environmental Group would not rest until The Industrial Plant was shut down and the River Delta cleaned up."]
+    ]
+  },
+  {
+    "id": "news_012",
+    "category": "news",
+    "title": "Pandemic Vaccine Rollout",
+    "alias_pairs": [
+      ["Dr. Lena Marsh", "The Health Director"],
+      ["Sentinel Vaccine", "The Immunization Drug"],
+      ["Central Medical Hub", "The Distribution Facility"],
+      ["National Health Bureau", "The Federal Health Agency"],
+      ["Priority Mandate", "The Allocation Order"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Dr. Lena Marsh directed National Health Bureau during crisis. National Health Bureau approved Sentinel Vaccine after trials. Central Medical Hub stored Sentinel Vaccine in Cold Storage. Dr. Lena Marsh issued Priority Mandate for Frontline Workers. Hospitals received Sentinel Vaccine from Central Medical Hub. Dr. Lena Marsh briefed Supply Chain officials at Public Briefing about Priority Mandate. National Health Bureau expanded Central Medical Hub to meet Sentinel Vaccine demand."],
+      ["forced_b", "The Health Director directed The Federal Health Agency during crisis. The Federal Health Agency approved The Immunization Drug after trials. The Distribution Facility stored The Immunization Drug in Cold Storage. The Health Director issued The Allocation Order for Frontline Workers. Hospitals received The Immunization Drug from The Distribution Facility. The Health Director briefed Supply Chain officials at Public Briefing about The Allocation Order. The Federal Health Agency expanded The Distribution Facility to meet The Immunization Drug demand."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Dr. Lena Marsh of the National Health Bureau took to the podium at a Public Briefing to announce that the Sentinel Vaccine had cleared trials and would ship immediately from the Central Medical Hub to Hospitals nationwide. Cold Storage capacity was stretched thin, but the Priority Mandate ensured Frontline Workers received doses first. Dr. Lena Marsh warned that Supply Chain bottlenecks could slow the rollout and urged the National Health Bureau to expand the Central Medical Hub."],
+      ["natural_b", "The Health Director of The Federal Health Agency took to the podium at a Public Briefing to announce that The Immunization Drug had cleared trials and would ship immediately from The Distribution Facility to Hospitals nationwide. Cold Storage capacity was stretched thin, but The Allocation Order ensured Frontline Workers received doses first. The Health Director warned that Supply Chain bottlenecks could slow the rollout and urged The Federal Health Agency to expand The Distribution Facility."]
+    ]
+  },
+  {
+    "id": "news_013",
+    "category": "news",
+    "title": "Museum Heist Investigation",
+    "alias_pairs": [
+      ["Inspector Calloway", "The Lead Detective"],
+      ["Sterling Gallery", "The Art Museum"],
+      ["Midnight Falcon Painting", "The Stolen Masterpiece"],
+      ["Shadow Syndicate", "The Criminal Ring"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Inspector Calloway investigated theft at Sterling Gallery. Shadow Syndicate stole Midnight Falcon Painting from Sterling Gallery. Security Footage from Sterling Gallery aided Inspector Calloway. Forensics Team examined Alarm System at Sterling Gallery for Inspector Calloway. Interpol linked Shadow Syndicate to Midnight Falcon Painting theft. Inspector Calloway tracked Shadow Syndicate using Security Footage. Insurance Company valued Midnight Falcon Painting from Sterling Gallery."],
+      ["forced_b", "The Lead Detective investigated theft at The Art Museum. The Criminal Ring stole The Stolen Masterpiece from The Art Museum. Security Footage from The Art Museum aided The Lead Detective. Forensics Team examined Alarm System at The Art Museum for The Lead Detective. Interpol linked The Criminal Ring to The Stolen Masterpiece theft. The Lead Detective tracked The Criminal Ring using Security Footage. Insurance Company valued The Stolen Masterpiece from The Art Museum."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Inspector Calloway arrived at the Sterling Gallery within the hour to find the Alarm System disabled and the Midnight Falcon Painting gone. The Forensics Team swept the scene while Security Footage revealed a slick operation bearing the hallmarks of the Shadow Syndicate. Interpol confirmed the link, and the Insurance Company put the value of the Midnight Falcon Painting in the tens of millions as Inspector Calloway coordinated a cross-border manhunt for the Shadow Syndicate."],
+      ["natural_b", "The Lead Detective arrived at The Art Museum within the hour to find the Alarm System disabled and The Stolen Masterpiece gone. The Forensics Team swept the scene while Security Footage revealed a slick operation bearing the hallmarks of The Criminal Ring. Interpol confirmed the link, and the Insurance Company put the value of The Stolen Masterpiece in the tens of millions as The Lead Detective coordinated a cross-border manhunt for The Criminal Ring."]
+    ]
+  },
+  {
+    "id": "news_014",
+    "category": "news",
+    "title": "Bridge Construction Project",
+    "alias_pairs": [
+      ["Chief Engineer Nakamura", "The Project Director"],
+      ["Crescent Bay Bridge", "The Suspension Structure"],
+      ["Bayside Construction", "The Contracting Firm"],
+      ["Municipal Transit Office", "The City Transport Agency"],
+      ["Foundation Pylons", "The Support Columns"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Chief Engineer Nakamura designed Crescent Bay Bridge over Harbor. Bayside Construction built Foundation Pylons for Crescent Bay Bridge. Municipal Transit Office commissioned Crescent Bay Bridge for Harbor crossing. Budget Committee approved Funding for Chief Engineer Nakamura and Bayside Construction. Safety Inspector examined Foundation Pylons at Crescent Bay Bridge. Chief Engineer Nakamura used Steel for Foundation Pylons before Completion Deadline. Municipal Transit Office and Bayside Construction targeted Completion Deadline for Crescent Bay Bridge."],
+      ["forced_b", "The Project Director designed The Suspension Structure over Harbor. The Contracting Firm built The Support Columns for The Suspension Structure. The City Transport Agency commissioned The Suspension Structure for Harbor crossing. Budget Committee approved Funding for The Project Director and The Contracting Firm. Safety Inspector examined The Support Columns at The Suspension Structure. The Project Director used Steel for The Support Columns before Completion Deadline. The City Transport Agency and The Contracting Firm targeted Completion Deadline for The Suspension Structure."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Chief Engineer Nakamura presented the final design for the Crescent Bay Bridge, a landmark Steel crossing over the Harbor commissioned by the Municipal Transit Office. Bayside Construction began driving the Foundation Pylons into the seabed under the watch of the Safety Inspector, racing to meet a tight Completion Deadline set by the Budget Committee. Chief Engineer Nakamura assured the Municipal Transit Office that the Foundation Pylons and Steel superstructure of the Crescent Bay Bridge were on schedule."],
+      ["natural_b", "The Project Director presented the final design for The Suspension Structure, a landmark Steel crossing over the Harbor commissioned by The City Transport Agency. The Contracting Firm began driving The Support Columns into the seabed under the watch of the Safety Inspector, racing to meet a tight Completion Deadline set by the Budget Committee. The Project Director assured The City Transport Agency that The Support Columns and Steel superstructure of The Suspension Structure were on schedule."]
+    ]
+  },
+  {
+    "id": "news_015",
+    "category": "news",
+    "title": "International Peace Summit",
+    "alias_pairs": [
+      ["President Okafor", "The Head of State"],
+      ["Concord Summit", "The Peace Conference"],
+      ["Unity Resolution", "The Ceasefire Agreement"],
+      ["Northern Alliance", "The Military Coalition"],
+      ["Geneva Hall", "The Diplomatic Venue"]
+    ],
+    "forced_variants": [
+      ["forced_a", "President Okafor attended Concord Summit at Geneva Hall. Northern Alliance presented demands at Concord Summit. President Okafor proposed Unity Resolution to Delegates at Geneva Hall. Security Council endorsed Unity Resolution at Concord Summit. Press Corps covered Concord Summit at Geneva Hall. Northern Alliance accepted Unity Resolution after Negotiations. Peacekeeping Force deployed under Unity Resolution approved at Concord Summit by President Okafor."],
+      ["forced_b", "The Head of State attended The Peace Conference at The Diplomatic Venue. The Military Coalition presented demands at The Peace Conference. The Head of State proposed The Ceasefire Agreement to Delegates at The Diplomatic Venue. Security Council endorsed The Ceasefire Agreement at The Peace Conference. Press Corps covered The Peace Conference at The Diplomatic Venue. The Military Coalition accepted The Ceasefire Agreement after Negotiations. Peacekeeping Force deployed under The Ceasefire Agreement approved at The Peace Conference by The Head of State."]
+    ],
+    "natural_variants": [
+      ["natural_a", "President Okafor opened the Concord Summit at Geneva Hall with an impassioned plea to Delegates and the Security Council for a lasting peace. The Northern Alliance, which had resisted earlier overtures, entered Negotiations and ultimately accepted the Unity Resolution after days of marathon talks. The Press Corps captured the historic moment as President Okafor signed the Unity Resolution at Geneva Hall, authorising a Peacekeeping Force to maintain the ceasefire."],
+      ["natural_b", "The Head of State opened The Peace Conference at The Diplomatic Venue with an impassioned plea to Delegates and the Security Council for a lasting peace. The Military Coalition, which had resisted earlier overtures, entered Negotiations and ultimately accepted The Ceasefire Agreement after days of marathon talks. The Press Corps captured the historic moment as The Head of State signed The Ceasefire Agreement at The Diplomatic Venue, authorising a Peacekeeping Force to maintain the ceasefire."]
+    ]
+  }
+]

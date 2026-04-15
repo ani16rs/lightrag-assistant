@@ -1,1 +1,296 @@
-[]
+[
+  {
+    "id": "sports_001",
+    "category": "sports",
+    "title": "Championship Boxing Match",
+    "alias_pairs": [
+      ["Marcus Stone", "The Reigning Champion"],
+      ["Diego Vargas", "The Challenger"],
+      ["Thunderdome Arena", "The Fight Venue"],
+      ["Knockout Blow", "The Finishing Strike"],
+      ["World Boxing Federation", "The Sanctioning Body"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Marcus Stone defended title against Diego Vargas at Thunderdome Arena. World Boxing Federation sanctioned Marcus Stone versus Diego Vargas bout. Referee supervised Marcus Stone and Diego Vargas in Ring. Diego Vargas pressured Marcus Stone through Early Rounds at Thunderdome Arena. Marcus Stone landed Knockout Blow on Diego Vargas in Final Round. World Boxing Federation confirmed Knockout Blow at Thunderdome Arena. Crowd at Thunderdome Arena cheered Marcus Stone after Knockout Blow."],
+      ["forced_b", "The Reigning Champion defended title against The Challenger at The Fight Venue. The Sanctioning Body sanctioned The Reigning Champion versus The Challenger bout. Referee supervised The Reigning Champion and The Challenger in Ring. The Challenger pressured The Reigning Champion through Early Rounds at The Fight Venue. The Reigning Champion landed The Finishing Strike on The Challenger in Final Round. The Sanctioning Body confirmed The Finishing Strike at The Fight Venue. Crowd at The Fight Venue cheered The Reigning Champion after The Finishing Strike."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Marcus Stone stepped into the Ring at Thunderdome Arena to defend his title in a bout sanctioned by the World Boxing Federation. Diego Vargas came out swinging through the Early Rounds, pushing Marcus Stone to the ropes, but the tide turned in the Final Round when Marcus Stone unleashed a devastating Knockout Blow. The Crowd erupted as the Referee waved it off, and the World Boxing Federation confirmed the result at Thunderdome Arena."],
+      ["natural_b", "The Reigning Champion stepped into the Ring at The Fight Venue to defend his title in a bout sanctioned by The Sanctioning Body. The Challenger came out swinging through the Early Rounds, pushing The Reigning Champion to the ropes, but the tide turned in the Final Round when The Reigning Champion unleashed a devastating Finishing Strike. The Crowd erupted as the Referee waved it off, and The Sanctioning Body confirmed the result at The Fight Venue."]
+    ]
+  },
+  {
+    "id": "sports_002",
+    "category": "sports",
+    "title": "World Cup Penalty Drama",
+    "alias_pairs": [
+      ["Luca Ferreira", "The Captain"],
+      ["Azuria", "The Underdog Nation"],
+      ["Golden Boot", "The Top Scorer Award"],
+      ["Volkov", "The Rival Keeper"],
+      ["Meridian Stadium", "The World Cup Ground"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Luca Ferreira captained Azuria at Meridian Stadium in Final. Volkov guarded goal for Opposing Side at Meridian Stadium. Luca Ferreira scored twice for Azuria and led Golden Boot race. Volkov saved Penalty from Azuria teammate in Extra Time. Luca Ferreira stepped up for decisive Penalty against Volkov at Meridian Stadium. Luca Ferreira beat Volkov to win Final for Azuria. Tournament Committee awarded Golden Boot to Luca Ferreira at Meridian Stadium."],
+      ["forced_b", "The Captain captained The Underdog Nation at The World Cup Ground in Final. The Rival Keeper guarded goal for Opposing Side at The World Cup Ground. The Captain scored twice for The Underdog Nation and led The Top Scorer Award race. The Rival Keeper saved Penalty from The Underdog Nation teammate in Extra Time. The Captain stepped up for decisive Penalty against The Rival Keeper at The World Cup Ground. The Captain beat The Rival Keeper to win Final for The Underdog Nation. Tournament Committee awarded The Top Scorer Award to The Captain at The World Cup Ground."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Luca Ferreira led Azuria onto the pitch at Meridian Stadium for a World Cup Final few had predicted. After scoring twice to keep Azuria alive, Luca Ferreira found himself face to face with the formidable Volkov in a sudden-death Penalty shootout during Extra Time. The Opposing Side held firm until Luca Ferreira slotted past Volkov to seal the trophy, and the Tournament Committee confirmed the Golden Boot was his as well."],
+      ["natural_b", "The Captain led The Underdog Nation onto the pitch at The World Cup Ground for a World Cup Final few had predicted. After scoring twice to keep The Underdog Nation alive, The Captain found himself face to face with the formidable Rival Keeper in a sudden-death Penalty shootout during Extra Time. The Opposing Side held firm until The Captain slotted past The Rival Keeper to seal the trophy, and the Tournament Committee confirmed The Top Scorer Award was his as well."]
+    ]
+  },
+  {
+    "id": "sports_003",
+    "category": "sports",
+    "title": "Marathon World Record",
+    "alias_pairs": [
+      ["Amina Bekele", "The Record Breaker"],
+      ["Silver City Marathon", "The Premier Race"],
+      ["Peak Athletics", "The Shoe Sponsor"],
+      ["Coach Dietrich", "The Head Trainer"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Amina Bekele trained with Coach Dietrich for Silver City Marathon. Peak Athletics sponsored Amina Bekele for Silver City Marathon. Amina Bekele started Silver City Marathon at Starting Line with Pace Group. Coach Dietrich monitored Amina Bekele from Trackside. Amina Bekele broke World Record at Finish Line of Silver City Marathon. Peak Athletics celebrated Amina Bekele at Press Conference after Silver City Marathon. Coach Dietrich praised Amina Bekele at Medal Ceremony."],
+      ["forced_b", "The Record Breaker trained with The Head Trainer for The Premier Race. The Shoe Sponsor sponsored The Record Breaker for The Premier Race. The Record Breaker started The Premier Race at Starting Line with Pace Group. The Head Trainer monitored The Record Breaker from Trackside. The Record Breaker broke World Record at Finish Line of The Premier Race. The Shoe Sponsor celebrated The Record Breaker at Press Conference after The Premier Race. The Head Trainer praised The Record Breaker at Medal Ceremony."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Amina Bekele, guided by the meticulous training programme of Coach Dietrich, toed the Starting Line of the Silver City Marathon alongside the Pace Group with one goal in mind. Wearing the latest shoes from her sponsor Peak Athletics, she surged past the Pace Group at halfway and crossed the Finish Line in a new World Record. At the Medal Ceremony, Coach Dietrich was visibly emotional, and Peak Athletics hailed the result at the post-race Press Conference."],
+      ["natural_b", "The Record Breaker, guided by the meticulous training programme of The Head Trainer, toed the Starting Line of The Premier Race alongside the Pace Group with one goal in mind. Wearing the latest shoes from the Shoe Sponsor, she surged past the Pace Group at halfway and crossed the Finish Line in a new World Record. At the Medal Ceremony, The Head Trainer was visibly emotional, and The Shoe Sponsor hailed the result at the post-race Press Conference."]
+    ]
+  },
+  {
+    "id": "sports_004",
+    "category": "sports",
+    "title": "Tennis Grand Slam Upset",
+    "alias_pairs": [
+      ["Rina Takashi", "The Unseeded Player"],
+      ["Katarina Novak", "The Top Seed"],
+      ["Crown Court", "The Centre Court"],
+      ["Royal Tennis Open", "The Grand Slam Event"],
+      ["Drop Shot Winner", "The Match Point"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Rina Takashi faced Katarina Novak at Crown Court during Royal Tennis Open. Katarina Novak dominated First Set on Crown Court. Rina Takashi rallied in Second Set at Royal Tennis Open. Umpire overturned Line Call in favour of Rina Takashi at Crown Court. Rina Takashi hit Drop Shot Winner against Katarina Novak in Third Set. Spectators at Crown Court celebrated Rina Takashi after Drop Shot Winner. Royal Tennis Open officials presented Trophy to Rina Takashi on Crown Court."],
+      ["forced_b", "The Unseeded Player faced The Top Seed at The Centre Court during The Grand Slam Event. The Top Seed dominated First Set on The Centre Court. The Unseeded Player rallied in Second Set at The Grand Slam Event. Umpire overturned Line Call in favour of The Unseeded Player at The Centre Court. The Unseeded Player hit The Match Point against The Top Seed in Third Set. Spectators at The Centre Court celebrated The Unseeded Player after The Match Point. The Grand Slam Event officials presented Trophy to The Unseeded Player on The Centre Court."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Few gave Rina Takashi a chance when the Royal Tennis Open draw pitted her against the dominant Katarina Novak on Crown Court. Katarina Novak stormed through the First Set, but Rina Takashi clawed back in the Second Set after the Umpire overturned a crucial Line Call. The Spectators on Crown Court held their breath until Rina Takashi threaded a sublime Drop Shot Winner past Katarina Novak in the Third Set to claim the Trophy and the biggest upset of the Royal Tennis Open."],
+      ["natural_b", "Few gave The Unseeded Player a chance when The Grand Slam Event draw pitted her against the dominant Top Seed on The Centre Court. The Top Seed stormed through the First Set, but The Unseeded Player clawed back in the Second Set after the Umpire overturned a crucial Line Call. The Spectators on The Centre Court held their breath until The Unseeded Player threaded a sublime Match Point past The Top Seed in the Third Set to claim the Trophy and the biggest upset of The Grand Slam Event."]
+    ]
+  },
+  {
+    "id": "sports_005",
+    "category": "sports",
+    "title": "Cycling Tour Controversy",
+    "alias_pairs": [
+      ["Ethan Cartwright", "The Race Leader"],
+      ["Viper Cycling Team", "The Dominant Squad"],
+      ["Mont Sable Stage", "The Mountain Stage"],
+      ["Yellow Jersey", "The Leader Bib"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Ethan Cartwright rode for Viper Cycling Team in Tour. Ethan Cartwright wore Yellow Jersey after Time Trial. Viper Cycling Team protected Ethan Cartwright on Mont Sable Stage. Rival Riders attacked Ethan Cartwright on Mont Sable Stage. Peloton accused Viper Cycling Team of Drafting Violation on Mont Sable Stage. Race Commissaire reviewed Footage of Ethan Cartwright on Mont Sable Stage. Ethan Cartwright kept Yellow Jersey after Race Commissaire cleared Viper Cycling Team."],
+      ["forced_b", "The Race Leader rode for The Dominant Squad in Tour. The Race Leader wore The Leader Bib after Time Trial. The Dominant Squad protected The Race Leader on The Mountain Stage. Rival Riders attacked The Race Leader on The Mountain Stage. Peloton accused The Dominant Squad of Drafting Violation on The Mountain Stage. Race Commissaire reviewed Footage of The Race Leader on The Mountain Stage. The Race Leader kept The Leader Bib after Race Commissaire cleared The Dominant Squad."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Ethan Cartwright pulled on the Yellow Jersey after a dominant Time Trial and looked set for a clean run until the punishing Mont Sable Stage ignited controversy. Rival Riders accused the Viper Cycling Team of a Drafting Violation as the Peloton splintered on the climb. The Race Commissaire spent hours reviewing Footage before clearing the Viper Cycling Team, allowing Ethan Cartwright to keep the Yellow Jersey heading into the final stages."],
+      ["natural_b", "The Race Leader pulled on The Leader Bib after a dominant Time Trial and looked set for a clean run until the punishing Mountain Stage ignited controversy. Rival Riders accused The Dominant Squad of a Drafting Violation as the Peloton splintered on the climb. The Race Commissaire spent hours reviewing Footage before clearing The Dominant Squad, allowing The Race Leader to keep The Leader Bib heading into the final stages."]
+    ]
+  },
+  {
+    "id": "sports_006",
+    "category": "sports",
+    "title": "Basketball Draft Night",
+    "alias_pairs": [
+      ["Jaylen Odom", "The Number One Pick"],
+      ["Crestview Condors", "The Franchise Team"],
+      ["Coach Ballard", "The Head Coach"],
+      ["Skyline Arena", "The Home Court"],
+      ["Rookie Contract", "The Max Deal"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Crestview Condors selected Jaylen Odom at Draft Night. Coach Ballard welcomed Jaylen Odom to Crestview Condors. Jaylen Odom signed Rookie Contract with Crestview Condors. Agent negotiated Rookie Contract for Jaylen Odom with Front Office. Coach Ballard introduced Jaylen Odom at Skyline Arena. Fans at Skyline Arena cheered Jaylen Odom and Crestview Condors. Jaylen Odom wore Crestview Condors jersey at Skyline Arena after Rookie Contract signing."],
+      ["forced_b", "The Franchise Team selected The Number One Pick at Draft Night. The Head Coach welcomed The Number One Pick to The Franchise Team. The Number One Pick signed The Max Deal with The Franchise Team. Agent negotiated The Max Deal for The Number One Pick with Front Office. The Head Coach introduced The Number One Pick at The Home Court. Fans at The Home Court cheered The Number One Pick and The Franchise Team. The Number One Pick wore The Franchise Team jersey at The Home Court after The Max Deal signing."]
+    ],
+    "natural_variants": [
+      ["natural_a", "The moment Jaylen Odom's name was called at Draft Night, the Crestview Condors faithful at Skyline Arena erupted. Coach Ballard, who had lobbied the Front Office hard for the pick, embraced Jaylen Odom on stage. Within hours the Agent had finalised a Rookie Contract, and Jaylen Odom pulled on the Crestview Condors jersey in front of Fans at Skyline Arena, pledging to bring a championship to Coach Ballard and the franchise."],
+      ["natural_b", "The moment The Number One Pick's name was called at Draft Night, The Franchise Team faithful at The Home Court erupted. The Head Coach, who had lobbied the Front Office hard for the pick, embraced The Number One Pick on stage. Within hours the Agent had finalised The Max Deal, and The Number One Pick pulled on The Franchise Team jersey in front of Fans at The Home Court, pledging to bring a championship to The Head Coach and the franchise."]
+    ]
+  },
+  {
+    "id": "sports_007",
+    "category": "sports",
+    "title": "Swimming Relay Gold",
+    "alias_pairs": [
+      ["Kai Andersen", "The Anchor Swimmer"],
+      ["Team Nordica", "The National Squad"],
+      ["Aqua Dome", "The Olympic Pool"],
+      ["Final Leg", "The Closing Relay Split"],
+      ["Coach Petrov", "The Team Coach"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Team Nordica competed at Aqua Dome in Relay Event. Coach Petrov prepared Team Nordica for Relay Event. Kai Andersen swam Final Leg for Team Nordica at Aqua Dome. Kai Andersen overtook Rival Swimmer during Final Leg. Timekeepers recorded Final Leg at Aqua Dome for Team Nordica. Coach Petrov celebrated with Team Nordica after Final Leg. Team Nordica received Gold Medal at Aqua Dome after Kai Andersen completed Final Leg."],
+      ["forced_b", "The National Squad competed at The Olympic Pool in Relay Event. The Team Coach prepared The National Squad for Relay Event. The Anchor Swimmer swam The Closing Relay Split for The National Squad at The Olympic Pool. The Anchor Swimmer overtook Rival Swimmer during The Closing Relay Split. Timekeepers recorded The Closing Relay Split at The Olympic Pool for The National Squad. The Team Coach celebrated with The National Squad after The Closing Relay Split. The National Squad received Gold Medal at The Olympic Pool after The Anchor Swimmer completed The Closing Relay Split."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Coach Petrov had trained Team Nordica relentlessly at the Aqua Dome, and everything came down to Kai Andersen in the Final Leg of the Relay Event. Trailing by half a body length, Kai Andersen surged past the Rival Swimmer as the Timekeepers clocked a blistering split. Team Nordica erupted poolside, and Coach Petrov embraced Kai Andersen before the Gold Medal ceremony at the Aqua Dome."],
+      ["natural_b", "The Team Coach had trained The National Squad relentlessly at The Olympic Pool, and everything came down to The Anchor Swimmer in The Closing Relay Split of the Relay Event. Trailing by half a body length, The Anchor Swimmer surged past the Rival Swimmer as the Timekeepers clocked a blistering split. The National Squad erupted poolside, and The Team Coach embraced The Anchor Swimmer before the Gold Medal ceremony at The Olympic Pool."]
+    ]
+  },
+  {
+    "id": "sports_008",
+    "category": "sports",
+    "title": "Formula Racing Crash",
+    "alias_pairs": [
+      ["Seb Marin", "The Championship Leader"],
+      ["Apex Racing", "The Leading Constructor"],
+      ["Crescent Circuit", "The Street Track"],
+      ["Titan Engine", "The Power Unit"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Seb Marin drove for Apex Racing at Crescent Circuit. Apex Racing fitted Titan Engine in car for Seb Marin. Seb Marin led Race from Pole Position at Crescent Circuit. Titan Engine overheated during Lap Forty at Crescent Circuit. Seb Marin crashed at Barrier on Crescent Circuit after Titan Engine failure. Safety Car deployed at Crescent Circuit after Seb Marin crash. Apex Racing investigated Titan Engine failure for Seb Marin at Crescent Circuit."],
+      ["forced_b", "The Championship Leader drove for The Leading Constructor at The Street Track. The Leading Constructor fitted The Power Unit in car for The Championship Leader. The Championship Leader led Race from Pole Position at The Street Track. The Power Unit overheated during Lap Forty at The Street Track. The Championship Leader crashed at Barrier on The Street Track after The Power Unit failure. Safety Car deployed at The Street Track after The Championship Leader crash. The Leading Constructor investigated The Power Unit failure for The Championship Leader at The Street Track."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Seb Marin started from Pole Position at the Crescent Circuit and looked untouchable driving the Apex Racing machine fitted with the latest Titan Engine. Then on Lap Forty the Titan Engine overheated catastrophically, sending Seb Marin into the Barrier and triggering a Safety Car period. Apex Racing mechanics swarmed the wreck at the Crescent Circuit, and the post-race investigation focused squarely on the Titan Engine's cooling system."],
+      ["natural_b", "The Championship Leader started from Pole Position at The Street Track and looked untouchable driving The Leading Constructor machine fitted with the latest Power Unit. Then on Lap Forty The Power Unit overheated catastrophically, sending The Championship Leader into the Barrier and triggering a Safety Car period. The Leading Constructor mechanics swarmed the wreck at The Street Track, and the post-race investigation focused squarely on The Power Unit's cooling system."]
+    ]
+  },
+  {
+    "id": "sports_009",
+    "category": "sports",
+    "title": "Cricket Test Match Comeback",
+    "alias_pairs": [
+      ["Rohan Kapoor", "The All-Rounder"],
+      ["Dustbowl Grounds", "The Test Venue"],
+      ["Emerald Lions", "The Touring Side"],
+      ["Match-Winning Spell", "The Decisive Bowling Figures"],
+      ["Captain Okonkwo", "The Home Skipper"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Emerald Lions toured and played at Dustbowl Grounds. Captain Okonkwo won Toss and batted first at Dustbowl Grounds. Rohan Kapoor bowled Match-Winning Spell for Emerald Lions at Dustbowl Grounds. Scoreboard showed Emerald Lions trailing after First Innings. Rohan Kapoor scored Century for Emerald Lions at Dustbowl Grounds. Captain Okonkwo set Target for Emerald Lions in Fourth Innings. Rohan Kapoor took Match-Winning Spell to defeat Captain Okonkwo at Dustbowl Grounds."],
+      ["forced_b", "The Touring Side toured and played at The Test Venue. The Home Skipper won Toss and batted first at The Test Venue. The All-Rounder bowled The Decisive Bowling Figures for The Touring Side at The Test Venue. Scoreboard showed The Touring Side trailing after First Innings. The All-Rounder scored Century for The Touring Side at The Test Venue. The Home Skipper set Target for The Touring Side in Fourth Innings. The All-Rounder took The Decisive Bowling Figures to defeat The Home Skipper at The Test Venue."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Captain Okonkwo won the Toss at Dustbowl Grounds and put the home side in, leaving the Emerald Lions chasing leather after the First Innings. Rohan Kapoor rescued the Emerald Lions with a gritty Century before switching to the ball and delivering a Match-Winning Spell that stunned the crowd at Dustbowl Grounds. The Scoreboard told the improbable tale as Rohan Kapoor led the Emerald Lions past the Fourth Innings Target set by Captain Okonkwo."],
+      ["natural_b", "The Home Skipper won the Toss at The Test Venue and put the home side in, leaving The Touring Side chasing leather after the First Innings. The All-Rounder rescued The Touring Side with a gritty Century before switching to the ball and delivering The Decisive Bowling Figures that stunned the crowd at The Test Venue. The Scoreboard told the improbable tale as The All-Rounder led The Touring Side past the Fourth Innings Target set by The Home Skipper."]
+    ]
+  },
+  {
+    "id": "sports_010",
+    "category": "sports",
+    "title": "Golf Major Playoff",
+    "alias_pairs": [
+      ["Theo Langford", "The Veteran"],
+      ["Pine Hollow Club", "The Championship Course"],
+      ["Iron Rescue Shot", "The Signature Club Shot"],
+      ["Emerald Jacket", "The Winner's Prize"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Theo Langford competed at Pine Hollow Club in Major Tournament. Theo Langford tied Leaderboard with Rival Player after Final Round at Pine Hollow Club. Playoff began at Pine Hollow Club between Theo Langford and Rival Player. Theo Langford hit Iron Rescue Shot from Bunker on Playoff Hole. Gallery at Pine Hollow Club cheered Iron Rescue Shot by Theo Langford. Theo Langford won Emerald Jacket at Pine Hollow Club after Iron Rescue Shot. Committee presented Emerald Jacket to Theo Langford on Clubhouse Steps."],
+      ["forced_b", "The Veteran competed at The Championship Course in Major Tournament. The Veteran tied Leaderboard with Rival Player after Final Round at The Championship Course. Playoff began at The Championship Course between The Veteran and Rival Player. The Veteran hit The Signature Club Shot from Bunker on Playoff Hole. Gallery at The Championship Course cheered The Signature Club Shot by The Veteran. The Veteran won The Winner's Prize at The Championship Course after The Signature Club Shot. Committee presented The Winner's Prize to The Veteran on Clubhouse Steps."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Theo Langford arrived at Pine Hollow Club needing a miracle, and after a tense Final Round he found himself tied on the Leaderboard with the Rival Player, forcing a Playoff. On the deciding Playoff Hole, Theo Langford lofted a stunning Iron Rescue Shot from a greenside Bunker as the Gallery erupted. The Committee draped the coveted Emerald Jacket over Theo Langford's shoulders on the Clubhouse Steps at Pine Hollow Club."],
+      ["natural_b", "The Veteran arrived at The Championship Course needing a miracle, and after a tense Final Round he found himself tied on the Leaderboard with the Rival Player, forcing a Playoff. On the deciding Playoff Hole, The Veteran lofted a stunning Signature Club Shot from a greenside Bunker as the Gallery erupted. The Committee draped the coveted Winner's Prize over The Veteran's shoulders on the Clubhouse Steps at The Championship Course."]
+    ]
+  },
+  {
+    "id": "sports_011",
+    "category": "sports",
+    "title": "Rugby Cup Final",
+    "alias_pairs": [
+      ["Callum Byrne", "The Fly-Half"],
+      ["Ironside RFC", "The Cup Holders"],
+      ["Ashford Park", "The National Stadium"],
+      ["Drop Goal", "The Winning Kick"],
+      ["Coach Maguire", "The Mastermind"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Callum Byrne played for Ironside RFC at Ashford Park in Cup Final. Coach Maguire prepared Ironside RFC for Cup Final at Ashford Park. Opposing Team led Ironside RFC at Half Time. Callum Byrne rallied Ironside RFC in Second Half at Ashford Park. Callum Byrne struck Drop Goal for Ironside RFC in Closing Minutes. Drop Goal secured Cup Final for Ironside RFC at Ashford Park. Coach Maguire lifted Trophy with Callum Byrne and Ironside RFC at Ashford Park."],
+      ["forced_b", "The Fly-Half played for The Cup Holders at The National Stadium in Cup Final. The Mastermind prepared The Cup Holders for Cup Final at The National Stadium. Opposing Team led The Cup Holders at Half Time. The Fly-Half rallied The Cup Holders in Second Half at The National Stadium. The Fly-Half struck The Winning Kick for The Cup Holders in Closing Minutes. The Winning Kick secured Cup Final for The Cup Holders at The National Stadium. The Mastermind lifted Trophy with The Fly-Half and The Cup Holders at The National Stadium."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Trailing at Half Time inside a deafening Ashford Park, Ironside RFC looked beaten until Callum Byrne seized control in the Second Half. With the clock deep into the Closing Minutes, Callum Byrne slotted a nerveless Drop Goal that sailed between the posts and won the Cup Final. Coach Maguire, who had masterminded the comeback, embraced Callum Byrne as Ironside RFC paraded the Trophy around Ashford Park."],
+      ["natural_b", "Trailing at Half Time inside a deafening National Stadium, The Cup Holders looked beaten until The Fly-Half seized control in the Second Half. With the clock deep into the Closing Minutes, The Fly-Half slotted a nerveless Winning Kick that sailed between the posts and won the Cup Final. The Mastermind, who had masterminded the comeback, embraced The Fly-Half as The Cup Holders paraded the Trophy around The National Stadium."]
+    ]
+  },
+  {
+    "id": "sports_012",
+    "category": "sports",
+    "title": "Ice Hockey Trade Deadline",
+    "alias_pairs": [
+      ["Jake Thornton", "The Star Centre"],
+      ["Glacier City Bears", "The Contending Club"],
+      ["Northwind Blades", "The Selling Franchise"],
+      ["Trade Package", "The Blockbuster Deal"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Jake Thornton played for Northwind Blades before Deadline. Glacier City Bears acquired Jake Thornton from Northwind Blades. General Manager arranged Trade Package for Jake Thornton. Trade Package sent Draft Picks from Glacier City Bears to Northwind Blades. Jake Thornton joined Glacier City Bears at Practice Rink. Fans of Glacier City Bears welcomed Jake Thornton after Trade Package. Northwind Blades rebuilt using Draft Picks from Trade Package."],
+      ["forced_b", "The Star Centre played for The Selling Franchise before Deadline. The Contending Club acquired The Star Centre from The Selling Franchise. General Manager arranged The Blockbuster Deal for The Star Centre. The Blockbuster Deal sent Draft Picks from The Contending Club to The Selling Franchise. The Star Centre joined The Contending Club at Practice Rink. Fans of The Contending Club welcomed The Star Centre after The Blockbuster Deal. The Selling Franchise rebuilt using Draft Picks from The Blockbuster Deal."]
+    ],
+    "natural_variants": [
+      ["natural_a", "With the Deadline looming, the General Manager of the Glacier City Bears finalised a Trade Package to prise Jake Thornton away from the Northwind Blades, sending a haul of Draft Picks the other way. Jake Thornton arrived at the Practice Rink in Glacier City colours to a roar from Fans, while the Northwind Blades signalled a full rebuild using the Draft Picks from the Trade Package."],
+      ["natural_b", "With the Deadline looming, the General Manager of The Contending Club finalised The Blockbuster Deal to prise The Star Centre away from The Selling Franchise, sending a haul of Draft Picks the other way. The Star Centre arrived at the Practice Rink in The Contending Club colours to a roar from Fans, while The Selling Franchise signalled a full rebuild using the Draft Picks from The Blockbuster Deal."]
+    ]
+  },
+  {
+    "id": "sports_013",
+    "category": "sports",
+    "title": "Gymnastics Floor Routine",
+    "alias_pairs": [
+      ["Elena Sato", "The Floor Specialist"],
+      ["Constellation Tumble", "The Signature Move"],
+      ["National Gymnastics Gala", "The Elite Competition"],
+      ["Starlight Gymnasium", "The Competition Hall"],
+      ["Judge Panel", "The Scoring Committee"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Elena Sato competed at National Gymnastics Gala in Starlight Gymnasium. Elena Sato performed Constellation Tumble on Floor during National Gymnastics Gala. Judge Panel scored Elena Sato at Starlight Gymnasium. Coach watched Elena Sato perform Constellation Tumble from Sideline. Judge Panel awarded highest Execution Score to Elena Sato for Constellation Tumble. Elena Sato won Gold at National Gymnastics Gala in Starlight Gymnasium. Judge Panel praised Constellation Tumble at National Gymnastics Gala."],
+      ["forced_b", "The Floor Specialist competed at The Elite Competition in The Competition Hall. The Floor Specialist performed The Signature Move on Floor during The Elite Competition. The Scoring Committee scored The Floor Specialist at The Competition Hall. Coach watched The Floor Specialist perform The Signature Move from Sideline. The Scoring Committee awarded highest Execution Score to The Floor Specialist for The Signature Move. The Floor Specialist won Gold at The Elite Competition in The Competition Hall. The Scoring Committee praised The Signature Move at The Elite Competition."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Elena Sato stepped onto the Floor at Starlight Gymnasium for the National Gymnastics Gala and delivered a flawless routine capped by the breathtaking Constellation Tumble. Her Coach could only watch from the Sideline as the Judge Panel deliberated and awarded the highest Execution Score of the evening. Elena Sato claimed Gold, and the Judge Panel singled out the Constellation Tumble as the highlight of the entire National Gymnastics Gala."],
+      ["natural_b", "The Floor Specialist stepped onto the Floor at The Competition Hall for The Elite Competition and delivered a flawless routine capped by the breathtaking Signature Move. The Coach could only watch from the Sideline as The Scoring Committee deliberated and awarded the highest Execution Score of the evening. The Floor Specialist claimed Gold, and The Scoring Committee singled out The Signature Move as the highlight of the entire Elite Competition."]
+    ]
+  },
+  {
+    "id": "sports_014",
+    "category": "sports",
+    "title": "Sailing Regatta Finish",
+    "alias_pairs": [
+      ["Nadia Holm", "The Skipper"],
+      ["Windchaser", "The Racing Yacht"],
+      ["Cape Regatta", "The Ocean Race"],
+      ["Aurora Sailing Club", "The Home Syndicate"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Nadia Holm sailed Windchaser for Aurora Sailing Club in Cape Regatta. Windchaser started Cape Regatta from Harbor alongside Fleet. Nadia Holm navigated Windchaser through Storm during Cape Regatta. Aurora Sailing Club supported Nadia Holm from Shore Team. Windchaser crossed Finish Line first in Cape Regatta. Race Committee confirmed Nadia Holm and Windchaser as Cape Regatta winners. Aurora Sailing Club celebrated Nadia Holm at Trophy Dinner after Cape Regatta."],
+      ["forced_b", "The Skipper sailed The Racing Yacht for The Home Syndicate in The Ocean Race. The Racing Yacht started The Ocean Race from Harbor alongside Fleet. The Skipper navigated The Racing Yacht through Storm during The Ocean Race. The Home Syndicate supported The Skipper from Shore Team. The Racing Yacht crossed Finish Line first in The Ocean Race. Race Committee confirmed The Skipper and The Racing Yacht as The Ocean Race winners. The Home Syndicate celebrated The Skipper at Trophy Dinner after The Ocean Race."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Nadia Holm steered the Windchaser out of Harbor at the start of the Cape Regatta, representing the Aurora Sailing Club against a packed Fleet. A fierce Storm mid-race scattered the Fleet, but Nadia Holm held course and drove the Windchaser across the Finish Line first while the Shore Team tracked every mile. The Race Committee made it official, and the Aurora Sailing Club hosted the Trophy Dinner in Nadia Holm's honour."],
+      ["natural_b", "The Skipper steered The Racing Yacht out of Harbor at the start of The Ocean Race, representing The Home Syndicate against a packed Fleet. A fierce Storm mid-race scattered the Fleet, but The Skipper held course and drove The Racing Yacht across the Finish Line first while the Shore Team tracked every mile. The Race Committee made it official, and The Home Syndicate hosted the Trophy Dinner in The Skipper's honour."]
+    ]
+  },
+  {
+    "id": "sports_015",
+    "category": "sports",
+    "title": "Esports Championship Final",
+    "alias_pairs": [
+      ["ZeroX", "The Pro Gamer"],
+      ["Phantom Squad", "The Esports Organisation"],
+      ["Neon Arena", "The Esports Venue"],
+      ["Clutch Play", "The Game-Winning Move"],
+      ["Byte League", "The Tournament Organiser"]
+    ],
+    "forced_variants": [
+      ["forced_a", "ZeroX competed for Phantom Squad at Neon Arena in Byte League Grand Final. Byte League hosted Grand Final at Neon Arena. ZeroX and Phantom Squad faced Rival Team on Main Stage at Neon Arena. Casters commentated ZeroX during Grand Final at Neon Arena. ZeroX executed Clutch Play in Final Round for Phantom Squad. Audience at Neon Arena erupted after Clutch Play by ZeroX. Byte League awarded Championship to Phantom Squad and ZeroX at Neon Arena."],
+      ["forced_b", "The Pro Gamer competed for The Esports Organisation at The Esports Venue in The Tournament Organiser Grand Final. The Tournament Organiser hosted Grand Final at The Esports Venue. The Pro Gamer and The Esports Organisation faced Rival Team on Main Stage at The Esports Venue. Casters commentated The Pro Gamer during Grand Final at The Esports Venue. The Pro Gamer executed The Game-Winning Move in Final Round for The Esports Organisation. Audience at The Esports Venue erupted after The Game-Winning Move by The Pro Gamer. The Tournament Organiser awarded Championship to The Esports Organisation and The Pro Gamer at The Esports Venue."]
+    ],
+    "natural_variants": [
+      ["natural_a", "ZeroX led Phantom Squad onto the Main Stage at Neon Arena for the Byte League Grand Final against a formidable Rival Team. The Casters could barely keep up as the match swung back and forth until ZeroX pulled off a stunning Clutch Play in the Final Round, sending the Audience into a frenzy. Byte League officials crowned Phantom Squad champions, and ZeroX hoisted the trophy at Neon Arena."],
+      ["natural_b", "The Pro Gamer led The Esports Organisation onto the Main Stage at The Esports Venue for The Tournament Organiser Grand Final against a formidable Rival Team. The Casters could barely keep up as the match swung back and forth until The Pro Gamer pulled off a stunning Game-Winning Move in the Final Round, sending the Audience into a frenzy. The Tournament Organiser officials crowned The Esports Organisation champions, and The Pro Gamer hoisted the trophy at The Esports Venue."]
+    ]
+  }
+]
