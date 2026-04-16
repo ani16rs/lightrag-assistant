@@ -1,1 +1,192 @@
-[]
+[
+  {
+    "id": "history_001",
+    "category": "history",
+    "title": "The Silk Road Embassy",
+    "alias_pairs": [
+      ["Ambassador Li Wei", "The Imperial Envoy"],
+      ["Jade Seal Document", "The Treaty Scroll"],
+      ["Samarkand", "The Crossroads City"],
+      ["Caravan of the Eastern Court", "The Diplomatic Convoy"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Ambassador Li Wei departed Chang'an with Caravan of the Eastern Court along Desert Road. Caravan of the Eastern Court carried Silk and Spices through Mountain Pass. Ambassador Li Wei arrived at Samarkand after crossing Oasis Camp. Merchants greeted Caravan of the Eastern Court at Bazaar in Samarkand. Ambassador Li Wei presented Jade Seal Document to Governor at Palace in Samarkand. Governor reviewed Jade Seal Document in Council Chamber of Palace. Ambassador Li Wei negotiated Trade Terms at Council Chamber in Samarkand. Caravan of the Eastern Court traded Silk for Gold at Bazaar in Samarkand. Ambassador Li Wei signed Jade Seal Document with Governor at Ceremony in Palace. Caravan of the Eastern Court departed Samarkand through Bazaar along Desert Road. Ambassador Li Wei returned to Chang'an with Jade Seal Document and Gold."],
+      ["forced_b", "The Imperial Envoy departed Chang'an with The Diplomatic Convoy along Desert Road. The Diplomatic Convoy carried Silk and Spices through Mountain Pass. The Imperial Envoy arrived at The Crossroads City after crossing Oasis Camp. Merchants greeted The Diplomatic Convoy at Bazaar in The Crossroads City. The Imperial Envoy presented The Treaty Scroll to Governor at Palace in The Crossroads City. Governor reviewed The Treaty Scroll in Council Chamber of Palace. The Imperial Envoy negotiated Trade Terms at Council Chamber in The Crossroads City. The Diplomatic Convoy traded Silk for Gold at Bazaar in The Crossroads City. The Imperial Envoy signed The Treaty Scroll with Governor at Ceremony in Palace. The Diplomatic Convoy departed The Crossroads City through Bazaar along Desert Road. The Imperial Envoy returned to Chang'an with The Treaty Scroll and Gold."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Ambassador Li Wei set out from Chang'an at the head of the Caravan of the Eastern Court, laden with Silk and Spices for the long journey along the Desert Road through the Mountain Pass and past the Oasis Camp. At Samarkand, Merchants thronged the Bazaar to greet the caravan while Ambassador Li Wei climbed to the Palace and placed the Jade Seal Document before the Governor in the Council Chamber. Trade Terms were struck, Silk changed hands for Gold at the Bazaar, and after a formal Ceremony the Caravan of the Eastern Court rolled back along the Desert Road to Chang'an bearing the signed Jade Seal Document."],
+      ["natural_b", "The Imperial Envoy set out from Chang'an at the head of The Diplomatic Convoy, laden with Silk and Spices for the long journey along the Desert Road through the Mountain Pass and past the Oasis Camp. At The Crossroads City, Merchants thronged the Bazaar to greet the convoy while The Imperial Envoy climbed to the Palace and placed The Treaty Scroll before the Governor in the Council Chamber. Trade Terms were struck, Silk changed hands for Gold at the Bazaar, and after a formal Ceremony The Diplomatic Convoy rolled back along the Desert Road to Chang'an bearing the signed Treaty Scroll."]
+    ]
+  },
+  {
+    "id": "history_002",
+    "category": "history",
+    "title": "The Siege of Ironhold",
+    "alias_pairs": [
+      ["Lord Aldric", "The Besieging Commander"],
+      ["Lady Maren", "The Castle Defender"],
+      ["Ironhold Castle", "The Hilltop Fortress"],
+      ["Battering Ram Goliath", "The Siege Engine"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Lord Aldric marched Army from Valley Camp to Ironhold Castle on Hill. Lady Maren commanded Garrison inside Ironhold Castle. Lord Aldric surrounded Ironhold Castle and blocked Supply Road. Lady Maren rationed Grain in Great Hall of Ironhold Castle. Lord Aldric deployed Battering Ram Goliath against Gate of Ironhold Castle. Archers on Walls of Ironhold Castle fired at Battering Ram Goliath for Lady Maren. Lord Aldric ordered Miners to dig Tunnel beneath Tower of Ironhold Castle. Lady Maren discovered Tunnel and flooded Tunnel with Water from Well. Lord Aldric sent Herald to Lady Maren with Surrender Terms at Gate. Lady Maren rejected Surrender Terms from Parapet of Ironhold Castle. Relief Force arrived on Supply Road and attacked Lord Aldric at Valley Camp. Lord Aldric retreated from Ironhold Castle with Battering Ram Goliath to Valley Camp."],
+      ["forced_b", "The Besieging Commander marched Army from Valley Camp to The Hilltop Fortress on Hill. The Castle Defender commanded Garrison inside The Hilltop Fortress. The Besieging Commander surrounded The Hilltop Fortress and blocked Supply Road. The Castle Defender rationed Grain in Great Hall of The Hilltop Fortress. The Besieging Commander deployed The Siege Engine against Gate of The Hilltop Fortress. Archers on Walls of The Hilltop Fortress fired at The Siege Engine for The Castle Defender. The Besieging Commander ordered Miners to dig Tunnel beneath Tower of The Hilltop Fortress. The Castle Defender discovered Tunnel and flooded Tunnel with Water from Well. The Besieging Commander sent Herald to The Castle Defender with Surrender Terms at Gate. The Castle Defender rejected Surrender Terms from Parapet of The Hilltop Fortress. Relief Force arrived on Supply Road and attacked The Besieging Commander at Valley Camp. The Besieging Commander retreated from The Hilltop Fortress with The Siege Engine to Valley Camp."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Lord Aldric led his Army from the Valley Camp and surrounded Ironhold Castle on the Hill, cutting off the Supply Road. Inside, Lady Maren rationed Grain in the Great Hall and positioned Archers along the Walls as Lord Aldric rolled the Battering Ram Goliath toward the Gate. When Miners began a Tunnel beneath the Tower, Lady Maren flooded it with Water from the Well. Lord Aldric sent a Herald with Surrender Terms, but Lady Maren refused from the Parapet. A Relief Force broke through on the Supply Road, struck the Valley Camp, and forced Lord Aldric to drag the Battering Ram Goliath back in retreat."],
+      ["natural_b", "The Besieging Commander led his Army from the Valley Camp and surrounded The Hilltop Fortress on the Hill, cutting off the Supply Road. Inside, The Castle Defender rationed Grain in the Great Hall and positioned Archers along the Walls as The Besieging Commander rolled The Siege Engine toward the Gate. When Miners began a Tunnel beneath the Tower, The Castle Defender flooded it with Water from the Well. The Besieging Commander sent a Herald with Surrender Terms, but The Castle Defender refused from the Parapet. A Relief Force broke through on the Supply Road, struck the Valley Camp, and forced The Besieging Commander to drag The Siege Engine back in retreat."]
+    ]
+  },
+  {
+    "id": "history_003",
+    "category": "history",
+    "title": "The Great Library Fire",
+    "alias_pairs": [
+      ["Scholar Demetrios", "The Head Librarian"],
+      ["Library of Serapeum", "The Grand Archive"],
+      ["Codex Aureus", "The Golden Manuscript"],
+      ["Prefect Marcellus", "The Roman Governor"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Scholar Demetrios curated Library of Serapeum in Alexandria. Library of Serapeum held Scrolls and Maps in Reading Hall. Codex Aureus was kept in Vault of Library of Serapeum by Scholar Demetrios. Prefect Marcellus governed Alexandria from Garrison near Harbour. Prefect Marcellus ordered Soldiers to seize Library of Serapeum. Scholars protested at Steps of Library of Serapeum in Alexandria. Fire broke out in Reading Hall of Library of Serapeum during Raid. Scholar Demetrios rescued Codex Aureus from Vault during Fire. Scholar Demetrios carried Codex Aureus through Courtyard to Harbour. Prefect Marcellus sent Soldiers to Harbour to find Codex Aureus. Scholar Demetrios hid Codex Aureus on Merchant Ship at Harbour. Merchant Ship carried Codex Aureus from Harbour across Sea while Library of Serapeum burned."],
+      ["forced_b", "The Head Librarian curated The Grand Archive in Alexandria. The Grand Archive held Scrolls and Maps in Reading Hall. The Golden Manuscript was kept in Vault of The Grand Archive by The Head Librarian. The Roman Governor governed Alexandria from Garrison near Harbour. The Roman Governor ordered Soldiers to seize The Grand Archive. Scholars protested at Steps of The Grand Archive in Alexandria. Fire broke out in Reading Hall of The Grand Archive during Raid. The Head Librarian rescued The Golden Manuscript from Vault during Fire. The Head Librarian carried The Golden Manuscript through Courtyard to Harbour. The Roman Governor sent Soldiers to Harbour to find The Golden Manuscript. The Head Librarian hid The Golden Manuscript on Merchant Ship at Harbour. Merchant Ship carried The Golden Manuscript from Harbour across Sea while The Grand Archive burned."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Scholar Demetrios had devoted his life to the Library of Serapeum in Alexandria, cataloguing Scrolls and Maps in the Reading Hall and safeguarding the priceless Codex Aureus in the Vault. When Prefect Marcellus dispatched Soldiers from the Garrison near the Harbour to seize the building, Scholars gathered on the Steps in protest, but fire tore through the Reading Hall during the Raid. Scholar Demetrios pulled the Codex Aureus from the Vault, raced through the Courtyard to the Harbour, and smuggled it aboard a Merchant Ship. Prefect Marcellus's Soldiers reached the Harbour too late, and the Merchant Ship slipped across the Sea as the Library of Serapeum burned behind it."],
+      ["natural_b", "The Head Librarian had devoted his life to The Grand Archive in Alexandria, cataloguing Scrolls and Maps in the Reading Hall and safeguarding the priceless Golden Manuscript in the Vault. When The Roman Governor dispatched Soldiers from the Garrison near the Harbour to seize the building, Scholars gathered on the Steps in protest, but fire tore through the Reading Hall during the Raid. The Head Librarian pulled The Golden Manuscript from the Vault, raced through the Courtyard to the Harbour, and smuggled it aboard a Merchant Ship. The Roman Governor's Soldiers reached the Harbour too late, and the Merchant Ship slipped across the Sea as The Grand Archive burned behind it."]
+    ]
+  },
+  {
+    "id": "history_004",
+    "category": "history",
+    "title": "The Printing Press Revolution",
+    "alias_pairs": [
+      ["Master Aldric Voss", "The Master Printer"],
+      ["Iron Press", "The Printing Machine"],
+      ["Bishop Hartmann", "The Church Censor"],
+      ["First Broadsheet", "The Forbidden Publication"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Master Aldric Voss built Iron Press in Workshop on Market Street. Master Aldric Voss cast Metal Type at Foundry for Iron Press. Apprentices helped Master Aldric Voss operate Iron Press in Workshop. Master Aldric Voss printed First Broadsheet on Iron Press in Workshop. First Broadsheet contained Reform Ideas that spread through Tavern and Market Square. Bishop Hartmann read First Broadsheet at Cathedral in City Centre. Bishop Hartmann declared First Broadsheet heretical at Church Council. Bishop Hartmann sent Guards to Workshop on Market Street to destroy Iron Press. Master Aldric Voss hid Iron Press in Cellar beneath Workshop. Apprentices distributed copies of First Broadsheet from Tavern to Neighbouring Towns. Bishop Hartmann arrested Master Aldric Voss at Market Square. Townspeople protested arrest of Master Aldric Voss outside Cathedral."],
+      ["forced_b", "The Master Printer built The Printing Machine in Workshop on Market Street. The Master Printer cast Metal Type at Foundry for The Printing Machine. Apprentices helped The Master Printer operate The Printing Machine in Workshop. The Master Printer printed The Forbidden Publication on The Printing Machine in Workshop. The Forbidden Publication contained Reform Ideas that spread through Tavern and Market Square. The Church Censor read The Forbidden Publication at Cathedral in City Centre. The Church Censor declared The Forbidden Publication heretical at Church Council. The Church Censor sent Guards to Workshop on Market Street to destroy The Printing Machine. The Master Printer hid The Printing Machine in Cellar beneath Workshop. Apprentices distributed copies of The Forbidden Publication from Tavern to Neighbouring Towns. The Church Censor arrested The Master Printer at Market Square. Townspeople protested arrest of The Master Printer outside Cathedral."]
+    ],
+    "natural_variants": [
+      ["natural_a", "In a Workshop on Market Street, Master Aldric Voss assembled the Iron Press using Metal Type cast at the Foundry, and with his Apprentices ran off the First Broadsheet, which carried bold Reform Ideas into every Tavern and Market Square. Bishop Hartmann discovered the First Broadsheet at the Cathedral and denounced it before the Church Council, dispatching Guards to Market Street to smash the Iron Press. Master Aldric Voss stashed the Iron Press in the Cellar while Apprentices funnelled copies through the Tavern to Neighbouring Towns. Bishop Hartmann seized Master Aldric Voss at Market Square, but Townspeople massed outside the Cathedral in furious protest."],
+      ["natural_b", "In a Workshop on Market Street, The Master Printer assembled The Printing Machine using Metal Type cast at the Foundry, and with his Apprentices ran off The Forbidden Publication, which carried bold Reform Ideas into every Tavern and Market Square. The Church Censor discovered The Forbidden Publication at the Cathedral and denounced it before the Church Council, dispatching Guards to Market Street to smash The Printing Machine. The Master Printer stashed The Printing Machine in the Cellar while Apprentices funnelled copies through the Tavern to Neighbouring Towns. The Church Censor seized The Master Printer at Market Square, but Townspeople massed outside the Cathedral in furious protest."]
+    ]
+  },
+  {
+    "id": "history_005",
+    "category": "history",
+    "title": "The Underground Railroad Station",
+    "alias_pairs": [
+      ["Conductor Eliza", "The Station Master"],
+      ["Birchwood Farm", "The Safe House"],
+      ["Freedom Quilt", "The Signal Map"],
+      ["Marshal Caine", "The Slave Catcher"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Conductor Eliza operated Birchwood Farm near River as Station on Underground Railroad. Conductor Eliza hung Freedom Quilt on Clothesline at Birchwood Farm as Signal. Freedom Quilt patterns guided Travellers from Woods to Birchwood Farm at Night. Conductor Eliza sheltered Travellers in Hidden Cellar beneath Barn at Birchwood Farm. Marshal Caine searched County for Travellers with Patrol and Dogs. Marshal Caine visited Birchwood Farm and questioned Conductor Eliza at Porch. Conductor Eliza denied knowledge to Marshal Caine at Birchwood Farm. Conductor Eliza moved Travellers from Birchwood Farm through Tunnel to River Bank at Night. Ferryman carried Travellers across River from River Bank. Marshal Caine discovered Freedom Quilt at Clothesline and suspected Conductor Eliza. Conductor Eliza burned Freedom Quilt at Birchwood Farm and relocated Travellers to Church in Town."],
+      ["forced_b", "The Station Master operated The Safe House near River as Station on Underground Railroad. The Station Master hung The Signal Map on Clothesline at The Safe House as Signal. The Signal Map patterns guided Travellers from Woods to The Safe House at Night. The Station Master sheltered Travellers in Hidden Cellar beneath Barn at The Safe House. The Slave Catcher searched County for Travellers with Patrol and Dogs. The Slave Catcher visited The Safe House and questioned The Station Master at Porch. The Station Master denied knowledge to The Slave Catcher at The Safe House. The Station Master moved Travellers from The Safe House through Tunnel to River Bank at Night. Ferryman carried Travellers across River from River Bank. The Slave Catcher discovered The Signal Map at Clothesline and suspected The Station Master. The Station Master burned The Signal Map at The Safe House and relocated Travellers to Church in Town."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Conductor Eliza ran Birchwood Farm near the River as a Station on the Underground Railroad, hanging the Freedom Quilt on the Clothesline as a Signal to guide Travellers out of the Woods to the Hidden Cellar beneath the Barn at Night. When Marshal Caine rode through the County with his Patrol and Dogs, he stopped at Birchwood Farm and questioned Conductor Eliza on the Porch, but she gave nothing away. Under cover of darkness she led Travellers through a Tunnel to the River Bank, where a Ferryman waited to cross the River. Marshal Caine later spotted the Freedom Quilt on the Clothesline, so Conductor Eliza burned it and moved operations to the Church in Town."],
+      ["natural_b", "The Station Master ran The Safe House near the River as a Station on the Underground Railroad, hanging The Signal Map on the Clothesline as a Signal to guide Travellers out of the Woods to the Hidden Cellar beneath the Barn at Night. When The Slave Catcher rode through the County with his Patrol and Dogs, he stopped at The Safe House and questioned The Station Master on the Porch, but she gave nothing away. Under cover of darkness she led Travellers through a Tunnel to the River Bank, where a Ferryman waited to cross the River. The Slave Catcher later spotted The Signal Map on the Clothesline, so The Station Master burned it and moved operations to the Church in Town."]
+    ]
+  },
+  {
+    "id": "history_006",
+    "category": "history",
+    "title": "The Viking Thing Assembly",
+    "alias_pairs": [
+      ["Jarl Sigurd", "The Northern Chieftain"],
+      ["Thingvellir Field", "The Assembly Grounds"],
+      ["Blood Oath Pact", "The Binding Agreement"],
+      ["Chieftain Ragnhild", "The Southern Rival"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Jarl Sigurd sailed Longship from Fjord Settlement to Thingvellir Field. Chieftain Ragnhild rode with Warriors from Southern Valley to Thingvellir Field. Freemen gathered at Thingvellir Field for Law Council under Law Speaker. Jarl Sigurd accused Chieftain Ragnhild of Cattle Raid at Thingvellir Field. Chieftain Ragnhild denied Cattle Raid before Law Speaker at Thingvellir Field. Witnesses testified before Law Council at Standing Stones on Thingvellir Field. Law Speaker proposed Blood Oath Pact between Jarl Sigurd and Chieftain Ragnhild. Jarl Sigurd and Chieftain Ragnhild swore Blood Oath Pact at Altar Stone on Thingvellir Field. Freemen cheered Blood Oath Pact at Thingvellir Field. Jarl Sigurd and Chieftain Ragnhild feasted at Great Fire on Thingvellir Field after Blood Oath Pact."],
+      ["forced_b", "The Northern Chieftain sailed Longship from Fjord Settlement to The Assembly Grounds. The Southern Rival rode with Warriors from Southern Valley to The Assembly Grounds. Freemen gathered at The Assembly Grounds for Law Council under Law Speaker. The Northern Chieftain accused The Southern Rival of Cattle Raid at The Assembly Grounds. The Southern Rival denied Cattle Raid before Law Speaker at The Assembly Grounds. Witnesses testified before Law Council at Standing Stones on The Assembly Grounds. Law Speaker proposed The Binding Agreement between The Northern Chieftain and The Southern Rival. The Northern Chieftain and The Southern Rival swore The Binding Agreement at Altar Stone on The Assembly Grounds. Freemen cheered The Binding Agreement at The Assembly Grounds. The Northern Chieftain and The Southern Rival feasted at Great Fire on The Assembly Grounds after The Binding Agreement."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Jarl Sigurd sailed his Longship from the Fjord Settlement, while Chieftain Ragnhild rode with Warriors from the Southern Valley, and both converged on Thingvellir Field, where Freemen had assembled for the Law Council under the Law Speaker. Jarl Sigurd accused Chieftain Ragnhild of a Cattle Raid, and Witnesses spoke at the Standing Stones. The Law Speaker brokered a Blood Oath Pact, which the two rivals swore at the Altar Stone before cheering Freemen, then sealed their truce with a feast at the Great Fire on Thingvellir Field."],
+      ["natural_b", "The Northern Chieftain sailed his Longship from the Fjord Settlement, while The Southern Rival rode with Warriors from the Southern Valley, and both converged on The Assembly Grounds, where Freemen had assembled for the Law Council under the Law Speaker. The Northern Chieftain accused The Southern Rival of a Cattle Raid, and Witnesses spoke at the Standing Stones. The Law Speaker brokered The Binding Agreement, which the two rivals swore at the Altar Stone before cheering Freemen, then sealed their truce with a feast at the Great Fire on The Assembly Grounds."]
+    ]
+  },
+  {
+    "id": "history_007",
+    "category": "history",
+    "title": "The Spice Fleet Expedition",
+    "alias_pairs": [
+      ["Captain Reis", "The Fleet Admiral"],
+      ["Santa Fortuna", "The Flagship"],
+      ["Spice Islands", "The Eastern Archipelago"],
+      ["Governor Almeida", "The Colonial Viceroy"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Captain Reis commanded Santa Fortuna from Lisbon Harbour. Governor Almeida commissioned Captain Reis at Royal Court in Lisbon. Santa Fortuna led Fleet around Cape of Storms into Indian Ocean. Captain Reis navigated Santa Fortuna using Star Charts across Indian Ocean. Storm damaged Santa Fortuna near Malabar Coast. Captain Reis repaired Santa Fortuna at Port on Malabar Coast. Captain Reis sailed Santa Fortuna from Malabar Coast to Spice Islands. Captain Reis traded Cloth for Cloves and Nutmeg at Market in Spice Islands. Governor Almeida awaited Cargo Report from Captain Reis at Royal Court. Captain Reis loaded Cloves and Nutmeg on Santa Fortuna at Spice Islands. Santa Fortuna sailed from Spice Islands back to Lisbon Harbour. Captain Reis delivered Cargo to Governor Almeida at Royal Court."],
+      ["forced_b", "The Fleet Admiral commanded The Flagship from Lisbon Harbour. The Colonial Viceroy commissioned The Fleet Admiral at Royal Court in Lisbon. The Flagship led Fleet around Cape of Storms into Indian Ocean. The Fleet Admiral navigated The Flagship using Star Charts across Indian Ocean. Storm damaged The Flagship near Malabar Coast. The Fleet Admiral repaired The Flagship at Port on Malabar Coast. The Fleet Admiral sailed The Flagship from Malabar Coast to The Eastern Archipelago. The Fleet Admiral traded Cloth for Cloves and Nutmeg at Market in The Eastern Archipelago. The Colonial Viceroy awaited Cargo Report from The Fleet Admiral at Royal Court. The Fleet Admiral loaded Cloves and Nutmeg on The Flagship at The Eastern Archipelago. The Flagship sailed from The Eastern Archipelago back to Lisbon Harbour. The Fleet Admiral delivered Cargo to The Colonial Viceroy at Royal Court."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Governor Almeida stood in the Royal Court in Lisbon and handed Captain Reis the commission to sail the Santa Fortuna from Lisbon Harbour in search of spices. The Fleet rounded the Cape of Storms and crossed the Indian Ocean by Star Charts until a Storm battered the Santa Fortuna near the Malabar Coast, forcing repairs at a Port. Captain Reis pressed on to the Spice Islands, where he traded Cloth for Cloves and Nutmeg at the Market. With the Santa Fortuna's hold full, Captain Reis returned to Lisbon Harbour and presented the Cargo to Governor Almeida at the Royal Court."],
+      ["natural_b", "The Colonial Viceroy stood in the Royal Court in Lisbon and handed The Fleet Admiral the commission to sail The Flagship from Lisbon Harbour in search of spices. The Fleet rounded the Cape of Storms and crossed the Indian Ocean by Star Charts until a Storm battered The Flagship near the Malabar Coast, forcing repairs at a Port. The Fleet Admiral pressed on to The Eastern Archipelago, where he traded Cloth for Cloves and Nutmeg at the Market. With The Flagship's hold full, The Fleet Admiral returned to Lisbon Harbour and presented the Cargo to The Colonial Viceroy at the Royal Court."]
+    ]
+  },
+  {
+    "id": "history_008",
+    "category": "history",
+    "title": "The Samurai Succession",
+    "alias_pairs": [
+      ["Lord Takeda", "The Ruling Daimyo"],
+      ["Ronin Kazuo", "The Masterless Warrior"],
+      ["Heron Castle", "The Feudal Stronghold"],
+      ["Succession Scroll", "The Inheritance Decree"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Lord Takeda ruled Province from Heron Castle. Lord Takeda kept Succession Scroll in War Room of Heron Castle. Ronin Kazuo wandered into Province along Mountain Road. Lord Takeda hired Ronin Kazuo as Bodyguard at Gate of Heron Castle. Rival Clan attacked Village near Rice Paddies in Province. Ronin Kazuo defended Village and Rice Paddies with Sword. Lord Takeda fell ill in Chamber of Heron Castle. Advisor conspired to steal Succession Scroll from War Room. Ronin Kazuo discovered Advisor plot at Garden of Heron Castle. Ronin Kazuo recovered Succession Scroll from Advisor in War Room. Ronin Kazuo presented Succession Scroll to Heir at Ceremony in Great Hall of Heron Castle. Lord Takeda honoured Ronin Kazuo at Great Hall before Province Elders."],
+      ["forced_b", "The Ruling Daimyo ruled Province from The Feudal Stronghold. The Ruling Daimyo kept The Inheritance Decree in War Room of The Feudal Stronghold. The Masterless Warrior wandered into Province along Mountain Road. The Ruling Daimyo hired The Masterless Warrior as Bodyguard at Gate of The Feudal Stronghold. Rival Clan attacked Village near Rice Paddies in Province. The Masterless Warrior defended Village and Rice Paddies with Sword. The Ruling Daimyo fell ill in Chamber of The Feudal Stronghold. Advisor conspired to steal The Inheritance Decree from War Room. The Masterless Warrior discovered Advisor plot at Garden of The Feudal Stronghold. The Masterless Warrior recovered The Inheritance Decree from Advisor in War Room. The Masterless Warrior presented The Inheritance Decree to Heir at Ceremony in Great Hall of The Feudal Stronghold. The Ruling Daimyo honoured The Masterless Warrior at Great Hall before Province Elders."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Lord Takeda governed the Province from Heron Castle, where the Succession Scroll lay secured in the War Room. Ronin Kazuo drifted in along the Mountain Road and was hired as a Bodyguard at the Gate. When a Rival Clan struck a Village near the Rice Paddies, Ronin Kazuo drove them back with his Sword. Lord Takeda fell ill in his Chamber, and an Advisor tried to seize the Succession Scroll from the War Room, but Ronin Kazuo uncovered the plot in the Garden and reclaimed the scroll. At a Ceremony in the Great Hall, Ronin Kazuo placed the Succession Scroll before the Heir while Lord Takeda, flanked by Province Elders, honoured him."],
+      ["natural_b", "The Ruling Daimyo governed the Province from The Feudal Stronghold, where The Inheritance Decree lay secured in the War Room. The Masterless Warrior drifted in along the Mountain Road and was hired as a Bodyguard at the Gate. When a Rival Clan struck a Village near the Rice Paddies, The Masterless Warrior drove them back with his Sword. The Ruling Daimyo fell ill in his Chamber, and an Advisor tried to seize The Inheritance Decree from the War Room, but The Masterless Warrior uncovered the plot in the Garden and reclaimed the decree. At a Ceremony in the Great Hall, The Masterless Warrior placed The Inheritance Decree before the Heir while The Ruling Daimyo, flanked by Province Elders, honoured him."]
+    ]
+  },
+  {
+    "id": "history_009",
+    "category": "history",
+    "title": "The Canal Builders' Strike",
+    "alias_pairs": [
+      ["Foreman O'Brien", "The Labour Leader"],
+      ["Grand Junction Canal", "The Waterway Project"],
+      ["Lockhart Engineering", "The Contracting Company"],
+      ["Strike Petition", "The Workers' Demand"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Foreman O'Brien supervised Navvies building Grand Junction Canal. Lockhart Engineering held Contract for Grand Junction Canal from Parliament. Navvies dug Grand Junction Canal through Marshland with Shovels and Wheelbarrows. Foreman O'Brien protested unsafe Conditions at Excavation Site on Grand Junction Canal. Lockhart Engineering dismissed Complaints from Foreman O'Brien at Site Office. Foreman O'Brien drafted Strike Petition with Navvies at Camp near Grand Junction Canal. Navvies signed Strike Petition at Camp and stopped work on Grand Junction Canal. Lockhart Engineering sent Managers to Camp to negotiate with Foreman O'Brien. Newspaper reported Strike Petition and Grand Junction Canal shutdown in Town. Parliament questioned Lockhart Engineering about Grand Junction Canal delays. Lockhart Engineering accepted Strike Petition terms at Site Office. Navvies returned to Grand Junction Canal Excavation Site after Foreman O'Brien announced agreement."],
+      ["forced_b", "The Labour Leader supervised Navvies building The Waterway Project. The Contracting Company held Contract for The Waterway Project from Parliament. Navvies dug The Waterway Project through Marshland with Shovels and Wheelbarrows. The Labour Leader protested unsafe Conditions at Excavation Site on The Waterway Project. The Contracting Company dismissed Complaints from The Labour Leader at Site Office. The Labour Leader drafted The Workers' Demand with Navvies at Camp near The Waterway Project. Navvies signed The Workers' Demand at Camp and stopped work on The Waterway Project. The Contracting Company sent Managers to Camp to negotiate with The Labour Leader. Newspaper reported The Workers' Demand and The Waterway Project shutdown in Town. Parliament questioned The Contracting Company about The Waterway Project delays. The Contracting Company accepted The Workers' Demand terms at Site Office. Navvies returned to The Waterway Project Excavation Site after The Labour Leader announced agreement."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Foreman O'Brien led the Navvies digging the Grand Junction Canal through the Marshland with Shovels and Wheelbarrows under a Contract held by Lockhart Engineering. When unsafe Conditions at the Excavation Site went ignored at the Site Office, Foreman O'Brien gathered the Navvies at Camp and drafted a Strike Petition. Work on the Grand Junction Canal ground to a halt, and a Newspaper in Town splashed the story. Parliament hauled Lockhart Engineering in for questioning, and Managers trudged to Camp to negotiate with Foreman O'Brien, who secured every term of the Strike Petition before the Navvies returned to the Excavation Site."],
+      ["natural_b", "The Labour Leader led the Navvies digging The Waterway Project through the Marshland with Shovels and Wheelbarrows under a Contract held by The Contracting Company. When unsafe Conditions at the Excavation Site went ignored at the Site Office, The Labour Leader gathered the Navvies at Camp and drafted The Workers' Demand. Work on The Waterway Project ground to a halt, and a Newspaper in Town splashed the story. Parliament hauled The Contracting Company in for questioning, and Managers trudged to Camp to negotiate with The Labour Leader, who secured every term of The Workers' Demand before the Navvies returned to the Excavation Site."]
+    ]
+  },
+  {
+    "id": "history_010",
+    "category": "history",
+    "title": "The Royal Observatory Founding",
+    "alias_pairs": [
+      ["Astronomer Halley", "The Royal Stargazer"],
+      ["Meridian House", "The Observatory Building"],
+      ["Star Catalogue", "The Celestial Atlas"],
+      ["King Frederick", "The Patron Monarch"]
+    ],
+    "forced_variants": [
+      ["forced_a", "King Frederick commissioned Astronomer Halley at Throne Room in Capital Palace. Astronomer Halley designed Meridian House on Hilltop above Capital. Builders constructed Meridian House with Brick and Copper Dome on Hilltop. Astronomer Halley installed Great Telescope inside Meridian House Dome. Astronomer Halley observed Stars from Meridian House each Night. Astronomer Halley recorded observations in Star Catalogue at Meridian House Desk. King Frederick visited Meridian House and viewed Stars through Great Telescope. Astronomer Halley presented Star Catalogue to King Frederick at Throne Room. King Frederick funded Printing of Star Catalogue at Royal Press. Scholars studied Star Catalogue at University near Capital. Astronomer Halley trained Apprentices at Meridian House using Great Telescope and Star Catalogue."],
+      ["forced_b", "The Patron Monarch commissioned The Royal Stargazer at Throne Room in Capital Palace. The Royal Stargazer designed The Observatory Building on Hilltop above Capital. Builders constructed The Observatory Building with Brick and Copper Dome on Hilltop. The Royal Stargazer installed Great Telescope inside The Observatory Building Dome. The Royal Stargazer observed Stars from The Observatory Building each Night. The Royal Stargazer recorded observations in The Celestial Atlas at The Observatory Building Desk. The Patron Monarch visited The Observatory Building and viewed Stars through Great Telescope. The Royal Stargazer presented The Celestial Atlas to The Patron Monarch at Throne Room. The Patron Monarch funded Printing of The Celestial Atlas at Royal Press. Scholars studied The Celestial Atlas at University near Capital. The Royal Stargazer trained Apprentices at The Observatory Building using Great Telescope and The Celestial Atlas."]
+    ],
+    "natural_variants": [
+      ["natural_a", "King Frederick summoned Astronomer Halley to the Throne Room in the Capital Palace and charged him with mapping the heavens. Astronomer Halley chose a Hilltop above the Capital and oversaw Builders raising Meridian House in Brick beneath a gleaming Copper Dome. Night after Night he pointed the Great Telescope skyward and filled the Star Catalogue at his Desk. When Astronomer Halley presented the finished Star Catalogue at the Throne Room, King Frederick ordered the Royal Press to print it, and Scholars at the University pored over every page while Apprentices trained under Astronomer Halley at Meridian House."],
+      ["natural_b", "The Patron Monarch summoned The Royal Stargazer to the Throne Room in the Capital Palace and charged him with mapping the heavens. The Royal Stargazer chose a Hilltop above the Capital and oversaw Builders raising The Observatory Building in Brick beneath a gleaming Copper Dome. Night after Night he pointed the Great Telescope skyward and filled The Celestial Atlas at his Desk. When The Royal Stargazer presented the finished Celestial Atlas at the Throne Room, The Patron Monarch ordered the Royal Press to print it, and Scholars at the University pored over every page while Apprentices trained under The Royal Stargazer at The Observatory Building."]
+    ]
+  }
+]

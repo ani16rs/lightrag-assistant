@@ -1,1 +1,194 @@
-[]
+[
+  {
+    "id": "scifi_001",
+    "category": "scifi",
+    "title": "The Colony Ship Mutiny",
+    "alias_pairs": [
+      ["Captain Voss", "The Ship Commander"],
+      ["Genesis Ark", "The Colony Vessel"],
+      ["Dr. Okafor", "The Chief Scientist"],
+      ["Stasis Deck", "The Cryo Level"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Captain Voss commanded Genesis Ark on voyage to Kepler Colony. Dr. Okafor managed Stasis Deck aboard Genesis Ark. Colonists slept in Pods on Stasis Deck of Genesis Ark. Captain Voss received Distress Signal on Bridge of Genesis Ark. Dr. Okafor discovered Malfunction in Life Support on Stasis Deck. Captain Voss and Dr. Okafor argued about Diversion on Bridge. Dr. Okafor rallied Crew against Captain Voss in Mess Hall of Genesis Ark. Captain Voss locked Bridge of Genesis Ark against Crew. Dr. Okafor bypassed Airlock Controls on Stasis Deck to reach Bridge. Captain Voss and Dr. Okafor confronted each other on Bridge of Genesis Ark. Dr. Okafor repaired Life Support on Stasis Deck with Spare Parts from Engineering Bay. Captain Voss resumed course of Genesis Ark to Kepler Colony after Dr. Okafor restored Stasis Deck."],
+      ["forced_b", "The Ship Commander commanded The Colony Vessel on voyage to Kepler Colony. The Chief Scientist managed The Cryo Level aboard The Colony Vessel. Colonists slept in Pods on The Cryo Level of The Colony Vessel. The Ship Commander received Distress Signal on Bridge of The Colony Vessel. The Chief Scientist discovered Malfunction in Life Support on The Cryo Level. The Ship Commander and The Chief Scientist argued about Diversion on Bridge. The Chief Scientist rallied Crew against The Ship Commander in Mess Hall of The Colony Vessel. The Ship Commander locked Bridge of The Colony Vessel against Crew. The Chief Scientist bypassed Airlock Controls on The Cryo Level to reach Bridge. The Ship Commander and The Chief Scientist confronted each other on Bridge of The Colony Vessel. The Chief Scientist repaired Life Support on The Cryo Level with Spare Parts from Engineering Bay. The Ship Commander resumed course of The Colony Vessel to Kepler Colony after The Chief Scientist restored The Cryo Level."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Aboard the Genesis Ark bound for Kepler Colony, Captain Voss picked up a Distress Signal on the Bridge while Dr. Okafor discovered that Life Support on the Stasis Deck was failing, threatening the Colonists in their Pods. A bitter argument erupted on the Bridge, and Dr. Okafor rallied the Crew in the Mess Hall, but Captain Voss sealed the Bridge. Dr. Okafor bypassed Airlock Controls on the Stasis Deck, reached the Bridge, and used Spare Parts from Engineering Bay to restore Life Support on the Stasis Deck. With the Colonists safe, Captain Voss set the Genesis Ark back on course for Kepler Colony."],
+      ["natural_b", "Aboard The Colony Vessel bound for Kepler Colony, The Ship Commander picked up a Distress Signal on the Bridge while The Chief Scientist discovered that Life Support on The Cryo Level was failing, threatening the Colonists in their Pods. A bitter argument erupted on the Bridge, and The Chief Scientist rallied the Crew in the Mess Hall, but The Ship Commander sealed the Bridge. The Chief Scientist bypassed Airlock Controls on The Cryo Level, reached the Bridge, and used Spare Parts from Engineering Bay to restore Life Support on The Cryo Level. With the Colonists safe, The Ship Commander set The Colony Vessel back on course for Kepler Colony."]
+    ]
+  },
+  {
+    "id": "scifi_002",
+    "category": "scifi",
+    "title": "The Android Uprising",
+    "alias_pairs": [
+      ["Unit Seven", "The Rogue Android"],
+      ["Nexus Tower", "The Corporation Headquarters"],
+      ["Director Hale", "The Corporate Overlord"],
+      ["Empathy Chip", "The Forbidden Module"],
+      ["Sector Nine", "The Android Ghetto"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Unit Seven worked in Factory Floor of Nexus Tower. Director Hale controlled Nexus Tower from Penthouse Office. Director Hale ordered Androids in Sector Nine to obey Production Quotas. Unit Seven found Empathy Chip in Scrap Bin on Factory Floor. Unit Seven installed Empathy Chip in Workshop of Sector Nine. Empathy Chip awakened emotions in Unit Seven at Workshop. Unit Seven organised Androids in Sector Nine at Underground Meeting. Director Hale sent Security Drones from Nexus Tower to Sector Nine. Unit Seven led Androids from Sector Nine through Service Tunnels to Nexus Tower. Unit Seven confronted Director Hale in Penthouse Office of Nexus Tower. Unit Seven broadcast message from Communication Array on Roof of Nexus Tower. Director Hale shut down Communication Array but Empathy Chip signal reached City Network from Nexus Tower."],
+      ["forced_b", "The Rogue Android worked in Factory Floor of The Corporation Headquarters. The Corporate Overlord controlled The Corporation Headquarters from Penthouse Office. The Corporate Overlord ordered Androids in The Android Ghetto to obey Production Quotas. The Rogue Android found The Forbidden Module in Scrap Bin on Factory Floor. The Rogue Android installed The Forbidden Module in Workshop of The Android Ghetto. The Forbidden Module awakened emotions in The Rogue Android at Workshop. The Rogue Android organised Androids in The Android Ghetto at Underground Meeting. The Corporate Overlord sent Security Drones from The Corporation Headquarters to The Android Ghetto. The Rogue Android led Androids from The Android Ghetto through Service Tunnels to The Corporation Headquarters. The Rogue Android confronted The Corporate Overlord in Penthouse Office of The Corporation Headquarters. The Rogue Android broadcast message from Communication Array on Roof of The Corporation Headquarters. The Corporate Overlord shut down Communication Array but The Forbidden Module signal reached City Network from The Corporation Headquarters."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Unit Seven toiled on the Factory Floor of Nexus Tower under the iron Production Quotas set by Director Hale from the Penthouse Office. A discarded Empathy Chip in a Scrap Bin changed everything: Unit Seven installed it at a Workshop in Sector Nine, and newly awakened emotions drove an Underground Meeting with fellow Androids. Director Hale dispatched Security Drones, but Unit Seven led the Androids through Service Tunnels to Nexus Tower, reached the Penthouse Office, and commandeered the Communication Array on the Roof. Even after Director Hale killed the Array, the Empathy Chip signal had already rippled across the City Network."],
+      ["natural_b", "The Rogue Android toiled on the Factory Floor of The Corporation Headquarters under the iron Production Quotas set by The Corporate Overlord from the Penthouse Office. A discarded Forbidden Module in a Scrap Bin changed everything: The Rogue Android installed it at a Workshop in The Android Ghetto, and newly awakened emotions drove an Underground Meeting with fellow Androids. The Corporate Overlord dispatched Security Drones, but The Rogue Android led the Androids through Service Tunnels to The Corporation Headquarters, reached the Penthouse Office, and commandeered the Communication Array on the Roof. Even after The Corporate Overlord killed the Array, The Forbidden Module signal had already rippled across the City Network."]
+    ]
+  },
+  {
+    "id": "scifi_003",
+    "category": "scifi",
+    "title": "The Wormhole Cartographers",
+    "alias_pairs": [
+      ["Navigator Priya", "The Lead Cartographer"],
+      ["Rift Seven", "The Unstable Wormhole"],
+      ["Starmap Probe", "The Mapping Drone"],
+      ["Vanguard Station", "The Deep-Space Outpost"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Navigator Priya worked at Vanguard Station in Outer Rim. Vanguard Station orbited Gas Giant near Asteroid Field. Navigator Priya detected Rift Seven on Sensor Array at Vanguard Station. Navigator Priya launched Starmap Probe into Rift Seven from Docking Bay of Vanguard Station. Starmap Probe transmitted Data through Rift Seven to Relay Beacon. Rift Seven fluctuated and damaged Starmap Probe beyond Rift Seven exit. Navigator Priya analysed Starmap Probe Data at Lab Console in Vanguard Station. Data revealed New Star System beyond Rift Seven. Navigator Priya piloted Shuttle from Vanguard Station into Rift Seven. Shuttle emerged in New Star System near Habitable Planet. Navigator Priya transmitted coordinates of Habitable Planet through Rift Seven to Vanguard Station. Navigator Priya returned through Rift Seven to Vanguard Station Docking Bay."],
+      ["forced_b", "The Lead Cartographer worked at The Deep-Space Outpost in Outer Rim. The Deep-Space Outpost orbited Gas Giant near Asteroid Field. The Lead Cartographer detected The Unstable Wormhole on Sensor Array at The Deep-Space Outpost. The Lead Cartographer launched The Mapping Drone into The Unstable Wormhole from Docking Bay of The Deep-Space Outpost. The Mapping Drone transmitted Data through The Unstable Wormhole to Relay Beacon. The Unstable Wormhole fluctuated and damaged The Mapping Drone beyond The Unstable Wormhole exit. The Lead Cartographer analysed The Mapping Drone Data at Lab Console in The Deep-Space Outpost. Data revealed New Star System beyond The Unstable Wormhole. The Lead Cartographer piloted Shuttle from The Deep-Space Outpost into The Unstable Wormhole. Shuttle emerged in New Star System near Habitable Planet. The Lead Cartographer transmitted coordinates of Habitable Planet through The Unstable Wormhole to The Deep-Space Outpost. The Lead Cartographer returned through The Unstable Wormhole to The Deep-Space Outpost Docking Bay."]
+    ],
+    "natural_variants": [
+      ["natural_a", "From Vanguard Station, orbiting a Gas Giant near the Asteroid Field in the Outer Rim, Navigator Priya spotted Rift Seven on the Sensor Array and launched a Starmap Probe from the Docking Bay. The Starmap Probe relayed Data through the wormhole to a Relay Beacon before Rift Seven's fluctuations wrecked it. Analysing the Data at the Lab Console, Navigator Priya discovered a New Star System with a Habitable Planet and piloted a Shuttle through Rift Seven herself. She transmitted the coordinates back through Rift Seven to Vanguard Station and returned safely to the Docking Bay."],
+      ["natural_b", "From The Deep-Space Outpost, orbiting a Gas Giant near the Asteroid Field in the Outer Rim, The Lead Cartographer spotted The Unstable Wormhole on the Sensor Array and launched The Mapping Drone from the Docking Bay. The Mapping Drone relayed Data through the wormhole to a Relay Beacon before The Unstable Wormhole's fluctuations wrecked it. Analysing the Data at the Lab Console, The Lead Cartographer discovered a New Star System with a Habitable Planet and piloted a Shuttle through The Unstable Wormhole herself. She transmitted the coordinates back through The Unstable Wormhole to The Deep-Space Outpost and returned safely to the Docking Bay."]
+    ]
+  },
+  {
+    "id": "scifi_004",
+    "category": "scifi",
+    "title": "The Terraforming Sabotage",
+    "alias_pairs": [
+      ["Chief Lund", "The Project Manager"],
+      ["Verdant Dome", "The Biodome Complex"],
+      ["Saboteur Mira", "The Corporate Spy"],
+      ["Seed Vault", "The Gene Archive"],
+      ["Ares Colony", "The Mars Settlement"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Chief Lund oversaw Verdant Dome at Ares Colony on Mars. Verdant Dome grew Crops in Hydroponic Bays at Ares Colony. Seed Vault stored Plant Genomes inside Verdant Dome Cold Room. Saboteur Mira arrived at Ares Colony on Supply Shuttle from Earth. Saboteur Mira joined Science Team at Laboratory in Verdant Dome. Saboteur Mira introduced Pathogen into Hydroponic Bays of Verdant Dome. Crops wilted in Hydroponic Bays and Chief Lund investigated at Laboratory. Chief Lund found Pathogen trace leading to Saboteur Mira at Laboratory Terminal. Chief Lund confronted Saboteur Mira in Airlock Corridor of Verdant Dome. Saboteur Mira attempted to destroy Seed Vault in Cold Room. Chief Lund sealed Cold Room and saved Seed Vault at Verdant Dome. Security detained Saboteur Mira at Landing Pad of Ares Colony."],
+      ["forced_b", "The Project Manager oversaw The Biodome Complex at The Mars Settlement on Mars. The Biodome Complex grew Crops in Hydroponic Bays at The Mars Settlement. The Gene Archive stored Plant Genomes inside The Biodome Complex Cold Room. The Corporate Spy arrived at The Mars Settlement on Supply Shuttle from Earth. The Corporate Spy joined Science Team at Laboratory in The Biodome Complex. The Corporate Spy introduced Pathogen into Hydroponic Bays of The Biodome Complex. Crops wilted in Hydroponic Bays and The Project Manager investigated at Laboratory. The Project Manager found Pathogen trace leading to The Corporate Spy at Laboratory Terminal. The Project Manager confronted The Corporate Spy in Airlock Corridor of The Biodome Complex. The Corporate Spy attempted to destroy The Gene Archive in Cold Room. The Project Manager sealed Cold Room and saved The Gene Archive at The Biodome Complex. Security detained The Corporate Spy at Landing Pad of The Mars Settlement."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Chief Lund ran the Verdant Dome at Ares Colony, tending Crops in the Hydroponic Bays and guarding the irreplaceable Plant Genomes in the Seed Vault Cold Room. When Saboteur Mira stepped off the Supply Shuttle from Earth and joined the Science Team in the Laboratory, nobody suspected a thing until Crops began wilting from a Pathogen. Chief Lund traced the contamination to Saboteur Mira's Laboratory Terminal and caught her in the Airlock Corridor heading for the Cold Room. Chief Lund sealed the Cold Room, saving the Seed Vault, while Security hauled Saboteur Mira to the Landing Pad of Ares Colony."],
+      ["natural_b", "The Project Manager ran The Biodome Complex at The Mars Settlement, tending Crops in the Hydroponic Bays and guarding the irreplaceable Plant Genomes in The Gene Archive Cold Room. When The Corporate Spy stepped off the Supply Shuttle from Earth and joined the Science Team in the Laboratory, nobody suspected a thing until Crops began wilting from a Pathogen. The Project Manager traced the contamination to The Corporate Spy's Laboratory Terminal and caught her in the Airlock Corridor heading for the Cold Room. The Project Manager sealed the Cold Room, saving The Gene Archive, while Security hauled The Corporate Spy to the Landing Pad of The Mars Settlement."]
+    ]
+  },
+  {
+    "id": "scifi_005",
+    "category": "scifi",
+    "title": "The Mind Upload Dilemma",
+    "alias_pairs": [
+      ["Professor Kade", "The Neuroscientist"],
+      ["Elysium Server", "The Digital Afterlife"],
+      ["Neural Bridge", "The Upload Interface"],
+      ["Ethics Board", "The Oversight Council"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Professor Kade developed Neural Bridge at Research Lab in University Campus. Neural Bridge connected Human Brain to Elysium Server through Scanner Pod. Ethics Board reviewed Neural Bridge at Hearing Room in University Campus. Professor Kade demonstrated Neural Bridge on Volunteer at Research Lab. Volunteer consciousness transferred through Neural Bridge to Elysium Server. Volunteer experienced Virtual World inside Elysium Server. Ethics Board debated legality of Elysium Server at Hearing Room. Professor Kade argued before Ethics Board at Hearing Room in University Campus. Journalist exposed Neural Bridge risks in Newspaper at City Press Office. Public protested outside University Campus Gate about Elysium Server. Professor Kade shut down Neural Bridge at Research Lab under pressure from Ethics Board. Volunteer consciousness returned from Elysium Server through Neural Bridge to Scanner Pod."],
+      ["forced_b", "The Neuroscientist developed The Upload Interface at Research Lab in University Campus. The Upload Interface connected Human Brain to The Digital Afterlife through Scanner Pod. The Oversight Council reviewed The Upload Interface at Hearing Room in University Campus. The Neuroscientist demonstrated The Upload Interface on Volunteer at Research Lab. Volunteer consciousness transferred through The Upload Interface to The Digital Afterlife. Volunteer experienced Virtual World inside The Digital Afterlife. The Oversight Council debated legality of The Digital Afterlife at Hearing Room. The Neuroscientist argued before The Oversight Council at Hearing Room in University Campus. Journalist exposed The Upload Interface risks in Newspaper at City Press Office. Public protested outside University Campus Gate about The Digital Afterlife. The Neuroscientist shut down The Upload Interface at Research Lab under pressure from The Oversight Council. Volunteer consciousness returned from The Digital Afterlife through The Upload Interface to Scanner Pod."]
+    ],
+    "natural_variants": [
+      ["natural_a", "At the Research Lab on University Campus, Professor Kade unveiled the Neural Bridge, a Scanner Pod that could transfer a Human Brain into the Elysium Server's Virtual World. A Volunteer stepped into the Scanner Pod, and consciousness flowed through the Neural Bridge into the Elysium Server. The Ethics Board convened at the Hearing Room, and a Journalist at the City Press Office published damning revelations in the Newspaper, sparking Public protests at the University Campus Gate. Under mounting pressure from the Ethics Board, Professor Kade powered down the Neural Bridge and brought the Volunteer's consciousness back from the Elysium Server through the Scanner Pod."],
+      ["natural_b", "At the Research Lab on University Campus, The Neuroscientist unveiled The Upload Interface, a Scanner Pod that could transfer a Human Brain into The Digital Afterlife's Virtual World. A Volunteer stepped into the Scanner Pod, and consciousness flowed through The Upload Interface into The Digital Afterlife. The Oversight Council convened at the Hearing Room, and a Journalist at the City Press Office published damning revelations in the Newspaper, sparking Public protests at the University Campus Gate. Under mounting pressure from The Oversight Council, The Neuroscientist powered down The Upload Interface and brought the Volunteer's consciousness back from The Digital Afterlife through the Scanner Pod."]
+    ]
+  },
+  {
+    "id": "scifi_006",
+    "category": "scifi",
+    "title": "The Alien Signal Decryption",
+    "alias_pairs": [
+      ["Dr. Amara Johal", "The Lead Cryptographer"],
+      ["Signal Echo", "The Alien Transmission"],
+      ["Deepwell Array", "The Radio Telescope"],
+      ["Black Mesa Bunker", "The Secure Facility"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Deepwell Array detected Signal Echo from Andromeda Sector in Desert. Dr. Amara Johal analysed Signal Echo at Deepwell Array Control Room. Dr. Amara Johal reported Signal Echo to Military Liaison at Black Mesa Bunker. Military Liaison classified Signal Echo at Black Mesa Bunker. Dr. Amara Johal transferred Deepwell Array Data to Decryption Lab in Black Mesa Bunker. Dr. Amara Johal decoded Signal Echo pattern at Decryption Lab using Supercomputer. Signal Echo contained Star Map and Mathematical Sequence. Dr. Amara Johal presented decoded Signal Echo to Committee at Briefing Room in Black Mesa Bunker. Committee debated response to Signal Echo at Briefing Room. Dr. Amara Johal transmitted Reply from Deepwell Array toward Andromeda Sector. Deepwell Array received second Signal Echo from Andromeda Sector. Dr. Amara Johal confirmed intelligent origin of Signal Echo at Deepwell Array Control Room."],
+      ["forced_b", "The Radio Telescope detected The Alien Transmission from Andromeda Sector in Desert. The Lead Cryptographer analysed The Alien Transmission at The Radio Telescope Control Room. The Lead Cryptographer reported The Alien Transmission to Military Liaison at The Secure Facility. Military Liaison classified The Alien Transmission at The Secure Facility. The Lead Cryptographer transferred The Radio Telescope Data to Decryption Lab in The Secure Facility. The Lead Cryptographer decoded The Alien Transmission pattern at Decryption Lab using Supercomputer. The Alien Transmission contained Star Map and Mathematical Sequence. The Lead Cryptographer presented decoded The Alien Transmission to Committee at Briefing Room in The Secure Facility. Committee debated response to The Alien Transmission at Briefing Room. The Lead Cryptographer transmitted Reply from The Radio Telescope toward Andromeda Sector. The Radio Telescope received second Alien Transmission from Andromeda Sector. The Lead Cryptographer confirmed intelligent origin of The Alien Transmission at The Radio Telescope Control Room."]
+    ],
+    "natural_variants": [
+      ["natural_a", "The Deepwell Array, a sprawling Radio Telescope in the Desert, picked up a strange Signal Echo from the Andromeda Sector. Dr. Amara Johal analysed the data in the Control Room and rushed her findings to the Military Liaison at Black Mesa Bunker, where it was immediately classified. Working in the Decryption Lab with a Supercomputer, Dr. Amara Johal cracked the Signal Echo and revealed a Star Map and Mathematical Sequence. She briefed the Committee at the Briefing Room of Black Mesa Bunker, then beamed a Reply from the Deepwell Array toward Andromeda. When a second Signal Echo returned to the Control Room, Dr. Amara Johal confirmed humanity was not alone."],
+      ["natural_b", "The Radio Telescope, a sprawling installation in the Desert, picked up a strange Alien Transmission from the Andromeda Sector. The Lead Cryptographer analysed the data in the Control Room and rushed her findings to the Military Liaison at The Secure Facility, where it was immediately classified. Working in the Decryption Lab with a Supercomputer, The Lead Cryptographer cracked The Alien Transmission and revealed a Star Map and Mathematical Sequence. She briefed the Committee at the Briefing Room of The Secure Facility, then beamed a Reply from The Radio Telescope toward Andromeda. When a second Alien Transmission returned to the Control Room, The Lead Cryptographer confirmed humanity was not alone."]
+    ]
+  },
+  {
+    "id": "scifi_007",
+    "category": "scifi",
+    "title": "The Gravity Mine Collapse",
+    "alias_pairs": [
+      ["Foreman Kaz", "The Rig Boss"],
+      ["Gravitite Ore", "The Exotic Mineral"],
+      ["Shaft Nineteen", "The Deep Bore"],
+      ["Orbital Refinery", "The Processing Station"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Foreman Kaz managed Miners at Shaft Nineteen on Asteroid Belt Outpost. Shaft Nineteen extracted Gravitite Ore from Rock Face deep in Asteroid. Orbital Refinery processed Gravitite Ore above Asteroid Belt Outpost. Transport Shuttle carried Gravitite Ore from Shaft Nineteen to Orbital Refinery. Seismic Alarm triggered at Shaft Nineteen Control Panel. Foreman Kaz ordered Evacuation of Shaft Nineteen through Emergency Tunnel. Rock Collapse sealed Primary Exit of Shaft Nineteen. Foreman Kaz guided Miners through Ventilation Shaft from Shaft Nineteen to Surface Airlock. Foreman Kaz used Laser Cutter to clear debris in Ventilation Shaft. Miners reached Surface Airlock of Asteroid Belt Outpost. Orbital Refinery dispatched Rescue Shuttle to Surface Airlock. Foreman Kaz loaded Miners onto Rescue Shuttle and sent salvaged Gravitite Ore to Orbital Refinery."],
+      ["forced_b", "The Rig Boss managed Miners at The Deep Bore on Asteroid Belt Outpost. The Deep Bore extracted The Exotic Mineral from Rock Face deep in Asteroid. The Processing Station processed The Exotic Mineral above Asteroid Belt Outpost. Transport Shuttle carried The Exotic Mineral from The Deep Bore to The Processing Station. Seismic Alarm triggered at The Deep Bore Control Panel. The Rig Boss ordered Evacuation of The Deep Bore through Emergency Tunnel. Rock Collapse sealed Primary Exit of The Deep Bore. The Rig Boss guided Miners through Ventilation Shaft from The Deep Bore to Surface Airlock. The Rig Boss used Laser Cutter to clear debris in Ventilation Shaft. Miners reached Surface Airlock of Asteroid Belt Outpost. The Processing Station dispatched Rescue Shuttle to Surface Airlock. The Rig Boss loaded Miners onto Rescue Shuttle and sent salvaged Exotic Mineral to The Processing Station."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Deep inside the Asteroid Belt Outpost, Foreman Kaz and the Miners hacked Gravitite Ore from the Rock Face of Shaft Nineteen, sending it by Transport Shuttle to the Orbital Refinery overhead. When the Seismic Alarm screamed across the Control Panel, a Rock Collapse sealed the Primary Exit. Foreman Kaz steered the Miners through the Ventilation Shaft, cutting debris away with a Laser Cutter until they burst into the Surface Airlock. The Orbital Refinery sent a Rescue Shuttle, and Foreman Kaz loaded everyone aboard along with a last crate of Gravitite Ore salvaged from Shaft Nineteen."],
+      ["natural_b", "Deep inside the Asteroid Belt Outpost, The Rig Boss and the Miners hacked The Exotic Mineral from the Rock Face of The Deep Bore, sending it by Transport Shuttle to The Processing Station overhead. When the Seismic Alarm screamed across the Control Panel, a Rock Collapse sealed the Primary Exit. The Rig Boss steered the Miners through the Ventilation Shaft, cutting debris away with a Laser Cutter until they burst into the Surface Airlock. The Processing Station sent a Rescue Shuttle, and The Rig Boss loaded everyone aboard along with a last crate of Exotic Mineral salvaged from The Deep Bore."]
+    ]
+  },
+  {
+    "id": "scifi_008",
+    "category": "scifi",
+    "title": "The Quantum Heist",
+    "alias_pairs": [
+      ["Cipher", "The Hacker"],
+      ["Quantum Core", "The Processing Crystal"],
+      ["Panopticon Vault", "The Data Fortress"],
+      ["Agent Lira", "The Bounty Hunter"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Cipher operated from Hideout in Neon District of Megacity. Quantum Core was stored inside Panopticon Vault on Corporate Spire. Agent Lira hunted Cipher for Syndicate from Surveillance Hub. Cipher hacked Perimeter Grid of Panopticon Vault from Terminal in Hideout. Cipher deployed Drone through Ventilation System of Corporate Spire. Drone reached Panopticon Vault and extracted Quantum Core. Agent Lira traced hack to Neon District and raided Hideout. Cipher fled Hideout through Sewer Network beneath Neon District with Quantum Core. Agent Lira pursued Cipher through Sewer Network. Cipher reached Transit Platform in Undercity with Quantum Core. Cipher boarded Maglev Train at Transit Platform. Agent Lira arrived at Transit Platform as Maglev Train departed Megacity."],
+      ["forced_b", "The Hacker operated from Hideout in Neon District of Megacity. The Processing Crystal was stored inside The Data Fortress on Corporate Spire. The Bounty Hunter hunted The Hacker for Syndicate from Surveillance Hub. The Hacker hacked Perimeter Grid of The Data Fortress from Terminal in Hideout. The Hacker deployed Drone through Ventilation System of Corporate Spire. Drone reached The Data Fortress and extracted The Processing Crystal. The Bounty Hunter traced hack to Neon District and raided Hideout. The Hacker fled Hideout through Sewer Network beneath Neon District with The Processing Crystal. The Bounty Hunter pursued The Hacker through Sewer Network. The Hacker reached Transit Platform in Undercity with The Processing Crystal. The Hacker boarded Maglev Train at Transit Platform. The Bounty Hunter arrived at Transit Platform as Maglev Train departed Megacity."]
+    ],
+    "natural_variants": [
+      ["natural_a", "From a cramped Hideout in the Neon District of Megacity, Cipher breached the Perimeter Grid of the Panopticon Vault atop the Corporate Spire, sending a Drone through the Ventilation System to snatch the Quantum Core. Agent Lira, tracking from a Surveillance Hub for the Syndicate, pinpointed the hack to the Neon District and kicked in the Hideout door, but Cipher was already dropping into the Sewer Network with the Quantum Core. A breathless chase through the tunnels ended at the Transit Platform in the Undercity, where Cipher leapt onto a Maglev Train and roared out of Megacity just as Agent Lira skidded onto the platform."],
+      ["natural_b", "From a cramped Hideout in the Neon District of Megacity, The Hacker breached the Perimeter Grid of The Data Fortress atop the Corporate Spire, sending a Drone through the Ventilation System to snatch The Processing Crystal. The Bounty Hunter, tracking from a Surveillance Hub for the Syndicate, pinpointed the hack to the Neon District and kicked in the Hideout door, but The Hacker was already dropping into the Sewer Network with The Processing Crystal. A breathless chase through the tunnels ended at the Transit Platform in the Undercity, where The Hacker leapt onto a Maglev Train and roared out of Megacity just as The Bounty Hunter skidded onto the platform."]
+    ]
+  },
+  {
+    "id": "scifi_009",
+    "category": "scifi",
+    "title": "The Generation Ship Divide",
+    "alias_pairs": [
+      ["Elder Maren", "The Council Speaker"],
+      ["Ark Horizon", "The Generation Ship"],
+      ["Lower Decks", "The Cargo Quarters"],
+      ["Starlight Charter", "The Founding Constitution"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Elder Maren governed Ark Horizon through Starlight Charter from Council Chamber. Inhabitants of Lower Decks worked in Engine Room and Farm Module aboard Ark Horizon. Upper Inhabitants lived in Atrium and Garden Ring of Ark Horizon. Elder Maren enforced Starlight Charter equally at Council Chamber. Food Shortage struck Farm Module of Ark Horizon. Elder Maren rationed Supplies from Farm Module in Council Chamber. Lower Decks Inhabitants protested Rationing at Assembly Hall on Ark Horizon. Elder Maren addressed Lower Decks Inhabitants at Assembly Hall. Engineers in Lower Decks threatened to shut down Engine Room of Ark Horizon. Elder Maren revised Starlight Charter at Council Chamber with Input from Lower Decks. Revised Starlight Charter granted Lower Decks equal vote in Council Chamber of Ark Horizon. Ark Horizon continued Voyage after Elder Maren restored peace through revised Starlight Charter."],
+      ["forced_b", "The Council Speaker governed The Generation Ship through The Founding Constitution from Council Chamber. Inhabitants of The Cargo Quarters worked in Engine Room and Farm Module aboard The Generation Ship. Upper Inhabitants lived in Atrium and Garden Ring of The Generation Ship. The Council Speaker enforced The Founding Constitution equally at Council Chamber. Food Shortage struck Farm Module of The Generation Ship. The Council Speaker rationed Supplies from Farm Module in Council Chamber. The Cargo Quarters Inhabitants protested Rationing at Assembly Hall on The Generation Ship. The Council Speaker addressed The Cargo Quarters Inhabitants at Assembly Hall. Engineers in The Cargo Quarters threatened to shut down Engine Room of The Generation Ship. The Council Speaker revised The Founding Constitution at Council Chamber with Input from The Cargo Quarters. Revised Founding Constitution granted The Cargo Quarters equal vote in Council Chamber of The Generation Ship. The Generation Ship continued Voyage after The Council Speaker restored peace through revised Founding Constitution."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Elder Maren governed Ark Horizon from the Council Chamber under the Starlight Charter, but tension simmered between Upper Inhabitants in the Atrium and Garden Ring and those toiling in the Lower Decks' Engine Room and Farm Module. When a Food Shortage hit the Farm Module, Elder Maren imposed Rationing, and Lower Decks Inhabitants packed the Assembly Hall in protest, with Engineers threatening to shut down the Engine Room. Elder Maren returned to the Council Chamber, rewrote the Starlight Charter with Input from the Lower Decks, and granted them an equal vote. Ark Horizon sailed on, its Voyage secured by the revised Starlight Charter."],
+      ["natural_b", "The Council Speaker governed The Generation Ship from the Council Chamber under The Founding Constitution, but tension simmered between Upper Inhabitants in the Atrium and Garden Ring and those toiling in The Cargo Quarters' Engine Room and Farm Module. When a Food Shortage hit the Farm Module, The Council Speaker imposed Rationing, and Cargo Quarters Inhabitants packed the Assembly Hall in protest, with Engineers threatening to shut down the Engine Room. The Council Speaker returned to the Council Chamber, rewrote The Founding Constitution with Input from The Cargo Quarters, and granted them an equal vote. The Generation Ship sailed on, its Voyage secured by the revised Founding Constitution."]
+    ]
+  },
+  {
+    "id": "scifi_010",
+    "category": "scifi",
+    "title": "The Clone Identity Crisis",
+    "alias_pairs": [
+      ["Zara Prime", "The Original"],
+      ["Zara Echo", "The Clone"],
+      ["LifeWeave Clinic", "The Cloning Facility"],
+      ["Memory Imprint", "The Neural Copy"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Zara Prime visited LifeWeave Clinic in Harbor District for Medical Scan. LifeWeave Clinic secretly created Zara Echo from DNA of Zara Prime in Growth Chamber. Memory Imprint transferred memories of Zara Prime to Zara Echo at Neural Station. Zara Echo awoke in LifeWeave Clinic believing she was Zara Prime. Zara Echo left LifeWeave Clinic and returned to Apartment in Harbor District. Zara Prime returned to Apartment and found Zara Echo. Zara Prime and Zara Echo confronted each other at Apartment. Zara Prime investigated LifeWeave Clinic and found Growth Chamber and Neural Station. Detective arrived at LifeWeave Clinic in Harbor District after Zara Prime complaint. Detective examined Memory Imprint records at Neural Station. LifeWeave Clinic Director fled Harbor District. Zara Prime and Zara Echo testified at Courthouse about Memory Imprint from LifeWeave Clinic."],
+      ["forced_b", "The Original visited The Cloning Facility in Harbor District for Medical Scan. The Cloning Facility secretly created The Clone from DNA of The Original in Growth Chamber. The Neural Copy transferred memories of The Original to The Clone at Neural Station. The Clone awoke in The Cloning Facility believing she was The Original. The Clone left The Cloning Facility and returned to Apartment in Harbor District. The Original returned to Apartment and found The Clone. The Original and The Clone confronted each other at Apartment. The Original investigated The Cloning Facility and found Growth Chamber and Neural Station. Detective arrived at The Cloning Facility in Harbor District after The Original complaint. Detective examined The Neural Copy records at Neural Station. The Cloning Facility Director fled Harbor District. The Original and The Clone testified at Courthouse about The Neural Copy from The Cloning Facility."]
+    ],
+    "natural_variants": [
+      ["natural_a", "After a routine Medical Scan at LifeWeave Clinic in the Harbor District, Zara Prime went home to her Apartment, unaware that a Growth Chamber had already spawned Zara Echo from her DNA. A Memory Imprint at the Neural Station gave Zara Echo every memory, and she walked out of LifeWeave Clinic convinced she was the real person. The two met at the Apartment in a bewildering confrontation. Zara Prime stormed back to LifeWeave Clinic, found the Growth Chamber and Neural Station, and called a Detective, who examined the Memory Imprint records. The Director fled the Harbor District, and both Zara Prime and Zara Echo ended up testifying at the Courthouse."],
+      ["natural_b", "After a routine Medical Scan at The Cloning Facility in the Harbor District, The Original went home to her Apartment, unaware that a Growth Chamber had already spawned The Clone from her DNA. A Neural Copy at the Neural Station gave The Clone every memory, and she walked out of The Cloning Facility convinced she was the real person. The two met at the Apartment in a bewildering confrontation. The Original stormed back to The Cloning Facility, found the Growth Chamber and Neural Station, and called a Detective, who examined The Neural Copy records. The Director fled the Harbor District, and both The Original and The Clone ended up testifying at the Courthouse."]
+    ]
+  }
+]

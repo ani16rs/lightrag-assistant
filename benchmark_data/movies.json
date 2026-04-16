@@ -1,1 +1,294 @@
-[]
+[
+  {
+    "id": "movies_001",
+    "category": "movies",
+    "title": "The Vault Heist",
+    "alias_pairs": [
+      ["Danny Serrano", "The Mastermind"],
+      ["Golden Idol", "The Prize"],
+      ["Celestia Bank", "The Fortress"],
+      ["Viper", "The Inside Man"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Danny Serrano recruited Crew in Warehouse District. Danny Serrano planned heist on Celestia Bank with Crew. Viper worked as Guard at Celestia Bank. Viper provided Blueprints of Celestia Bank to Danny Serrano. Danny Serrano used Tunnels beneath Warehouse District to reach Celestia Bank. Viper disabled Alarm System inside Celestia Bank for Danny Serrano. Danny Serrano and Crew entered Vault at Celestia Bank. Danny Serrano stole Golden Idol from Vault at Celestia Bank. Police Detective investigated theft of Golden Idol from Celestia Bank. Danny Serrano escaped through Tunnels with Golden Idol. Viper fled Celestia Bank through Rooftop. Police Detective traced Viper to Warehouse District."],
+      ["forced_b", "The Mastermind recruited Crew in Warehouse District. The Mastermind planned heist on The Fortress with Crew. The Inside Man worked as Guard at The Fortress. The Inside Man provided Blueprints of The Fortress to The Mastermind. The Mastermind used Tunnels beneath Warehouse District to reach The Fortress. The Inside Man disabled Alarm System inside The Fortress for The Mastermind. The Mastermind and Crew entered Vault at The Fortress. The Mastermind stole The Prize from Vault at The Fortress. Police Detective investigated theft of The Prize from The Fortress. The Mastermind escaped through Tunnels with The Prize. The Inside Man fled The Fortress through Rooftop. Police Detective traced The Inside Man to Warehouse District."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Danny Serrano assembled a Crew in the Warehouse District and spent weeks studying the Blueprints of Celestia Bank, the most secure institution in the city. Viper, a trusted Guard inside Celestia Bank, smuggled out Blueprints and later disabled the Alarm System on the night of the heist. Danny Serrano led the Crew through forgotten Tunnels beneath the Warehouse District into the Vault, where they seized the legendary Golden Idol. A Police Detective soon linked the theft to Viper after tracing evidence back to the Warehouse District, but Danny Serrano had already vanished through the Tunnels with the Golden Idol while Viper fled across the Rooftop."],
+      ["natural_b", "The Mastermind assembled a Crew in the Warehouse District and spent weeks studying the Blueprints of The Fortress, the most secure institution in the city. The Inside Man, a trusted Guard inside The Fortress, smuggled out Blueprints and later disabled the Alarm System on the night of the heist. The Mastermind led the Crew through forgotten Tunnels beneath the Warehouse District into the Vault, where they seized the legendary Prize. A Police Detective soon linked the theft to The Inside Man after tracing evidence back to the Warehouse District, but The Mastermind had already vanished through the Tunnels with The Prize while The Inside Man fled across the Rooftop."]
+    ]
+  },
+  {
+    "id": "movies_002",
+    "category": "movies",
+    "title": "Star Empire Rebellion",
+    "alias_pairs": [
+      ["Kael Dorne", "The Rebel Commander"],
+      ["Empress Veyra", "The Tyrant"],
+      ["Starhaven", "The Hidden Base"],
+      ["Eclipse Cannon", "The Superweapon"],
+      ["Nyx", "The Defecting Officer"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Kael Dorne led Rebel Fleet from Starhaven. Empress Veyra ruled Throne World with Iron Guard. Nyx served Empress Veyra as Officer on Throne World. Nyx defected from Empress Veyra and fled to Starhaven. Nyx brought Schematics of Eclipse Cannon to Kael Dorne at Starhaven. Kael Dorne rallied Rebel Fleet at Starhaven against Eclipse Cannon. Empress Veyra deployed Eclipse Cannon from Orbital Platform. Rebel Fleet attacked Orbital Platform near Asteroid Belt. Kael Dorne flew Strike Fighter through Asteroid Belt toward Orbital Platform. Nyx transmitted Weak Point of Eclipse Cannon to Kael Dorne from Starhaven. Kael Dorne destroyed Eclipse Cannon on Orbital Platform. Empress Veyra retreated from Orbital Platform to Throne World. Rebel Fleet celebrated at Starhaven after destruction of Eclipse Cannon."],
+      ["forced_b", "The Rebel Commander led Rebel Fleet from The Hidden Base. The Tyrant ruled Throne World with Iron Guard. The Defecting Officer served The Tyrant as Officer on Throne World. The Defecting Officer defected from The Tyrant and fled to The Hidden Base. The Defecting Officer brought Schematics of The Superweapon to The Rebel Commander at The Hidden Base. The Rebel Commander rallied Rebel Fleet at The Hidden Base against The Superweapon. The Tyrant deployed The Superweapon from Orbital Platform. Rebel Fleet attacked Orbital Platform near Asteroid Belt. The Rebel Commander flew Strike Fighter through Asteroid Belt toward Orbital Platform. The Defecting Officer transmitted Weak Point of The Superweapon to The Rebel Commander from The Hidden Base. The Rebel Commander destroyed The Superweapon on Orbital Platform. The Tyrant retreated from Orbital Platform to Throne World. Rebel Fleet celebrated at The Hidden Base after destruction of The Superweapon."]
+    ],
+    "natural_variants": [
+      ["natural_a", "From the depths of Starhaven, Kael Dorne marshalled the Rebel Fleet for a desperate strike against Empress Veyra's Throne World. The tide turned when Nyx, a high-ranking Officer of the Iron Guard, defected and delivered Schematics revealing a Weak Point in the Eclipse Cannon mounted on the Orbital Platform. Kael Dorne piloted a Strike Fighter through the treacherous Asteroid Belt while Nyx relayed targeting data from Starhaven. The Eclipse Cannon erupted in a blinding flash, and Empress Veyra withdrew the Iron Guard to the Throne World as the Rebel Fleet roared in celebration above Starhaven."],
+      ["natural_b", "From the depths of The Hidden Base, The Rebel Commander marshalled the Rebel Fleet for a desperate strike against The Tyrant's Throne World. The tide turned when The Defecting Officer, a high-ranking Officer of the Iron Guard, defected and delivered Schematics revealing a Weak Point in The Superweapon mounted on the Orbital Platform. The Rebel Commander piloted a Strike Fighter through the treacherous Asteroid Belt while The Defecting Officer relayed targeting data from The Hidden Base. The Superweapon erupted in a blinding flash, and The Tyrant withdrew the Iron Guard to the Throne World as the Rebel Fleet roared in celebration above The Hidden Base."]
+    ]
+  },
+  {
+    "id": "movies_003",
+    "category": "movies",
+    "title": "Letters from the Lighthouse",
+    "alias_pairs": [
+      ["Margot Hale", "The Lighthouse Keeper"],
+      ["Thomas Ashford", "The Stranger"],
+      ["Lantern Cove", "The Seaside Village"],
+      ["Keeper's Journal", "The Secret Diary"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Margot Hale tended Lighthouse at Lantern Cove. Thomas Ashford arrived at Lantern Cove after Shipwreck. Margot Hale rescued Thomas Ashford from Beach near Lighthouse. Margot Hale sheltered Thomas Ashford in Cottage at Lantern Cove. Thomas Ashford discovered Keeper's Journal inside Lighthouse. Keeper's Journal revealed History of Lantern Cove to Thomas Ashford. Fishermen at Lantern Cove distrusted Thomas Ashford. Margot Hale defended Thomas Ashford before Fishermen at Harbour. Thomas Ashford repaired Lighthouse Lamp for Margot Hale. Storm threatened Lantern Cove and Lighthouse. Margot Hale and Thomas Ashford used Keeper's Journal to navigate Storm from Lighthouse."],
+      ["forced_b", "The Lighthouse Keeper tended Lighthouse at The Seaside Village. The Stranger arrived at The Seaside Village after Shipwreck. The Lighthouse Keeper rescued The Stranger from Beach near Lighthouse. The Lighthouse Keeper sheltered The Stranger in Cottage at The Seaside Village. The Stranger discovered The Secret Diary inside Lighthouse. The Secret Diary revealed History of The Seaside Village to The Stranger. Fishermen at The Seaside Village distrusted The Stranger. The Lighthouse Keeper defended The Stranger before Fishermen at Harbour. The Stranger repaired Lighthouse Lamp for The Lighthouse Keeper. Storm threatened The Seaside Village and Lighthouse. The Lighthouse Keeper and The Stranger used The Secret Diary to navigate Storm from Lighthouse."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Margot Hale lived a solitary life tending the Lighthouse above Lantern Cove until Thomas Ashford washed ashore after a Shipwreck. She pulled him from the Beach and took him to her Cottage while Fishermen at the Harbour whispered suspicions. Thomas Ashford found the Keeper's Journal hidden in the Lighthouse, revealing a forgotten History of Lantern Cove. When a terrible Storm bore down, Margot Hale and Thomas Ashford climbed to the Lighthouse Lamp, guided by the Keeper's Journal, and kept the light burning for every soul in Lantern Cove."],
+      ["natural_b", "The Lighthouse Keeper lived a solitary life tending the Lighthouse above The Seaside Village until The Stranger washed ashore after a Shipwreck. She pulled him from the Beach and took him to her Cottage while Fishermen at the Harbour whispered suspicions. The Stranger found The Secret Diary hidden in the Lighthouse, revealing a forgotten History of The Seaside Village. When a terrible Storm bore down, The Lighthouse Keeper and The Stranger climbed to the Lighthouse Lamp, guided by The Secret Diary, and kept the light burning for every soul in The Seaside Village."]
+    ]
+  },
+  {
+    "id": "movies_004",
+    "category": "movies",
+    "title": "The Last Battalion",
+    "alias_pairs": [
+      ["Colonel Brandt", "The Field Commander"],
+      ["Operation Ironclad", "The Final Offensive"],
+      ["Hill 37", "The Strategic Ridge"],
+      ["Sergeant Okoro", "The Scout Leader"],
+      ["Medical Convoy", "The Supply Column"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Colonel Brandt commanded Battalion at Forward Base. Colonel Brandt planned Operation Ironclad to capture Hill 37. Sergeant Okoro led Scouts through Valley toward Hill 37. Sergeant Okoro reported Enemy Positions on Hill 37 to Colonel Brandt at Forward Base. Medical Convoy carried Supplies from Rear Depot to Forward Base. Enemy Artillery shelled Medical Convoy on Bridge near Valley. Colonel Brandt ordered Battalion to advance on Hill 37 during Operation Ironclad. Sergeant Okoro guided Battalion through Minefield below Hill 37. Colonel Brandt reached Trenches on Hill 37 during Operation Ironclad. Medical Convoy resupplied Battalion at Trenches on Hill 37. Sergeant Okoro held Flank on Hill 37 for Colonel Brandt. Radio Operator relayed Colonel Brandt orders from Trenches to Rear Depot during Operation Ironclad."],
+      ["forced_b", "The Field Commander commanded Battalion at Forward Base. The Field Commander planned The Final Offensive to capture The Strategic Ridge. The Scout Leader led Scouts through Valley toward The Strategic Ridge. The Scout Leader reported Enemy Positions on The Strategic Ridge to The Field Commander at Forward Base. The Supply Column carried Supplies from Rear Depot to Forward Base. Enemy Artillery shelled The Supply Column on Bridge near Valley. The Field Commander ordered Battalion to advance on The Strategic Ridge during The Final Offensive. The Scout Leader guided Battalion through Minefield below The Strategic Ridge. The Field Commander reached Trenches on The Strategic Ridge during The Final Offensive. The Supply Column resupplied Battalion at Trenches on The Strategic Ridge. The Scout Leader held Flank on The Strategic Ridge for The Field Commander. Radio Operator relayed The Field Commander orders from Trenches to Rear Depot during The Final Offensive."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Colonel Brandt pored over maps at the Forward Base, preparing Operation Ironclad to seize the heavily defended Hill 37. Sergeant Okoro slipped through the Valley with Scouts and radioed back Enemy Positions while the Medical Convoy rumbled across the Bridge bringing Supplies from Rear Depot. When Enemy Artillery targeted the Medical Convoy, Colonel Brandt accelerated the advance, and Sergeant Okoro guided the Battalion through a Minefield to the Trenches on Hill 37. The Radio Operator kept the link to Rear Depot alive as Sergeant Okoro held the Flank and the Medical Convoy delivered critical Supplies to the Trenches, sealing Operation Ironclad."],
+      ["natural_b", "The Field Commander pored over maps at the Forward Base, preparing The Final Offensive to seize the heavily defended Strategic Ridge. The Scout Leader slipped through the Valley with Scouts and radioed back Enemy Positions while The Supply Column rumbled across the Bridge bringing Supplies from Rear Depot. When Enemy Artillery targeted The Supply Column, The Field Commander accelerated the advance, and The Scout Leader guided the Battalion through a Minefield to the Trenches on The Strategic Ridge. The Radio Operator kept the link to Rear Depot alive as The Scout Leader held the Flank and The Supply Column delivered critical Supplies to the Trenches, sealing The Final Offensive."]
+    ]
+  },
+  {
+    "id": "movies_005",
+    "category": "movies",
+    "title": "Whispers in Ashmore Manor",
+    "alias_pairs": [
+      ["Dr. Elise Crane", "The New Resident"],
+      ["The Grey Lady", "The Apparition"],
+      ["Ashmore Manor", "The Haunted Estate"],
+      ["Sealed Wing", "The Forbidden Corridor"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Dr. Elise Crane arrived at Ashmore Manor in Countryside. Caretaker warned Dr. Elise Crane about Ashmore Manor at Gate. Dr. Elise Crane heard Whispers in Library of Ashmore Manor at Night. The Grey Lady appeared to Dr. Elise Crane in Library of Ashmore Manor. Dr. Elise Crane found locked Sealed Wing on Upper Floor of Ashmore Manor. Caretaker forbade Dr. Elise Crane from entering Sealed Wing. Dr. Elise Crane discovered Old Photograph in Attic linking The Grey Lady to Sealed Wing. Dr. Elise Crane broke into Sealed Wing at Midnight. The Grey Lady led Dr. Elise Crane through Sealed Wing to Chapel. Dr. Elise Crane found Grave beneath Chapel inside Sealed Wing of Ashmore Manor. The Grey Lady vanished after Dr. Elise Crane opened Grave in Chapel."],
+      ["forced_b", "The New Resident arrived at The Haunted Estate in Countryside. Caretaker warned The New Resident about The Haunted Estate at Gate. The New Resident heard Whispers in Library of The Haunted Estate at Night. The Apparition appeared to The New Resident in Library of The Haunted Estate. The New Resident found locked The Forbidden Corridor on Upper Floor of The Haunted Estate. Caretaker forbade The New Resident from entering The Forbidden Corridor. The New Resident discovered Old Photograph in Attic linking The Apparition to The Forbidden Corridor. The New Resident broke into The Forbidden Corridor at Midnight. The Apparition led The New Resident through The Forbidden Corridor to Chapel. The New Resident found Grave beneath Chapel inside The Forbidden Corridor of The Haunted Estate. The Apparition vanished after The New Resident opened Grave in Chapel."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Dr. Elise Crane drove through the Countryside to Ashmore Manor, ignoring the Caretaker's ominous warning at the Gate. That first Night, Whispers echoed through the Library, and the spectral Grey Lady materialised before her eyes. Drawn by an Old Photograph found in the Attic, Dr. Elise Crane forced open the Sealed Wing on the Upper Floor at Midnight, with the Grey Lady drifting ahead through the dust to a hidden Chapel. Beneath the Chapel floor lay a forgotten Grave, and the moment Dr. Elise Crane uncovered it, the Grey Lady faded and Ashmore Manor fell silent."],
+      ["natural_b", "The New Resident drove through the Countryside to The Haunted Estate, ignoring the Caretaker's ominous warning at the Gate. That first Night, Whispers echoed through the Library, and The Apparition materialised before her eyes. Drawn by an Old Photograph found in the Attic, The New Resident forced open The Forbidden Corridor on the Upper Floor at Midnight, with The Apparition drifting ahead through the dust to a hidden Chapel. Beneath the Chapel floor lay a forgotten Grave, and the moment The New Resident uncovered it, The Apparition faded and The Haunted Estate fell silent."]
+    ]
+  },
+  {
+    "id": "movies_006",
+    "category": "movies",
+    "title": "Trial of the Century",
+    "alias_pairs": [
+      ["Attorney Maren Cole", "The Defence Lawyer"],
+      ["Judge Hargrove", "The Presiding Justice"],
+      ["Rex Langdon", "The Accused"],
+      ["Crimson Ledger", "The Key Evidence"],
+      ["Sinclair Foundation", "The Powerful Charity"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Attorney Maren Cole defended Rex Langdon in Courthouse. Judge Hargrove presided over trial of Rex Langdon in Courtroom. Prosecutor accused Rex Langdon of Fraud against Sinclair Foundation. Sinclair Foundation filed complaint against Rex Langdon with District Attorney. Attorney Maren Cole found Crimson Ledger in Archive Room of Courthouse. Crimson Ledger showed Sinclair Foundation committed Fraud not Rex Langdon. Attorney Maren Cole presented Crimson Ledger to Judge Hargrove in Courtroom. Jury examined Crimson Ledger during Deliberation. Witness testified about Sinclair Foundation and Crimson Ledger before Judge Hargrove. Judge Hargrove acquitted Rex Langdon in Courtroom after reviewing Crimson Ledger. Attorney Maren Cole exposed Sinclair Foundation at Press Conference outside Courthouse. District Attorney investigated Sinclair Foundation after Judge Hargrove ruling."],
+      ["forced_b", "The Defence Lawyer defended The Accused in Courthouse. The Presiding Justice presided over trial of The Accused in Courtroom. Prosecutor accused The Accused of Fraud against The Powerful Charity. The Powerful Charity filed complaint against The Accused with District Attorney. The Defence Lawyer found The Key Evidence in Archive Room of Courthouse. The Key Evidence showed The Powerful Charity committed Fraud not The Accused. The Defence Lawyer presented The Key Evidence to The Presiding Justice in Courtroom. Jury examined The Key Evidence during Deliberation. Witness testified about The Powerful Charity and The Key Evidence before The Presiding Justice. The Presiding Justice acquitted The Accused in Courtroom after reviewing The Key Evidence. The Defence Lawyer exposed The Powerful Charity at Press Conference outside Courthouse. District Attorney investigated The Powerful Charity after The Presiding Justice ruling."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Attorney Maren Cole stood before Judge Hargrove in the packed Courtroom of the Courthouse to defend Rex Langdon, accused of Fraud against the prestigious Sinclair Foundation. The Prosecutor and District Attorney seemed to have an airtight case until Attorney Maren Cole unearthed the Crimson Ledger in the Archive Room, proving that the Sinclair Foundation itself had orchestrated the Fraud. A Witness corroborated the findings, the Jury returned after a tense Deliberation, and Judge Hargrove acquitted Rex Langdon. Attorney Maren Cole held a Press Conference outside the Courthouse as the District Attorney turned the investigation toward the Sinclair Foundation."],
+      ["natural_b", "The Defence Lawyer stood before The Presiding Justice in the packed Courtroom of the Courthouse to defend The Accused, accused of Fraud against the prestigious Powerful Charity. The Prosecutor and District Attorney seemed to have an airtight case until The Defence Lawyer unearthed The Key Evidence in the Archive Room, proving that The Powerful Charity itself had orchestrated the Fraud. A Witness corroborated the findings, the Jury returned after a tense Deliberation, and The Presiding Justice acquitted The Accused. The Defence Lawyer held a Press Conference outside the Courthouse as the District Attorney turned the investigation toward The Powerful Charity."]
+    ]
+  },
+  {
+    "id": "movies_007",
+    "category": "movies",
+    "title": "The Ember Fox",
+    "alias_pairs": [
+      ["Pip", "The Little Fox"],
+      ["Elder Oak", "The Ancient Tree"],
+      ["Moonstone", "The Magic Gem"],
+      ["Thornback", "The Shadow Beast"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Pip lived in Burrow near Meadow in Whispering Forest. Elder Oak stood at Heart of Whispering Forest. Pip visited Elder Oak and received Quest from Elder Oak. Elder Oak told Pip to find Moonstone in Crystal Cave beyond River. Thornback lurked in Dark Hollow near River in Whispering Forest. Pip crossed River and entered Crystal Cave. Thornback followed Pip to Crystal Cave from Dark Hollow. Pip found Moonstone inside Crystal Cave. Thornback attacked Pip at Crystal Cave. Pip used Moonstone to defeat Thornback at Crystal Cave. Pip returned Moonstone to Elder Oak at Heart of Whispering Forest. Elder Oak used Moonstone to heal Whispering Forest from Meadow to River."],
+      ["forced_b", "The Little Fox lived in Burrow near Meadow in Whispering Forest. The Ancient Tree stood at Heart of Whispering Forest. The Little Fox visited The Ancient Tree and received Quest from The Ancient Tree. The Ancient Tree told The Little Fox to find The Magic Gem in Crystal Cave beyond River. The Shadow Beast lurked in Dark Hollow near River in Whispering Forest. The Little Fox crossed River and entered Crystal Cave. The Shadow Beast followed The Little Fox to Crystal Cave from Dark Hollow. The Little Fox found The Magic Gem inside Crystal Cave. The Shadow Beast attacked The Little Fox at Crystal Cave. The Little Fox used The Magic Gem to defeat The Shadow Beast at Crystal Cave. The Little Fox returned The Magic Gem to The Ancient Tree at Heart of Whispering Forest. The Ancient Tree used The Magic Gem to heal Whispering Forest from Meadow to River."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Pip the fox crept out of the Burrow near the Meadow in the Whispering Forest and journeyed to the Elder Oak at the Heart of the woods. The Elder Oak spoke of a Moonstone hidden in the Crystal Cave beyond the River, the only hope to stop the creeping darkness. Pip braved the River crossing, but Thornback, a fearsome creature from Dark Hollow, gave chase all the way to the Crystal Cave. Inside, Pip snatched the Moonstone and turned its glow against Thornback, then carried it back to the Elder Oak, who used the Moonstone to restore life from the Meadow to the River across the Whispering Forest."],
+      ["natural_b", "The Little Fox crept out of the Burrow near the Meadow in the Whispering Forest and journeyed to The Ancient Tree at the Heart of the woods. The Ancient Tree spoke of a Magic Gem hidden in the Crystal Cave beyond the River, the only hope to stop the creeping darkness. The Little Fox braved the River crossing, but The Shadow Beast, a fearsome creature from Dark Hollow, gave chase all the way to the Crystal Cave. Inside, The Little Fox snatched The Magic Gem and turned its glow against The Shadow Beast, then carried it back to The Ancient Tree, who used The Magic Gem to restore life from the Meadow to the River across the Whispering Forest."]
+    ]
+  },
+  {
+    "id": "movies_008",
+    "category": "movies",
+    "title": "Double Agent Protocol",
+    "alias_pairs": [
+      ["Agent Karim", "The Operative"],
+      ["Director Holt", "The Agency Chief"],
+      ["Cipher Network", "The Enemy Organisation"],
+      ["Ghost File", "The Classified Dossier"],
+      ["Safehouse Omega", "The Secret Bunker"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Director Holt assigned Agent Karim to mission at Headquarters. Agent Karim infiltrated Cipher Network in Capital City. Cipher Network operated from Embassy in Capital City. Agent Karim stole Ghost File from Embassy safe. Agent Karim transmitted Ghost File to Director Holt through Encrypted Channel. Cipher Network discovered breach and pursued Agent Karim through Train Station in Capital City. Agent Karim fled to Safehouse Omega in Mountain Region. Director Holt sent Extraction Team to Safehouse Omega. Cipher Network traced Agent Karim to Mountain Region near Safehouse Omega. Agent Karim defended Safehouse Omega until Extraction Team arrived. Director Holt decoded Ghost File at Headquarters. Director Holt used Ghost File to dismantle Cipher Network from Headquarters."],
+      ["forced_b", "The Agency Chief assigned The Operative to mission at Headquarters. The Operative infiltrated The Enemy Organisation in Capital City. The Enemy Organisation operated from Embassy in Capital City. The Operative stole The Classified Dossier from Embassy safe. The Operative transmitted The Classified Dossier to The Agency Chief through Encrypted Channel. The Enemy Organisation discovered breach and pursued The Operative through Train Station in Capital City. The Operative fled to The Secret Bunker in Mountain Region. The Agency Chief sent Extraction Team to The Secret Bunker. The Enemy Organisation traced The Operative to Mountain Region near The Secret Bunker. The Operative defended The Secret Bunker until Extraction Team arrived. The Agency Chief decoded The Classified Dossier at Headquarters. The Agency Chief used The Classified Dossier to dismantle The Enemy Organisation from Headquarters."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Director Holt dispatched Agent Karim from Headquarters into the heart of Capital City to penetrate the Cipher Network operating out of a fortified Embassy. Agent Karim cracked the Embassy safe and extracted the Ghost File, transmitting it to Director Holt via an Encrypted Channel before the Cipher Network raised the alarm. A frantic chase through the Train Station ended with Agent Karim reaching Safehouse Omega in the remote Mountain Region, where the Extraction Team arrived just as the Cipher Network closed in. Back at Headquarters, Director Holt decoded the Ghost File and used it to dismantle the Cipher Network for good."],
+      ["natural_b", "The Agency Chief dispatched The Operative from Headquarters into the heart of Capital City to penetrate The Enemy Organisation operating out of a fortified Embassy. The Operative cracked the Embassy safe and extracted The Classified Dossier, transmitting it to The Agency Chief via an Encrypted Channel before The Enemy Organisation raised the alarm. A frantic chase through the Train Station ended with The Operative reaching The Secret Bunker in the remote Mountain Region, where the Extraction Team arrived just as The Enemy Organisation closed in. Back at Headquarters, The Agency Chief decoded The Classified Dossier and used it to dismantle The Enemy Organisation for good."]
+    ]
+  },
+  {
+    "id": "movies_009",
+    "category": "movies",
+    "title": "Dust and Honour",
+    "alias_pairs": [
+      ["Marshal Ives", "The Lawman"],
+      ["Cole Reno", "The Outlaw"],
+      ["Rattlesnake Gulch", "The Frontier Town"],
+      ["Deadwater Mine", "The Bandit Hideout"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Marshal Ives kept order in Rattlesnake Gulch. Cole Reno robbed Stagecoach near Rattlesnake Gulch on Dusty Trail. Marshal Ives tracked Cole Reno from Rattlesnake Gulch along Dusty Trail. Cole Reno hid at Deadwater Mine in Canyon. Marshal Ives questioned Townspeople in Saloon at Rattlesnake Gulch about Cole Reno. Marshal Ives rode Horse from Rattlesnake Gulch through Canyon to Deadwater Mine. Cole Reno ambushed Marshal Ives at Creek near Deadwater Mine. Marshal Ives survived ambush and reached Deadwater Mine. Marshal Ives confronted Cole Reno inside Deadwater Mine. Cole Reno surrendered to Marshal Ives at Deadwater Mine. Marshal Ives brought Cole Reno back to Rattlesnake Gulch Jail on Dusty Trail."],
+      ["forced_b", "The Lawman kept order in The Frontier Town. The Outlaw robbed Stagecoach near The Frontier Town on Dusty Trail. The Lawman tracked The Outlaw from The Frontier Town along Dusty Trail. The Outlaw hid at The Bandit Hideout in Canyon. The Lawman questioned Townspeople in Saloon at The Frontier Town about The Outlaw. The Lawman rode Horse from The Frontier Town through Canyon to The Bandit Hideout. The Outlaw ambushed The Lawman at Creek near The Bandit Hideout. The Lawman survived ambush and reached The Bandit Hideout. The Lawman confronted The Outlaw inside The Bandit Hideout. The Outlaw surrendered to The Lawman at The Bandit Hideout. The Lawman brought The Outlaw back to The Frontier Town Jail on Dusty Trail."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Marshal Ives had kept the peace in Rattlesnake Gulch for a decade, but when Cole Reno held up the Stagecoach on the Dusty Trail, the Saloon buzzed with fear. The Townspeople pointed Marshal Ives toward the Canyon, and he rode his Horse down the trail to the abandoned Deadwater Mine where Cole Reno had taken refuge. An ambush at the Creek nearly ended the hunt, but Marshal Ives pushed through to confront Cole Reno inside the Deadwater Mine. Cole Reno surrendered, and Marshal Ives marched him back to the Rattlesnake Gulch Jail along the same Dusty Trail."],
+      ["natural_b", "The Lawman had kept the peace in The Frontier Town for a decade, but when The Outlaw held up the Stagecoach on the Dusty Trail, the Saloon buzzed with fear. The Townspeople pointed The Lawman toward the Canyon, and he rode his Horse down the trail to the abandoned Bandit Hideout where The Outlaw had taken refuge. An ambush at the Creek nearly ended the hunt, but The Lawman pushed through to confront The Outlaw inside The Bandit Hideout. The Outlaw surrendered, and The Lawman marched him back to The Frontier Town Jail along the same Dusty Trail."]
+    ]
+  },
+  {
+    "id": "movies_010",
+    "category": "movies",
+    "title": "When the Levee Broke",
+    "alias_pairs": [
+      ["Chief Torres", "The Fire Captain"],
+      ["Blackwater Dam", "The Failing Structure"],
+      ["Riverside Elementary", "The Stranded School"],
+      ["Rescue Chopper Delta", "The Evacuation Helicopter"],
+      ["Mayor Sinclair", "The City Official"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Mayor Sinclair received Flood Warning for River District. Blackwater Dam cracked above River District after Heavy Rain. Chief Torres led Rescue Squad from Fire Station to River District. Mayor Sinclair ordered Evacuation of River District from City Hall. Riverside Elementary trapped Students and Teachers behind Floodwater in River District. Chief Torres drove Rescue Boat through Floodwater to Riverside Elementary. Rescue Chopper Delta launched from Airfield toward Riverside Elementary. Chief Torres loaded Students onto Rescue Boat at Riverside Elementary. Rescue Chopper Delta airlifted Teachers from Riverside Elementary Rooftop. Mayor Sinclair coordinated Relief Shelter at Convention Centre from City Hall. Blackwater Dam collapsed fully into River District. Chief Torres and Rescue Chopper Delta evacuated remaining Survivors to Relief Shelter at Convention Centre."],
+      ["forced_b", "The City Official received Flood Warning for River District. The Failing Structure cracked above River District after Heavy Rain. The Fire Captain led Rescue Squad from Fire Station to River District. The City Official ordered Evacuation of River District from City Hall. The Stranded School trapped Students and Teachers behind Floodwater in River District. The Fire Captain drove Rescue Boat through Floodwater to The Stranded School. The Evacuation Helicopter launched from Airfield toward The Stranded School. The Fire Captain loaded Students onto Rescue Boat at The Stranded School. The Evacuation Helicopter airlifted Teachers from The Stranded School Rooftop. The City Official coordinated Relief Shelter at Convention Centre from City Hall. The Failing Structure collapsed fully into River District. The Fire Captain and The Evacuation Helicopter evacuated remaining Survivors to Relief Shelter at Convention Centre."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Heavy Rain had been pounding River District for days when Mayor Sinclair received the Flood Warning from City Hall: Blackwater Dam was cracking. Chief Torres launched from the Fire Station with the Rescue Squad, steering a Rescue Boat through rising Floodwater toward Riverside Elementary, where Students and Teachers were trapped. Rescue Chopper Delta roared from the Airfield overhead and began airlifting Teachers from the Rooftop. When Blackwater Dam finally gave way, Chief Torres ferried the last Students to the Relief Shelter at the Convention Centre while Mayor Sinclair coordinated Survivors from City Hall and Rescue Chopper Delta shuttled the final evacuees to safety."],
+      ["natural_b", "Heavy Rain had been pounding River District for days when The City Official received the Flood Warning from City Hall: The Failing Structure was cracking. The Fire Captain launched from the Fire Station with the Rescue Squad, steering a Rescue Boat through rising Floodwater toward The Stranded School, where Students and Teachers were trapped. The Evacuation Helicopter roared from the Airfield overhead and began airlifting Teachers from the Rooftop. When The Failing Structure finally gave way, The Fire Captain ferried the last Students to the Relief Shelter at the Convention Centre while The City Official coordinated Survivors from City Hall and The Evacuation Helicopter shuttled the final evacuees to safety."]
+    ]
+  },
+  {
+    "id": "movies_011",
+    "category": "movies",
+    "title": "The Summer We Grew Up",
+    "alias_pairs": [
+      ["Jamie Flores", "The Shy Kid"],
+      ["Camp Aldertree", "The Lakeside Retreat"],
+      ["Ms. Wren", "The Camp Director"],
+      ["Talent Show", "The Final Night Event"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Jamie Flores arrived at Camp Aldertree by Bus at start of Summer. Ms. Wren welcomed Jamie Flores to Camp Aldertree at Main Lodge. Jamie Flores met Cabin Mates at Bunkhouse in Camp Aldertree. Jamie Flores struggled with Homesickness at Camp Aldertree. Ms. Wren encouraged Jamie Flores at Campfire near Lake. Jamie Flores practised Guitar at Dock on Lake with Cabin Mates. Ms. Wren announced Talent Show at Main Lodge of Camp Aldertree. Jamie Flores rehearsed for Talent Show in Amphitheatre at Camp Aldertree. Jamie Flores performed Song at Talent Show in Amphitheatre. Ms. Wren praised Jamie Flores after Talent Show at Camp Aldertree. Cabin Mates cheered Jamie Flores at Amphitheatre during Talent Show."],
+      ["forced_b", "The Shy Kid arrived at The Lakeside Retreat by Bus at start of Summer. The Camp Director welcomed The Shy Kid to The Lakeside Retreat at Main Lodge. The Shy Kid met Cabin Mates at Bunkhouse in The Lakeside Retreat. The Shy Kid struggled with Homesickness at The Lakeside Retreat. The Camp Director encouraged The Shy Kid at Campfire near Lake. The Shy Kid practised Guitar at Dock on Lake with Cabin Mates. The Camp Director announced The Final Night Event at Main Lodge of The Lakeside Retreat. The Shy Kid rehearsed for The Final Night Event in Amphitheatre at The Lakeside Retreat. The Shy Kid performed Song at The Final Night Event in Amphitheatre. The Camp Director praised The Shy Kid after The Final Night Event at The Lakeside Retreat. Cabin Mates cheered The Shy Kid at Amphitheatre during The Final Night Event."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Jamie Flores stepped off the Bus into the bright Summer sun at Camp Aldertree, where Ms. Wren greeted new arrivals at the Main Lodge. Homesickness crept in at the Bunkhouse, but Cabin Mates and Ms. Wren drew Jamie Flores out at the Campfire near the Lake and on the Dock where Guitar practice filled the evenings. When Ms. Wren announced the Talent Show, Jamie Flores rehearsed day after day in the Amphitheatre and finally performed a Song that brought Cabin Mates to their feet, earning a standing ovation at Camp Aldertree."],
+      ["natural_b", "The Shy Kid stepped off the Bus into the bright Summer sun at The Lakeside Retreat, where The Camp Director greeted new arrivals at the Main Lodge. Homesickness crept in at the Bunkhouse, but Cabin Mates and The Camp Director drew The Shy Kid out at the Campfire near the Lake and on the Dock where Guitar practice filled the evenings. When The Camp Director announced The Final Night Event, The Shy Kid rehearsed day after day in the Amphitheatre and finally performed a Song that brought Cabin Mates to their feet, earning a standing ovation at The Lakeside Retreat."]
+    ]
+  },
+  {
+    "id": "movies_012",
+    "category": "movies",
+    "title": "Rise of Sentinel",
+    "alias_pairs": [
+      ["Maya Serrano", "The Chosen One"],
+      ["Sentinel Armour", "The Ancient Suit"],
+      ["Lord Malachar", "The Dark Sovereign"],
+      ["Forge of Embers", "The Sacred Foundry"],
+      ["Lightspire City", "The Metropolis"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Maya Serrano lived in Lightspire City as Mechanic at Workshop. Lord Malachar attacked Lightspire City with Shadow Army from Obsidian Tower. Maya Serrano discovered Sentinel Armour beneath Workshop in Hidden Vault. Elder Guardian told Maya Serrano about Forge of Embers in Mountain Temple. Maya Serrano carried Sentinel Armour from Lightspire City to Forge of Embers in Mountain Temple. Maya Serrano activated Sentinel Armour at Forge of Embers using Crystal Core. Lord Malachar sent Shadow Army to destroy Forge of Embers in Mountain Temple. Maya Serrano defended Forge of Embers from Shadow Army using Sentinel Armour. Maya Serrano flew Sentinel Armour from Mountain Temple back to Lightspire City. Maya Serrano confronted Lord Malachar at Obsidian Tower above Lightspire City wearing Sentinel Armour. Maya Serrano defeated Lord Malachar at Obsidian Tower. Citizens of Lightspire City celebrated Maya Serrano at Victory Plaza."],
+      ["forced_b", "The Chosen One lived in The Metropolis as Mechanic at Workshop. The Dark Sovereign attacked The Metropolis with Shadow Army from Obsidian Tower. The Chosen One discovered The Ancient Suit beneath Workshop in Hidden Vault. Elder Guardian told The Chosen One about The Sacred Foundry in Mountain Temple. The Chosen One carried The Ancient Suit from The Metropolis to The Sacred Foundry in Mountain Temple. The Chosen One activated The Ancient Suit at The Sacred Foundry using Crystal Core. The Dark Sovereign sent Shadow Army to destroy The Sacred Foundry in Mountain Temple. The Chosen One defended The Sacred Foundry from Shadow Army using The Ancient Suit. The Chosen One flew The Ancient Suit from Mountain Temple back to The Metropolis. The Chosen One confronted The Dark Sovereign at Obsidian Tower above The Metropolis wearing The Ancient Suit. The Chosen One defeated The Dark Sovereign at Obsidian Tower. Citizens of The Metropolis celebrated The Chosen One at Victory Plaza."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Maya Serrano was just a Mechanic in a Workshop in Lightspire City until Lord Malachar unleashed his Shadow Army from the Obsidian Tower. Beneath the Workshop, a Hidden Vault revealed the Sentinel Armour, and the Elder Guardian pointed Maya Serrano to the Forge of Embers in the Mountain Temple to awaken it using the Crystal Core. Lord Malachar dispatched the Shadow Army to the Mountain Temple, but Maya Serrano held them off at the Forge of Embers and flew the Sentinel Armour back to Lightspire City. In the climactic showdown at the Obsidian Tower, Maya Serrano shattered Lord Malachar's power, and Citizens filled Victory Plaza to celebrate."],
+      ["natural_b", "The Chosen One was just a Mechanic in a Workshop in The Metropolis until The Dark Sovereign unleashed his Shadow Army from the Obsidian Tower. Beneath the Workshop, a Hidden Vault revealed The Ancient Suit, and the Elder Guardian pointed The Chosen One to The Sacred Foundry in the Mountain Temple to awaken it using the Crystal Core. The Dark Sovereign dispatched the Shadow Army to the Mountain Temple, but The Chosen One held them off at The Sacred Foundry and flew The Ancient Suit back to The Metropolis. In the climactic showdown at the Obsidian Tower, The Chosen One shattered The Dark Sovereign's power, and Citizens filled Victory Plaza to celebrate."]
+    ]
+  },
+  {
+    "id": "movies_013",
+    "category": "movies",
+    "title": "Velvet Voice",
+    "alias_pairs": [
+      ["Nina Castillo", "The Singer"],
+      ["Velvet Lounge", "The Jazz Club"],
+      ["Max Oberlin", "The Producer"],
+      ["Golden Record", "The Debut Album"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Nina Castillo sang at Velvet Lounge in Harlem every Friday Night. Max Oberlin discovered Nina Castillo at Velvet Lounge. Max Oberlin signed Nina Castillo at Recording Studio in Midtown. Nina Castillo recorded Golden Record at Recording Studio with Session Musicians. Max Oberlin promoted Golden Record on Radio Station. Nina Castillo performed songs from Golden Record at Benefit Concert in Grand Theatre. Critics reviewed Golden Record in Music Magazine. Nina Castillo returned to Velvet Lounge for Homecoming Show after Golden Record release. Max Oberlin attended Homecoming Show at Velvet Lounge with Fans. Nina Castillo won Award for Golden Record at Ceremony in Grand Theatre."],
+      ["forced_b", "The Singer sang at The Jazz Club in Harlem every Friday Night. The Producer discovered The Singer at The Jazz Club. The Producer signed The Singer at Recording Studio in Midtown. The Singer recorded The Debut Album at Recording Studio with Session Musicians. The Producer promoted The Debut Album on Radio Station. The Singer performed songs from The Debut Album at Benefit Concert in Grand Theatre. Critics reviewed The Debut Album in Music Magazine. The Singer returned to The Jazz Club for Homecoming Show after The Debut Album release. The Producer attended Homecoming Show at The Jazz Club with Fans. The Singer won Award for The Debut Album at Ceremony in Grand Theatre."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Every Friday Night, Nina Castillo held court at the Velvet Lounge in Harlem until Max Oberlin wandered in and heard something extraordinary. He signed her at a Recording Studio in Midtown, where Nina Castillo laid down the Golden Record with Session Musicians over a whirlwind few weeks. Max Oberlin pushed the Golden Record hard on the Radio Station, and Critics in every Music Magazine raved. Nina Castillo played a triumphant Benefit Concert at the Grand Theatre, then came home for a Homecoming Show at the Velvet Lounge before accepting an Award for the Golden Record at the Ceremony in the Grand Theatre."],
+      ["natural_b", "Every Friday Night, The Singer held court at The Jazz Club in Harlem until The Producer wandered in and heard something extraordinary. He signed her at a Recording Studio in Midtown, where The Singer laid down The Debut Album with Session Musicians over a whirlwind few weeks. The Producer pushed The Debut Album hard on the Radio Station, and Critics in every Music Magazine raved. The Singer played a triumphant Benefit Concert at the Grand Theatre, then came home for a Homecoming Show at The Jazz Club before accepting an Award for The Debut Album at the Ceremony in the Grand Theatre."]
+    ]
+  },
+  {
+    "id": "movies_014",
+    "category": "movies",
+    "title": "Below Zero",
+    "alias_pairs": [
+      ["Dr. Patel", "The Expedition Leader"],
+      ["Frostbite Ridge", "The Crash Site"],
+      ["Supply Crate", "The Survival Kit"],
+      ["Glacier Wolves", "The Predator Pack"],
+      ["Beacon Tower", "The Radio Relay"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Dr. Patel led Research Team on Plane over Tundra. Plane crashed at Frostbite Ridge in Snowstorm. Dr. Patel found Supply Crate in Wreckage at Frostbite Ridge. Research Team sheltered in Fuselage at Frostbite Ridge overnight. Glacier Wolves circled Frostbite Ridge after Snowstorm. Dr. Patel rationed Supply Crate for Research Team at Frostbite Ridge. Dr. Patel spotted Beacon Tower across Frozen Lake from Frostbite Ridge. Dr. Patel led Research Team from Frostbite Ridge across Frozen Lake toward Beacon Tower. Glacier Wolves pursued Research Team across Frozen Lake. Dr. Patel used Flare from Supply Crate to drive back Glacier Wolves on Frozen Lake. Research Team reached Beacon Tower and Dr. Patel activated Radio. Rescue Helicopter arrived at Beacon Tower for Dr. Patel and Research Team."],
+      ["forced_b", "The Expedition Leader led Research Team on Plane over Tundra. Plane crashed at The Crash Site in Snowstorm. The Expedition Leader found The Survival Kit in Wreckage at The Crash Site. Research Team sheltered in Fuselage at The Crash Site overnight. The Predator Pack circled The Crash Site after Snowstorm. The Expedition Leader rationed The Survival Kit for Research Team at The Crash Site. The Expedition Leader spotted The Radio Relay across Frozen Lake from The Crash Site. The Expedition Leader led Research Team from The Crash Site across Frozen Lake toward The Radio Relay. The Predator Pack pursued Research Team across Frozen Lake. The Expedition Leader used Flare from The Survival Kit to drive back The Predator Pack on Frozen Lake. Research Team reached The Radio Relay and The Expedition Leader activated Radio. Rescue Helicopter arrived at The Radio Relay for The Expedition Leader and Research Team."]
+    ],
+    "natural_variants": [
+      ["natural_a", "The Plane went down in a Snowstorm over the Tundra, slamming into Frostbite Ridge with Dr. Patel and the Research Team aboard. Dr. Patel pulled the Supply Crate from the Wreckage and kept everyone alive through the night in the Fuselage while Glacier Wolves stalked the perimeter. At dawn Dr. Patel spotted Beacon Tower glinting across the Frozen Lake and led the Research Team on a harrowing trek, using a Flare from the Supply Crate to scatter the Glacier Wolves mid-crossing. They reached Beacon Tower, Dr. Patel fired up the Radio, and a Rescue Helicopter touched down hours later."],
+      ["natural_b", "The Plane went down in a Snowstorm over the Tundra, slamming into The Crash Site with The Expedition Leader and the Research Team aboard. The Expedition Leader pulled The Survival Kit from the Wreckage and kept everyone alive through the night in the Fuselage while The Predator Pack stalked the perimeter. At dawn The Expedition Leader spotted The Radio Relay glinting across the Frozen Lake and led the Research Team on a harrowing trek, using a Flare from The Survival Kit to scatter The Predator Pack mid-crossing. They reached The Radio Relay, The Expedition Leader fired up the Radio, and a Rescue Helicopter touched down hours later."]
+    ]
+  },
+  {
+    "id": "movies_015",
+    "category": "movies",
+    "title": "Paradox Loop",
+    "alias_pairs": [
+      ["Dr. Yuna Park", "The Time Traveller"],
+      ["Chrono Device", "The Time Machine"],
+      ["Nexus Lab", "The Research Facility"],
+      ["The Fracture", "The Temporal Rift"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Dr. Yuna Park built Chrono Device at Nexus Lab in University District. Chrono Device opened The Fracture inside Nexus Lab. Dr. Yuna Park entered The Fracture from Nexus Lab and arrived in Past City. Dr. Yuna Park met Younger Self in Past City near Clock Tower. The Fracture destabilised Timeline and caused Earthquake in Past City. Dr. Yuna Park retrieved Core Component from Clock Tower in Past City. Dr. Yuna Park carried Core Component through The Fracture back to Nexus Lab. Dr. Yuna Park repaired Chrono Device at Nexus Lab with Core Component. Dr. Yuna Park used Chrono Device to seal The Fracture from Nexus Lab. Colleague at Nexus Lab confirmed Timeline restored in University District. Dr. Yuna Park dismantled Chrono Device at Nexus Lab."],
+      ["forced_b", "The Time Traveller built The Time Machine at The Research Facility in University District. The Time Machine opened The Temporal Rift inside The Research Facility. The Time Traveller entered The Temporal Rift from The Research Facility and arrived in Past City. The Time Traveller met Younger Self in Past City near Clock Tower. The Temporal Rift destabilised Timeline and caused Earthquake in Past City. The Time Traveller retrieved Core Component from Clock Tower in Past City. The Time Traveller carried Core Component through The Temporal Rift back to The Research Facility. The Time Traveller repaired The Time Machine at The Research Facility with Core Component. The Time Traveller used The Time Machine to seal The Temporal Rift from The Research Facility. Colleague at The Research Facility confirmed Timeline restored in University District. The Time Traveller dismantled The Time Machine at The Research Facility."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Working late at Nexus Lab in the University District, Dr. Yuna Park activated the Chrono Device and tore open The Fracture, a shimmering portal that dumped her into a Past City version of the same streets. Near the Clock Tower she encountered her Younger Self, and the destabilised Timeline triggered an Earthquake. Dr. Yuna Park grabbed a Core Component from the Clock Tower, dived back through The Fracture to Nexus Lab, and used it to repair the Chrono Device. She sealed The Fracture, her Colleague confirmed the Timeline had snapped back, and Dr. Yuna Park dismantled the Chrono Device for good."],
+      ["natural_b", "Working late at The Research Facility in the University District, The Time Traveller activated The Time Machine and tore open The Temporal Rift, a shimmering portal that dumped her into a Past City version of the same streets. Near the Clock Tower she encountered her Younger Self, and the destabilised Timeline triggered an Earthquake. The Time Traveller grabbed a Core Component from the Clock Tower, dived back through The Temporal Rift to The Research Facility, and used it to repair The Time Machine. She sealed The Temporal Rift, her Colleague confirmed the Timeline had snapped back, and The Time Traveller dismantled The Time Machine for good."]
+    ]
+  }
+]

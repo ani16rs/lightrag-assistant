@@ -1,1 +1,290 @@
-[]
+[
+  {
+    "id": "mythology_001",
+    "category": "mythology",
+    "title": "The Golden Fleece Quest",
+    "alias_pairs": [
+      ["Jason", "The Argonaut Leader"],
+      ["Medea", "The Sorceress Princess"],
+      ["Aeetes", "The Colchian King"],
+      ["Golden Fleece", "The Divine Treasure"],
+      ["Argo", "The Sacred Ship"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Jason sailed Argo from Iolcus across Aegean Sea. Jason recruited Heroes at Harbour of Iolcus for Argo. Jason landed Argo at Colchis near Sacred Grove. Aeetes ruled Colchis from Palace and guarded Golden Fleece in Sacred Grove. Aeetes challenged Jason with Fire-Breathing Bulls in Arena at Colchis. Medea lived in Palace at Colchis as daughter of Aeetes. Medea gave Magic Ointment to Jason at Temple before Arena trial. Jason yoked Fire-Breathing Bulls in Arena using Magic Ointment from Medea. Medea led Jason through Sacred Grove past Dragon to Golden Fleece. Jason seized Golden Fleece from Sacred Grove in Colchis. Aeetes pursued Jason and Medea from Colchis across Aegean Sea. Jason and Medea escaped on Argo with Golden Fleece to Iolcus."],
+      ["forced_b", "The Argonaut Leader sailed The Sacred Ship from Iolcus across Aegean Sea. The Argonaut Leader recruited Heroes at Harbour of Iolcus for The Sacred Ship. The Argonaut Leader landed The Sacred Ship at Colchis near Sacred Grove. The Colchian King ruled Colchis from Palace and guarded The Divine Treasure in Sacred Grove. The Colchian King challenged The Argonaut Leader with Fire-Breathing Bulls in Arena at Colchis. The Sorceress Princess lived in Palace at Colchis as daughter of The Colchian King. The Sorceress Princess gave Magic Ointment to The Argonaut Leader at Temple before Arena trial. The Argonaut Leader yoked Fire-Breathing Bulls in Arena using Magic Ointment from The Sorceress Princess. The Sorceress Princess led The Argonaut Leader through Sacred Grove past Dragon to The Divine Treasure. The Argonaut Leader seized The Divine Treasure from Sacred Grove in Colchis. The Colchian King pursued The Argonaut Leader and The Sorceress Princess from Colchis across Aegean Sea. The Argonaut Leader and The Sorceress Princess escaped on The Sacred Ship with The Divine Treasure to Iolcus."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Jason gathered Heroes at the Harbour of Iolcus and set sail aboard the Argo across the Aegean Sea bound for Colchis, where King Aeetes guarded the Golden Fleece in the Sacred Grove. Aeetes demanded that Jason yoke the Fire-Breathing Bulls in the Arena, but Medea, the king's own daughter, slipped Jason a Magic Ointment at the Temple. With Medea guiding him past the Dragon in the Sacred Grove, Jason seized the Golden Fleece. Aeetes gave chase across the Aegean Sea, but Jason and Medea fled on the Argo all the way back to Iolcus with the Golden Fleece aboard."],
+      ["natural_b", "The Argonaut Leader gathered Heroes at the Harbour of Iolcus and set sail aboard The Sacred Ship across the Aegean Sea bound for Colchis, where The Colchian King guarded The Divine Treasure in the Sacred Grove. The Colchian King demanded that The Argonaut Leader yoke the Fire-Breathing Bulls in the Arena, but The Sorceress Princess, the king's own daughter, slipped The Argonaut Leader a Magic Ointment at the Temple. With The Sorceress Princess guiding him past the Dragon in the Sacred Grove, The Argonaut Leader seized The Divine Treasure. The Colchian King gave chase across the Aegean Sea, but The Argonaut Leader and The Sorceress Princess fled on The Sacred Ship all the way back to Iolcus with The Divine Treasure aboard."]
+    ]
+  },
+  {
+    "id": "mythology_002",
+    "category": "mythology",
+    "title": "The Labyrinth of Crete",
+    "alias_pairs": [
+      ["Theseus", "The Athenian Prince"],
+      ["Minotaur", "The Bull Monster"],
+      ["Ariadne", "The Cretan Princess"],
+      ["Labyrinth", "The Underground Maze"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Theseus sailed from Athens to Crete with Tributes on Ship. King Minos ruled Crete from Palace at Knossos. Ariadne lived in Palace at Knossos as daughter of King Minos. Minotaur dwelt inside Labyrinth beneath Palace at Knossos. Ariadne met Theseus at Gate of Labyrinth in Knossos. Ariadne gave Thread to Theseus at Gate of Labyrinth. Theseus entered Labyrinth with Thread from Ariadne. Theseus navigated Labyrinth using Thread through Dark Corridors. Theseus found Minotaur in Centre of Labyrinth. Theseus slew Minotaur with Sword in Centre of Labyrinth. Theseus followed Thread back through Labyrinth to Gate. Theseus escaped Crete with Ariadne on Ship to Athens."],
+      ["forced_b", "The Athenian Prince sailed from Athens to Crete with Tributes on Ship. King Minos ruled Crete from Palace at Knossos. The Cretan Princess lived in Palace at Knossos as daughter of King Minos. The Bull Monster dwelt inside The Underground Maze beneath Palace at Knossos. The Cretan Princess met The Athenian Prince at Gate of The Underground Maze in Knossos. The Cretan Princess gave Thread to The Athenian Prince at Gate of The Underground Maze. The Athenian Prince entered The Underground Maze with Thread from The Cretan Princess. The Athenian Prince navigated The Underground Maze using Thread through Dark Corridors. The Athenian Prince found The Bull Monster in Centre of The Underground Maze. The Athenian Prince slew The Bull Monster with Sword in Centre of The Underground Maze. The Athenian Prince followed Thread back through The Underground Maze to Gate. The Athenian Prince escaped Crete with The Cretan Princess on Ship to Athens."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Theseus sailed from Athens to Crete aboard a Ship carrying Tributes demanded by King Minos, who ruled from the Palace at Knossos. Beneath the Palace lay the Labyrinth, a network of Dark Corridors where the fearsome Minotaur waited. Ariadne, the king's daughter, met Theseus at the Gate and pressed a ball of Thread into his hand. Theseus unspooled the Thread as he crept through the Labyrinth, slew the Minotaur with his Sword in the Centre, and followed the Thread back to the Gate, fleeing Crete with Ariadne on the Ship bound for Athens."],
+      ["natural_b", "The Athenian Prince sailed from Athens to Crete aboard a Ship carrying Tributes demanded by King Minos, who ruled from the Palace at Knossos. Beneath the Palace lay The Underground Maze, a network of Dark Corridors where the fearsome Bull Monster waited. The Cretan Princess, the king's daughter, met The Athenian Prince at the Gate and pressed a ball of Thread into his hand. The Athenian Prince unspooled the Thread as he crept through The Underground Maze, slew The Bull Monster with his Sword in the Centre, and followed the Thread back to the Gate, fleeing Crete with The Cretan Princess on the Ship bound for Athens."]
+    ]
+  },
+  {
+    "id": "mythology_003",
+    "category": "mythology",
+    "title": "The Binding of Fenrir",
+    "alias_pairs": [
+      ["Fenrir", "The Great Wolf"],
+      ["Gleipnir", "The Magic Fetter"],
+      ["Tyr", "The Brave God"],
+      ["Lyngvi", "The Island Prison"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Fenrir grew in Asgard among the Gods. Odin feared Prophecy about Fenrir at Ragnarok. Gods forged Iron Chain in Forge of Asgard to bind Fenrir. Fenrir snapped Iron Chain in Hall of Asgard. Dwarves crafted Gleipnir from impossible Ingredients in Mountain Workshop. Gods brought Gleipnir from Mountain Workshop to Lyngvi on Lake. Tyr accompanied Gods to Lyngvi to bind Fenrir. Fenrir suspected trickery and demanded Pledge from Gods on Lyngvi. Tyr placed Hand in Mouth of Fenrir as Pledge on Lyngvi. Gods bound Fenrir with Gleipnir on Lyngvi. Fenrir bit off Hand of Tyr on Lyngvi when Gleipnir held fast. Fenrir remained bound by Gleipnir on Lyngvi until Ragnarok."],
+      ["forced_b", "The Great Wolf grew in Asgard among the Gods. Odin feared Prophecy about The Great Wolf at Ragnarok. Gods forged Iron Chain in Forge of Asgard to bind The Great Wolf. The Great Wolf snapped Iron Chain in Hall of Asgard. Dwarves crafted The Magic Fetter from impossible Ingredients in Mountain Workshop. Gods brought The Magic Fetter from Mountain Workshop to The Island Prison on Lake. The Brave God accompanied Gods to The Island Prison to bind The Great Wolf. The Great Wolf suspected trickery and demanded Pledge from Gods on The Island Prison. The Brave God placed Hand in Mouth of The Great Wolf as Pledge on The Island Prison. Gods bound The Great Wolf with The Magic Fetter on The Island Prison. The Great Wolf bit off Hand of The Brave God on The Island Prison when The Magic Fetter held fast. The Great Wolf remained bound by The Magic Fetter on The Island Prison until Ragnarok."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Fenrir grew at an alarming rate in Asgard, and Odin, haunted by the Prophecy of Ragnarok, ordered the Gods to restrain the beast. An Iron Chain forged in the Forge of Asgard snapped in the Hall as if it were thread, so the Gods turned to the Dwarves, who crafted the impossibly thin Gleipnir from strange Ingredients in their Mountain Workshop. On the island of Lyngvi in the middle of the Lake, Tyr offered his own Hand as a Pledge by placing it in Fenrir's Mouth while the Gods slipped Gleipnir around the wolf. When Gleipnir held fast, Fenrir bit off Tyr's Hand, and there Fenrir stayed, bound on Lyngvi until Ragnarok."],
+      ["natural_b", "The Great Wolf grew at an alarming rate in Asgard, and Odin, haunted by the Prophecy of Ragnarok, ordered the Gods to restrain the beast. An Iron Chain forged in the Forge of Asgard snapped in the Hall as if it were thread, so the Gods turned to the Dwarves, who crafted the impossibly thin Magic Fetter from strange Ingredients in their Mountain Workshop. On The Island Prison in the middle of the Lake, The Brave God offered his own Hand as a Pledge by placing it in The Great Wolf's Mouth while the Gods slipped The Magic Fetter around the wolf. When The Magic Fetter held fast, The Great Wolf bit off The Brave God's Hand, and there The Great Wolf stayed, bound on The Island Prison until Ragnarok."]
+    ]
+  },
+  {
+    "id": "mythology_004",
+    "category": "mythology",
+    "title": "Descent to the Underworld",
+    "alias_pairs": [
+      ["Orpheus", "The Divine Musician"],
+      ["Eurydice", "The Lost Bride"],
+      ["Hades", "The Lord of the Dead"],
+      ["Lyre Song", "The Enchanting Melody"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Orpheus married Eurydice in Meadow near River in Thrace. Serpent bit Eurydice in Meadow and Eurydice descended to Underworld. Orpheus grieved for Eurydice in Thrace and took Lyre to Cave Entrance. Orpheus played Lyre Song at Cave Entrance and opened Path to Underworld. Orpheus crossed River Styx on Ferryman Boat playing Lyre Song. Cerberus guarded Gate of Underworld and Orpheus calmed Cerberus with Lyre Song. Hades ruled Underworld from Throne in Dark Hall. Orpheus played Lyre Song before Hades in Dark Hall. Hades granted Orpheus permission to lead Eurydice from Underworld on Condition. Orpheus walked Path from Dark Hall toward Cave Entrance with Eurydice behind. Orpheus turned to look at Eurydice on Path before reaching Cave Entrance. Eurydice vanished back to Underworld when Orpheus broke Condition on Path."],
+      ["forced_b", "The Divine Musician married The Lost Bride in Meadow near River in Thrace. Serpent bit The Lost Bride in Meadow and The Lost Bride descended to Underworld. The Divine Musician grieved for The Lost Bride in Thrace and took Lyre to Cave Entrance. The Divine Musician played The Enchanting Melody at Cave Entrance and opened Path to Underworld. The Divine Musician crossed River Styx on Ferryman Boat playing The Enchanting Melody. Cerberus guarded Gate of Underworld and The Divine Musician calmed Cerberus with The Enchanting Melody. The Lord of the Dead ruled Underworld from Throne in Dark Hall. The Divine Musician played The Enchanting Melody before The Lord of the Dead in Dark Hall. The Lord of the Dead granted The Divine Musician permission to lead The Lost Bride from Underworld on Condition. The Divine Musician walked Path from Dark Hall toward Cave Entrance with The Lost Bride behind. The Divine Musician turned to look at The Lost Bride on Path before reaching Cave Entrance. The Lost Bride vanished back to Underworld when The Divine Musician broke Condition on Path."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Orpheus and Eurydice were wed in a sunlit Meadow near the River in Thrace, but a Serpent's bite sent Eurydice to the Underworld. Consumed by grief, Orpheus carried his Lyre to the Cave Entrance and played the Lyre Song so hauntingly that the Path to the Underworld opened before him. He crossed the River Styx on the Ferryman's Boat and calmed Cerberus at the Gate with the same Lyre Song. In the Dark Hall, Hades sat upon his Throne and, moved by the music, granted Orpheus one Condition: lead Eurydice out without looking back. On the Path to the Cave Entrance, Orpheus faltered and turned, and Eurydice slipped back into the Underworld forever."],
+      ["natural_b", "The Divine Musician and The Lost Bride were wed in a sunlit Meadow near the River in Thrace, but a Serpent's bite sent The Lost Bride to the Underworld. Consumed by grief, The Divine Musician carried his Lyre to the Cave Entrance and played The Enchanting Melody so hauntingly that the Path to the Underworld opened before him. He crossed the River Styx on the Ferryman's Boat and calmed Cerberus at the Gate with the same Enchanting Melody. In the Dark Hall, The Lord of the Dead sat upon his Throne and, moved by the music, granted The Divine Musician one Condition: lead The Lost Bride out without looking back. On the Path to the Cave Entrance, The Divine Musician faltered and turned, and The Lost Bride slipped back into the Underworld forever."]
+    ]
+  },
+  {
+    "id": "mythology_005",
+    "category": "mythology",
+    "title": "The Theft of Mjolnir",
+    "alias_pairs": [
+      ["Thor", "The Thunder God"],
+      ["Mjolnir", "The War Hammer"],
+      ["Thrym", "The Frost Giant King"],
+      ["Freya's Necklace", "The Bridal Gift"],
+      ["Loki", "The Trickster"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Thor discovered Mjolnir missing from Hall of Asgard. Loki flew to Jotunheim wearing Falcon Cloak from Freya. Thrym admitted to Loki in Jotunheim that Thrym stole Mjolnir. Thrym demanded Freya as Bride in exchange for Mjolnir at Feast Hall. Loki returned to Asgard and told Thor about Thrym demand. Gods devised Plan at Council in Asgard. Thor disguised as Bride wore Veil and travelled to Jotunheim with Loki. Thrym greeted Thor at Feast Hall in Jotunheim and presented Freya's Necklace to Thor. Thrym placed Mjolnir on lap of Thor at Feast Hall as Wedding Custom. Thor seized Mjolnir at Feast Hall and revealed identity to Thrym. Thor defeated Thrym with Mjolnir in Feast Hall of Jotunheim. Thor returned Freya's Necklace and Mjolnir to Asgard with Loki."],
+      ["forced_b", "The Thunder God discovered The War Hammer missing from Hall of Asgard. The Trickster flew to Jotunheim wearing Falcon Cloak from Freya. The Frost Giant King admitted to The Trickster in Jotunheim that The Frost Giant King stole The War Hammer. The Frost Giant King demanded Freya as Bride in exchange for The War Hammer at Feast Hall. The Trickster returned to Asgard and told The Thunder God about The Frost Giant King demand. Gods devised Plan at Council in Asgard. The Thunder God disguised as Bride wore Veil and travelled to Jotunheim with The Trickster. The Frost Giant King greeted The Thunder God at Feast Hall in Jotunheim and presented The Bridal Gift to The Thunder God. The Frost Giant King placed The War Hammer on lap of The Thunder God at Feast Hall as Wedding Custom. The Thunder God seized The War Hammer at Feast Hall and revealed identity to The Frost Giant King. The Thunder God defeated The Frost Giant King with The War Hammer in Feast Hall of Jotunheim. The Thunder God returned The Bridal Gift and The War Hammer to Asgard with The Trickster."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Thor woke in the Hall of Asgard to find Mjolnir gone. Loki borrowed Freya's Falcon Cloak and flew to Jotunheim, where Thrym boasted that he had buried Mjolnir deep and would return it only if Freya became his Bride. The Gods hatched a Plan at Council: Thor donned a Veil and travelled to Jotunheim disguised as the Bride, with Loki at his side. At the Feast Hall, Thrym presented Freya's Necklace and, following Wedding Custom, laid Mjolnir on the disguised Thor's lap. Thor ripped off the Veil, seized Mjolnir, and brought Thrym's Feast Hall crashing down before returning the Necklace and Mjolnir to Asgard."],
+      ["natural_b", "The Thunder God woke in the Hall of Asgard to find The War Hammer gone. The Trickster borrowed Freya's Falcon Cloak and flew to Jotunheim, where The Frost Giant King boasted that he had buried The War Hammer deep and would return it only if Freya became his Bride. The Gods hatched a Plan at Council: The Thunder God donned a Veil and travelled to Jotunheim disguised as the Bride, with The Trickster at his side. At the Feast Hall, The Frost Giant King presented The Bridal Gift and, following Wedding Custom, laid The War Hammer on the disguised Thunder God's lap. The Thunder God ripped off the Veil, seized The War Hammer, and brought The Frost Giant King's Feast Hall crashing down before returning The Bridal Gift and The War Hammer to Asgard."]
+    ]
+  },
+  {
+    "id": "mythology_006",
+    "category": "mythology",
+    "title": "The Twelve Labours Begin",
+    "alias_pairs": [
+      ["Heracles", "The Strongman"],
+      ["Nemean Lion", "The Invulnerable Beast"],
+      ["King Eurystheus", "The Taskmaster"],
+      ["Lion Pelt", "The Impenetrable Hide"]
+    ],
+    "forced_variants": [
+      ["forced_a", "King Eurystheus commanded Heracles at Palace in Mycenae. King Eurystheus assigned First Labour to Heracles at Throne Room. Heracles travelled from Mycenae to Nemea through Countryside. Nemean Lion terrorised Shepherds and Flocks in Valley of Nemea. Heracles tracked Nemean Lion to Cave in Hills of Nemea. Heracles shot Arrows at Nemean Lion in Valley but Arrows bounced off Nemean Lion. Heracles trapped Nemean Lion inside Cave by blocking Entrance. Heracles wrestled Nemean Lion in Cave and strangled Nemean Lion. Heracles skinned Nemean Lion using Claw of Nemean Lion at Cave. Heracles wore Lion Pelt as Armour from Cave. Heracles returned to Mycenae wearing Lion Pelt. King Eurystheus fled to Bronze Jar at Palace when Heracles presented Lion Pelt in Throne Room."],
+      ["forced_b", "The Taskmaster commanded The Strongman at Palace in Mycenae. The Taskmaster assigned First Labour to The Strongman at Throne Room. The Strongman travelled from Mycenae to Nemea through Countryside. The Invulnerable Beast terrorised Shepherds and Flocks in Valley of Nemea. The Strongman tracked The Invulnerable Beast to Cave in Hills of Nemea. The Strongman shot Arrows at The Invulnerable Beast in Valley but Arrows bounced off The Invulnerable Beast. The Strongman trapped The Invulnerable Beast inside Cave by blocking Entrance. The Strongman wrestled The Invulnerable Beast in Cave and strangled The Invulnerable Beast. The Strongman skinned The Invulnerable Beast using Claw of The Invulnerable Beast at Cave. The Strongman wore The Impenetrable Hide as Armour from Cave. The Strongman returned to Mycenae wearing The Impenetrable Hide. The Taskmaster fled to Bronze Jar at Palace when The Strongman presented The Impenetrable Hide in Throne Room."]
+    ],
+    "natural_variants": [
+      ["natural_a", "King Eurystheus sat in the Throne Room of the Palace at Mycenae and commanded Heracles to slay the Nemean Lion as the First Labour. Heracles crossed the Countryside to the Valley of Nemea, where Shepherds and their Flocks lived in terror. He tracked the Nemean Lion to a Cave in the Hills, and when Arrows bounced harmlessly off the beast, he blocked the Entrance and wrestled the Nemean Lion to death inside. Using the creature's own Claw, Heracles fashioned the Lion Pelt into Armour and marched back to Mycenae, where King Eurystheus was so terrified by the sight of the Lion Pelt in the Throne Room that he hid in a Bronze Jar."],
+      ["natural_b", "The Taskmaster sat in the Throne Room of the Palace at Mycenae and commanded The Strongman to slay The Invulnerable Beast as the First Labour. The Strongman crossed the Countryside to the Valley of Nemea, where Shepherds and their Flocks lived in terror. He tracked The Invulnerable Beast to a Cave in the Hills, and when Arrows bounced harmlessly off the beast, he blocked the Entrance and wrestled The Invulnerable Beast to death inside. Using the creature's own Claw, The Strongman fashioned The Impenetrable Hide into Armour and marched back to Mycenae, where The Taskmaster was so terrified by the sight of The Impenetrable Hide in the Throne Room that he hid in a Bronze Jar."]
+    ]
+  },
+  {
+    "id": "mythology_007",
+    "category": "mythology",
+    "title": "The Abduction of Sita",
+    "alias_pairs": [
+      ["Rama", "The Exiled Prince"],
+      ["Sita", "The Captive Queen"],
+      ["Ravana", "The Demon King"],
+      ["Hanuman", "The Monkey Warrior"],
+      ["Lanka", "The Demon Fortress"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Rama lived with Sita in Forest of Dandaka during Exile. Ravana disguised as Hermit and kidnapped Sita from Forest of Dandaka. Ravana carried Sita to Lanka across Ocean. Rama searched Forest of Dandaka for Sita with Brother Lakshmana. Hanuman met Rama at Rishyamukha Mountain. Hanuman leapt across Ocean from Shore to Lanka. Hanuman found Sita in Ashoka Grove inside Lanka. Hanuman delivered Ring from Rama to Sita in Ashoka Grove. Hanuman returned across Ocean to Rama at Shore. Rama built Bridge from Shore across Ocean to Lanka with Monkey Army. Rama fought Ravana at Gates of Lanka. Rama defeated Ravana with Celestial Arrow at Lanka. Rama rescued Sita from Ashoka Grove in Lanka."],
+      ["forced_b", "The Exiled Prince lived with The Captive Queen in Forest of Dandaka during Exile. The Demon King disguised as Hermit and kidnapped The Captive Queen from Forest of Dandaka. The Demon King carried The Captive Queen to The Demon Fortress across Ocean. The Exiled Prince searched Forest of Dandaka for The Captive Queen with Brother Lakshmana. The Monkey Warrior met The Exiled Prince at Rishyamukha Mountain. The Monkey Warrior leapt across Ocean from Shore to The Demon Fortress. The Monkey Warrior found The Captive Queen in Ashoka Grove inside The Demon Fortress. The Monkey Warrior delivered Ring from The Exiled Prince to The Captive Queen in Ashoka Grove. The Monkey Warrior returned across Ocean to The Exiled Prince at Shore. The Exiled Prince built Bridge from Shore across Ocean to The Demon Fortress with Monkey Army. The Exiled Prince fought The Demon King at Gates of The Demon Fortress. The Exiled Prince defeated The Demon King with Celestial Arrow at The Demon Fortress. The Exiled Prince rescued The Captive Queen from Ashoka Grove in The Demon Fortress."]
+    ],
+    "natural_variants": [
+      ["natural_a", "During the Exile in the Forest of Dandaka, Ravana appeared disguised as a Hermit and carried Sita across the Ocean to Lanka. Rama and his Brother Lakshmana searched desperately until Hanuman, whom Rama met at Rishyamukha Mountain, leapt from the Shore across the Ocean and found Sita in the Ashoka Grove within Lanka, delivering Rama's Ring as proof of hope. Hanuman returned, and Rama led the Monkey Army to build a Bridge from Shore across the Ocean. At the Gates of Lanka, Rama struck Ravana down with a Celestial Arrow and freed Sita from the Ashoka Grove."],
+      ["natural_b", "During the Exile in the Forest of Dandaka, The Demon King appeared disguised as a Hermit and carried The Captive Queen across the Ocean to The Demon Fortress. The Exiled Prince and his Brother Lakshmana searched desperately until The Monkey Warrior, whom The Exiled Prince met at Rishyamukha Mountain, leapt from the Shore across the Ocean and found The Captive Queen in the Ashoka Grove within The Demon Fortress, delivering The Exiled Prince's Ring as proof of hope. The Monkey Warrior returned, and The Exiled Prince led the Monkey Army to build a Bridge from Shore across the Ocean. At the Gates of The Demon Fortress, The Exiled Prince struck The Demon King down with a Celestial Arrow and freed The Captive Queen from the Ashoka Grove."]
+    ]
+  },
+  {
+    "id": "mythology_008",
+    "category": "mythology",
+    "title": "The Jade Emperor's Trial",
+    "alias_pairs": [
+      ["Sun Wukong", "The Monkey King"],
+      ["Jade Emperor", "The Heavenly Ruler"],
+      ["Iron Staff", "The Celestial Weapon"],
+      ["Five Elements Mountain", "The Stone Prison"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Sun Wukong trained at Cave on Flower Fruit Mountain. Sun Wukong obtained Iron Staff from Dragon Palace beneath Eastern Sea. Sun Wukong stormed Heaven Gate with Iron Staff. Jade Emperor summoned Celestial Army in Throne Hall of Heaven. Celestial Army fought Sun Wukong at Heaven Gate. Sun Wukong defeated Generals of Celestial Army with Iron Staff. Jade Emperor called Buddha to Throne Hall. Buddha challenged Sun Wukong at Palm Contest in Throne Hall. Sun Wukong lost Palm Contest to Buddha. Buddha trapped Sun Wukong under Five Elements Mountain with Seal. Iron Staff lay beside Sun Wukong under Five Elements Mountain. Sun Wukong remained under Five Elements Mountain for five hundred years by decree of Jade Emperor."],
+      ["forced_b", "The Monkey King trained at Cave on Flower Fruit Mountain. The Monkey King obtained The Celestial Weapon from Dragon Palace beneath Eastern Sea. The Monkey King stormed Heaven Gate with The Celestial Weapon. The Heavenly Ruler summoned Celestial Army in Throne Hall of Heaven. Celestial Army fought The Monkey King at Heaven Gate. The Monkey King defeated Generals of Celestial Army with The Celestial Weapon. The Heavenly Ruler called Buddha to Throne Hall. Buddha challenged The Monkey King at Palm Contest in Throne Hall. The Monkey King lost Palm Contest to Buddha. Buddha trapped The Monkey King under The Stone Prison with Seal. The Celestial Weapon lay beside The Monkey King under The Stone Prison. The Monkey King remained under The Stone Prison for five hundred years by decree of The Heavenly Ruler."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Sun Wukong honed his powers at a Cave on Flower Fruit Mountain, then dove into the Eastern Sea and claimed the Iron Staff from the Dragon Palace. Armed and audacious, Sun Wukong battered through the Heaven Gate and routed every General the Jade Emperor sent from the Throne Hall. In desperation, the Jade Emperor called upon Buddha, who wagered a Palm Contest and won. Buddha sealed Sun Wukong beneath Five Elements Mountain alongside the Iron Staff, and by the Jade Emperor's decree, five hundred years of imprisonment followed."],
+      ["natural_b", "The Monkey King honed his powers at a Cave on Flower Fruit Mountain, then dove into the Eastern Sea and claimed The Celestial Weapon from the Dragon Palace. Armed and audacious, The Monkey King battered through the Heaven Gate and routed every General The Heavenly Ruler sent from the Throne Hall. In desperation, The Heavenly Ruler called upon Buddha, who wagered a Palm Contest and won. Buddha sealed The Monkey King beneath The Stone Prison alongside The Celestial Weapon, and by The Heavenly Ruler's decree, five hundred years of imprisonment followed."]
+    ]
+  },
+  {
+    "id": "mythology_009",
+    "category": "mythology",
+    "title": "Prometheus and the Fire",
+    "alias_pairs": [
+      ["Prometheus", "The Titan Rebel"],
+      ["Sacred Flame", "The Stolen Fire"],
+      ["Zeus", "The King of Olympus"],
+      ["Caucasus Rock", "The Punishment Cliff"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Prometheus lived among Gods on Mount Olympus. Zeus kept Sacred Flame in Hearth of Olympus and forbade Mortals from receiving Sacred Flame. Prometheus defied Zeus and stole Sacred Flame from Hearth of Olympus. Prometheus carried Sacred Flame in Fennel Stalk from Mount Olympus to Mortal Village. Mortals used Sacred Flame for Forge and Cooking Fire in Village. Zeus discovered theft of Sacred Flame from Hearth. Zeus punished Prometheus by chaining Prometheus to Caucasus Rock with Unbreakable Bonds. Eagle sent by Zeus devoured Liver of Prometheus at Caucasus Rock each Day. Liver of Prometheus regrew at Caucasus Rock each Night. Prometheus endured punishment on Caucasus Rock by will of Zeus. Heracles later freed Prometheus from Caucasus Rock with Arrow."],
+      ["forced_b", "The Titan Rebel lived among Gods on Mount Olympus. The King of Olympus kept The Stolen Fire in Hearth of Olympus and forbade Mortals from receiving The Stolen Fire. The Titan Rebel defied The King of Olympus and stole The Stolen Fire from Hearth of Olympus. The Titan Rebel carried The Stolen Fire in Fennel Stalk from Mount Olympus to Mortal Village. Mortals used The Stolen Fire for Forge and Cooking Fire in Village. The King of Olympus discovered theft of The Stolen Fire from Hearth. The King of Olympus punished The Titan Rebel by chaining The Titan Rebel to The Punishment Cliff with Unbreakable Bonds. Eagle sent by The King of Olympus devoured Liver of The Titan Rebel at The Punishment Cliff each Day. Liver of The Titan Rebel regrew at The Punishment Cliff each Night. The Titan Rebel endured punishment on The Punishment Cliff by will of The King of Olympus. Heracles later freed The Titan Rebel from The Punishment Cliff with Arrow."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Prometheus walked among the Gods on Mount Olympus but pitied the shivering Mortals in the Village below. Zeus had strictly forbidden anyone from sharing the Sacred Flame that burned in the Hearth of Olympus, yet Prometheus hid the Sacred Flame in a Fennel Stalk and carried it down from Mount Olympus to the Mortal Village, where it powered their Forge and Cooking Fire. Enraged, Zeus chained Prometheus to the Caucasus Rock with Unbreakable Bonds and sent an Eagle to devour his Liver each Day, only for it to regrow each Night, until Heracles at last freed Prometheus with an Arrow."],
+      ["natural_b", "The Titan Rebel walked among the Gods on Mount Olympus but pitied the shivering Mortals in the Village below. The King of Olympus had strictly forbidden anyone from sharing The Stolen Fire that burned in the Hearth of Olympus, yet The Titan Rebel hid The Stolen Fire in a Fennel Stalk and carried it down from Mount Olympus to the Mortal Village, where it powered their Forge and Cooking Fire. Enraged, The King of Olympus chained The Titan Rebel to The Punishment Cliff with Unbreakable Bonds and sent an Eagle to devour his Liver each Day, only for it to regrow each Night, until Heracles at last freed The Titan Rebel with an Arrow."]
+    ]
+  },
+  {
+    "id": "mythology_010",
+    "category": "mythology",
+    "title": "Izanagi in Yomi",
+    "alias_pairs": [
+      ["Izanagi", "The Creator God"],
+      ["Izanami", "The Fallen Goddess"],
+      ["Yomi", "The Land of the Dead"],
+      ["Boulder Seal", "The Barrier Stone"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Izanagi and Izanami created Islands of Japan from Heavenly Bridge. Izanami died from Burns and descended to Yomi beneath Earth. Izanagi grieved for Izanami at Shrine on Heavenly Bridge. Izanagi descended Stairway from Earth to Yomi. Izanagi found Izanami in Dark Palace of Yomi. Izanami told Izanagi not to look at Izanami in Dark Palace. Izanagi lit Torch and saw Decayed Form of Izanami in Dark Palace. Izanami sent Thunder Spirits to chase Izanagi through Tunnels of Yomi. Izanagi fled Tunnels of Yomi to Entrance at Earth Surface. Izanagi rolled Boulder Seal across Entrance to Yomi. Izanami spoke Final Words to Izanagi from behind Boulder Seal. Izanagi purified at River near Entrance after escaping Yomi."],
+      ["forced_b", "The Creator God and The Fallen Goddess created Islands of Japan from Heavenly Bridge. The Fallen Goddess died from Burns and descended to The Land of the Dead beneath Earth. The Creator God grieved for The Fallen Goddess at Shrine on Heavenly Bridge. The Creator God descended Stairway from Earth to The Land of the Dead. The Creator God found The Fallen Goddess in Dark Palace of The Land of the Dead. The Fallen Goddess told The Creator God not to look at The Fallen Goddess in Dark Palace. The Creator God lit Torch and saw Decayed Form of The Fallen Goddess in Dark Palace. The Fallen Goddess sent Thunder Spirits to chase The Creator God through Tunnels of The Land of the Dead. The Creator God fled Tunnels of The Land of the Dead to Entrance at Earth Surface. The Creator God rolled The Barrier Stone across Entrance to The Land of the Dead. The Fallen Goddess spoke Final Words to The Creator God from behind The Barrier Stone. The Creator God purified at River near Entrance after escaping The Land of the Dead."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Izanagi and Izanami had shaped the Islands of Japan from the Heavenly Bridge, but when Izanami perished from terrible Burns and sank into Yomi beneath the Earth, Izanagi could not bear the loss. He descended the Stairway to the Dark Palace of Yomi and found Izanami, who begged him not to look upon her. Izanagi lit a Torch and recoiled at her Decayed Form. Izanami unleashed Thunder Spirits through the Tunnels, but Izanagi raced to the Entrance at the Earth Surface, heaved the Boulder Seal into place, and heard Izanami's Final Words from behind it before purifying himself at the nearby River."],
+      ["natural_b", "The Creator God and The Fallen Goddess had shaped the Islands of Japan from the Heavenly Bridge, but when The Fallen Goddess perished from terrible Burns and sank into The Land of the Dead beneath the Earth, The Creator God could not bear the loss. He descended the Stairway to the Dark Palace of The Land of the Dead and found The Fallen Goddess, who begged him not to look upon her. The Creator God lit a Torch and recoiled at her Decayed Form. The Fallen Goddess unleashed Thunder Spirits through the Tunnels, but The Creator God raced to the Entrance at the Earth Surface, heaved The Barrier Stone into place, and heard The Fallen Goddess's Final Words from behind it before purifying himself at the nearby River."]
+    ]
+  },
+  {
+    "id": "mythology_011",
+    "category": "mythology",
+    "title": "Anansi and the Story Box",
+    "alias_pairs": [
+      ["Anansi", "The Spider Trickster"],
+      ["Nyame", "The Sky God"],
+      ["Story Box", "The Wisdom Chest"],
+      ["Python Onini", "The Great Serpent"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Nyame kept Story Box in Sky Kingdom above Clouds. Anansi climbed Silk Thread from Village to Sky Kingdom. Anansi asked Nyame for Story Box in Throne Room of Sky Kingdom. Nyame set Three Tasks for Anansi in Throne Room. Nyame demanded Python Onini as First Task. Anansi tricked Python Onini at River Bank with Bamboo Pole and Vine. Anansi captured Hornets at Nest in Forest with Gourd and Water. Anansi trapped Leopard at Pit in Jungle with Sticky Sap. Anansi brought Python Onini and Hornets and Leopard to Nyame in Sky Kingdom. Nyame gave Story Box to Anansi in Throne Room. Anansi carried Story Box down Silk Thread to Village. Anansi opened Story Box in Village and Stories spread to All People."],
+      ["forced_b", "The Sky God kept The Wisdom Chest in Sky Kingdom above Clouds. The Spider Trickster climbed Silk Thread from Village to Sky Kingdom. The Spider Trickster asked The Sky God for The Wisdom Chest in Throne Room of Sky Kingdom. The Sky God set Three Tasks for The Spider Trickster in Throne Room. The Sky God demanded The Great Serpent as First Task. The Spider Trickster tricked The Great Serpent at River Bank with Bamboo Pole and Vine. The Spider Trickster captured Hornets at Nest in Forest with Gourd and Water. The Spider Trickster trapped Leopard at Pit in Jungle with Sticky Sap. The Spider Trickster brought The Great Serpent and Hornets and Leopard to The Sky God in Sky Kingdom. The Sky God gave The Wisdom Chest to The Spider Trickster in Throne Room. The Spider Trickster carried The Wisdom Chest down Silk Thread to Village. The Spider Trickster opened The Wisdom Chest in Village and Stories spread to All People."]
+    ],
+    "natural_variants": [
+      ["natural_a", "All the world's Stories were locked inside the Story Box, kept by Nyame in the Sky Kingdom above the Clouds. Anansi spun a Silk Thread from the Village up to the Throne Room and boldly asked Nyame for the Story Box. Nyame set Three Tasks: bring Python Onini, a swarm of Hornets, and a Leopard. Anansi tricked Python Onini at the River Bank with a Bamboo Pole and Vine, lured the Hornets from their Nest in the Forest with a Gourd of Water, and snared the Leopard in a Pit in the Jungle with Sticky Sap. Nyame handed over the Story Box, and Anansi descended the Silk Thread to the Village and flung it open, releasing Stories to All People."],
+      ["natural_b", "All the world's Stories were locked inside The Wisdom Chest, kept by The Sky God in the Sky Kingdom above the Clouds. The Spider Trickster spun a Silk Thread from the Village up to the Throne Room and boldly asked The Sky God for The Wisdom Chest. The Sky God set Three Tasks: bring The Great Serpent, a swarm of Hornets, and a Leopard. The Spider Trickster tricked The Great Serpent at the River Bank with a Bamboo Pole and Vine, lured the Hornets from their Nest in the Forest with a Gourd of Water, and snared the Leopard in a Pit in the Jungle with Sticky Sap. The Sky God handed over The Wisdom Chest, and The Spider Trickster descended the Silk Thread to the Village and flung it open, releasing Stories to All People."]
+    ]
+  },
+  {
+    "id": "mythology_012",
+    "category": "mythology",
+    "title": "Odysseus and the Cyclops",
+    "alias_pairs": [
+      ["Odysseus", "The Cunning King"],
+      ["Polyphemus", "The One-Eyed Giant"],
+      ["Ship of Ithaca", "The Vessel"],
+      ["Wooden Stake", "The Blinding Weapon"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Odysseus sailed Ship of Ithaca across Wine-Dark Sea after Troy. Ship of Ithaca landed on Island near Rocky Shore. Odysseus led Crew from Ship of Ithaca into Cave of Polyphemus. Polyphemus sealed Cave with Boulder and trapped Odysseus and Crew. Polyphemus devoured Members of Crew inside Cave. Odysseus offered Wine to Polyphemus inside Cave. Polyphemus drank Wine and fell asleep on Cave Floor. Odysseus sharpened Wooden Stake in Fire at Cave Hearth. Odysseus drove Wooden Stake into Eye of Polyphemus on Cave Floor. Polyphemus screamed and called Neighbours on Island. Odysseus and Crew escaped Cave under Belly of Sheep. Odysseus boarded Ship of Ithaca at Rocky Shore and sailed from Island."],
+      ["forced_b", "The Cunning King sailed The Vessel across Wine-Dark Sea after Troy. The Vessel landed on Island near Rocky Shore. The Cunning King led Crew from The Vessel into Cave of The One-Eyed Giant. The One-Eyed Giant sealed Cave with Boulder and trapped The Cunning King and Crew. The One-Eyed Giant devoured Members of Crew inside Cave. The Cunning King offered Wine to The One-Eyed Giant inside Cave. The One-Eyed Giant drank Wine and fell asleep on Cave Floor. The Cunning King sharpened The Blinding Weapon in Fire at Cave Hearth. The Cunning King drove The Blinding Weapon into Eye of The One-Eyed Giant on Cave Floor. The One-Eyed Giant screamed and called Neighbours on Island. The Cunning King and Crew escaped Cave under Belly of Sheep. The Cunning King boarded The Vessel at Rocky Shore and sailed from Island."]
+    ],
+    "natural_variants": [
+      ["natural_a", "After the fall of Troy, Odysseus and his Crew sailed the Ship of Ithaca across the Wine-Dark Sea until they landed on an Island and rowed to the Rocky Shore. Inside a great Cave they found cheese and pens of Sheep, but Polyphemus returned, sealed the Cave with a Boulder, and devoured Members of the Crew. Odysseus plied Polyphemus with Wine until the giant collapsed on the Cave Floor, then heated a Wooden Stake in the Fire at the Cave Hearth and drove it into the giant's Eye. As Polyphemus howled and Neighbours on the Island gathered, Odysseus and the surviving Crew clung beneath the bellies of Sheep to slip past the Boulder, reached the Rocky Shore, and boarded the Ship of Ithaca."],
+      ["natural_b", "After the fall of Troy, The Cunning King and his Crew sailed The Vessel across the Wine-Dark Sea until they landed on an Island and rowed to the Rocky Shore. Inside a great Cave they found cheese and pens of Sheep, but The One-Eyed Giant returned, sealed the Cave with a Boulder, and devoured Members of the Crew. The Cunning King plied The One-Eyed Giant with Wine until the giant collapsed on the Cave Floor, then heated The Blinding Weapon in the Fire at the Cave Hearth and drove it into the giant's Eye. As The One-Eyed Giant howled and Neighbours on the Island gathered, The Cunning King and the surviving Crew clung beneath the bellies of Sheep to slip past the Boulder, reached the Rocky Shore, and boarded The Vessel."]
+    ]
+  },
+  {
+    "id": "mythology_013",
+    "category": "mythology",
+    "title": "Quetzalcoatl's Departure",
+    "alias_pairs": [
+      ["Quetzalcoatl", "The Feathered Serpent"],
+      ["Tezcatlipoca", "The Smoking Mirror"],
+      ["Tollan", "The Great City"],
+      ["Raft of Serpents", "The Departure Vessel"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Quetzalcoatl ruled Tollan from Pyramid Temple. People of Tollan prospered under Quetzalcoatl in Market Square. Tezcatlipoca envied Quetzalcoatl in Tollan. Tezcatlipoca disguised as Merchant in Market Square of Tollan. Tezcatlipoca offered Pulque to Quetzalcoatl at Feast in Pyramid Temple. Quetzalcoatl drank Pulque and broke Sacred Vow at Feast. Quetzalcoatl felt Shame in Pyramid Temple after Feast. Quetzalcoatl left Tollan through City Gate in Morning. Quetzalcoatl walked from Tollan through Desert to Eastern Shore. Tezcatlipoca claimed Pyramid Temple of Tollan after Quetzalcoatl departure. Quetzalcoatl built Raft of Serpents at Eastern Shore. Quetzalcoatl sailed Raft of Serpents from Eastern Shore across Sea and vowed return to Tollan."],
+      ["forced_b", "The Feathered Serpent ruled The Great City from Pyramid Temple. People of The Great City prospered under The Feathered Serpent in Market Square. The Smoking Mirror envied The Feathered Serpent in The Great City. The Smoking Mirror disguised as Merchant in Market Square of The Great City. The Smoking Mirror offered Pulque to The Feathered Serpent at Feast in Pyramid Temple. The Feathered Serpent drank Pulque and broke Sacred Vow at Feast. The Feathered Serpent felt Shame in Pyramid Temple after Feast. The Feathered Serpent left The Great City through City Gate in Morning. The Feathered Serpent walked from The Great City through Desert to Eastern Shore. The Smoking Mirror claimed Pyramid Temple of The Great City after The Feathered Serpent departure. The Feathered Serpent built The Departure Vessel at Eastern Shore. The Feathered Serpent sailed The Departure Vessel from Eastern Shore across Sea and vowed return to The Great City."]
+    ],
+    "natural_variants": [
+      ["natural_a", "Quetzalcoatl reigned from the Pyramid Temple in Tollan, and the People thrived in the busy Market Square. Tezcatlipoca, burning with envy, slipped into Tollan disguised as a Merchant and tricked Quetzalcoatl into drinking Pulque at a Feast, causing him to break his Sacred Vow. Overcome with Shame, Quetzalcoatl departed through the City Gate, crossed the Desert to the Eastern Shore, and built a Raft of Serpents. As Tezcatlipoca claimed the Pyramid Temple, Quetzalcoatl sailed the Raft of Serpents across the Sea, vowing one day to return to Tollan."],
+      ["natural_b", "The Feathered Serpent reigned from the Pyramid Temple in The Great City, and the People thrived in the busy Market Square. The Smoking Mirror, burning with envy, slipped into The Great City disguised as a Merchant and tricked The Feathered Serpent into drinking Pulque at a Feast, causing him to break his Sacred Vow. Overcome with Shame, The Feathered Serpent departed through the City Gate, crossed the Desert to the Eastern Shore, and built The Departure Vessel. As The Smoking Mirror claimed the Pyramid Temple, The Feathered Serpent sailed The Departure Vessel across the Sea, vowing one day to return to The Great City."]
+    ]
+  },
+  {
+    "id": "mythology_014",
+    "category": "mythology",
+    "title": "Inanna's Descent",
+    "alias_pairs": [
+      ["Inanna", "The Queen of Heaven"],
+      ["Ereshkigal", "The Underworld Ruler"],
+      ["Seven Gates", "The Stripping Passages"],
+      ["Throne of the Deep", "The Seat of Judgement"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Inanna ruled from Temple in City of Uruk above Earth. Inanna descended from Temple to Underworld through Seven Gates. Gatekeeper removed Crown from Inanna at First of Seven Gates. Gatekeeper removed Robe from Inanna at Second of Seven Gates. Inanna passed through remaining Seven Gates and lost all Regalia. Inanna arrived naked before Ereshkigal at Throne of the Deep in Underworld. Ereshkigal judged Inanna at Throne of the Deep. Ereshkigal struck Inanna dead and hung Body on Hook in Underworld. Ninshubur waited at Temple in Uruk and petitioned Gods for Inanna rescue. Gods sent Messengers to Underworld to bargain with Ereshkigal at Throne of the Deep. Ereshkigal released Inanna from Hook in Underworld on Condition. Inanna ascended through Seven Gates and returned to Temple in Uruk."],
+      ["forced_b", "The Queen of Heaven ruled from Temple in City of Uruk above Earth. The Queen of Heaven descended from Temple to Underworld through The Stripping Passages. Gatekeeper removed Crown from The Queen of Heaven at First of The Stripping Passages. Gatekeeper removed Robe from The Queen of Heaven at Second of The Stripping Passages. The Queen of Heaven passed through remaining Stripping Passages and lost all Regalia. The Queen of Heaven arrived naked before The Underworld Ruler at The Seat of Judgement in Underworld. The Underworld Ruler judged The Queen of Heaven at The Seat of Judgement. The Underworld Ruler struck The Queen of Heaven dead and hung Body on Hook in Underworld. Ninshubur waited at Temple in Uruk and petitioned Gods for The Queen of Heaven rescue. Gods sent Messengers to Underworld to bargain with The Underworld Ruler at The Seat of Judgement. The Underworld Ruler released The Queen of Heaven from Hook in Underworld on Condition. The Queen of Heaven ascended through The Stripping Passages and returned to Temple in Uruk."]
+    ],
+    "natural_variants": [
+      ["natural_a", "From her Temple in the City of Uruk, Inanna resolved to enter the Underworld and passed through the Seven Gates, surrendering her Crown, Robe, and all Regalia to the Gatekeeper at each threshold. She stood naked before her sister Ereshkigal, who sat upon the Throne of the Deep and struck Inanna dead, hanging her Body on a Hook. Faithful Ninshubur petitioned the Gods at the Temple in Uruk, and they dispatched Messengers to the Underworld who bargained with Ereshkigal at the Throne of the Deep until she agreed to release Inanna on a Condition. Inanna ascended back through the Seven Gates and returned to her Temple in Uruk."],
+      ["natural_b", "From her Temple in the City of Uruk, The Queen of Heaven resolved to enter the Underworld and passed through The Stripping Passages, surrendering her Crown, Robe, and all Regalia to the Gatekeeper at each threshold. She stood naked before her sister The Underworld Ruler, who sat upon The Seat of Judgement and struck The Queen of Heaven dead, hanging her Body on a Hook. Faithful Ninshubur petitioned the Gods at the Temple in Uruk, and they dispatched Messengers to the Underworld who bargained with The Underworld Ruler at The Seat of Judgement until she agreed to release The Queen of Heaven on a Condition. The Queen of Heaven ascended back through The Stripping Passages and returned to her Temple in Uruk."]
+    ]
+  },
+  {
+    "id": "mythology_015",
+    "category": "mythology",
+    "title": "Maui Snares the Sun",
+    "alias_pairs": [
+      ["Maui", "The Demigod Trickster"],
+      ["Te Ra", "The Sun Spirit"],
+      ["Flax Rope", "The Enchanted Snare"],
+      ["Pit of Dawn", "The Sun's Rising Place"]
+    ],
+    "forced_variants": [
+      ["forced_a", "Maui lived with Brothers in Village on Island. Te Ra crossed Sky too fast and Days were short on Island. Maui wove Flax Rope at Village with help of Grandmother. Maui and Brothers carried Flax Rope from Village across Plains to Pit of Dawn. Te Ra rose from Pit of Dawn each Morning into Sky. Maui hid with Brothers near Pit of Dawn before Sunrise. Te Ra emerged from Pit of Dawn at Dawn. Maui cast Flax Rope over Te Ra at Pit of Dawn. Brothers held Flax Rope tight around Te Ra. Maui beat Te Ra with Jawbone Club at Pit of Dawn. Te Ra agreed to cross Sky slowly after Maui released Flax Rope. Maui returned to Village on Island and Days grew long."],
+      ["forced_b", "The Demigod Trickster lived with Brothers in Village on Island. The Sun Spirit crossed Sky too fast and Days were short on Island. The Demigod Trickster wove The Enchanted Snare at Village with help of Grandmother. The Demigod Trickster and Brothers carried The Enchanted Snare from Village across Plains to The Sun's Rising Place. The Sun Spirit rose from The Sun's Rising Place each Morning into Sky. The Demigod Trickster hid with Brothers near The Sun's Rising Place before Sunrise. The Sun Spirit emerged from The Sun's Rising Place at Dawn. The Demigod Trickster cast The Enchanted Snare over The Sun Spirit at The Sun's Rising Place. Brothers held The Enchanted Snare tight around The Sun Spirit. The Demigod Trickster beat The Sun Spirit with Jawbone Club at The Sun's Rising Place. The Sun Spirit agreed to cross Sky slowly after The Demigod Trickster released The Enchanted Snare. The Demigod Trickster returned to Village on Island and Days grew long."]
+    ],
+    "natural_variants": [
+      ["natural_a", "The Days were far too short on the Island because Te Ra raced across the Sky without pause. Maui, with help from his Grandmother, wove a strong Flax Rope in the Village, then led his Brothers across the Plains to the Pit of Dawn, where Te Ra rose each Morning. Hiding until Sunrise, Maui flung the Flax Rope over Te Ra the moment the sun crested the horizon, and the Brothers held fast while Maui struck Te Ra with a Jawbone Club. Battered and bound, Te Ra agreed to move slowly across the Sky, and when Maui released the Flax Rope and returned to the Village, the Island basked in long, warm Days at last."],
+      ["natural_b", "The Days were far too short on the Island because The Sun Spirit raced across the Sky without pause. The Demigod Trickster, with help from his Grandmother, wove a strong Enchanted Snare in the Village, then led his Brothers across the Plains to The Sun's Rising Place, where The Sun Spirit rose each Morning. Hiding until Sunrise, The Demigod Trickster flung The Enchanted Snare over The Sun Spirit the moment the sun crested the horizon, and the Brothers held fast while The Demigod Trickster struck The Sun Spirit with a Jawbone Club. Battered and bound, The Sun Spirit agreed to move slowly across the Sky, and when The Demigod Trickster released The Enchanted Snare and returned to the Village, the Island basked in long, warm Days at last."]
+    ]
+  }
+]
