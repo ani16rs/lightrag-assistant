@@ -1,0 +1,97 @@
+{
+  "timestamp_utc": "2026-04-28T02:49:24.952880+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Swimming Relay Gold",
+  "metrics": {
+    "nodes_before": 14,
+    "nodes_after": 13,
+    "edges_before": 15,
+    "edges_after": 13,
+    "num_candidate_pairs_before": 2,
+    "num_candidate_pairs_after": 0,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 7.14
+  },
+  "er_metrics": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.2,
+    "f1": 0.3333,
+    "missed_pairs": [
+      [
+        "anchor swimmer",
+        "kai andersen"
+      ],
+      [
+        "closing relay split",
+        "final leg"
+      ],
+      [
+        "aqua dome",
+        "olympic pool"
+      ],
+      [
+        "coach petrov",
+        "team coach"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "National Squad",
+        "Team Nordica"
+      ],
+      [
+        "Gold Medal",
+        "Relay Event"
+      ]
+    ],
+    "candidate_pairs_after": [],
+    "merged_aliases": [
+      {
+        "kept_node": "Team Nordica",
+        "merged_alias": "National Squad"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 14,
+      "nodes_after": 13,
+      "edges_before": 15,
+      "edges_after": 13,
+      "num_candidate_pairs": 2,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Team Nordica",
+          "National Squad"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 13,
+      "nodes_after": 13,
+      "edges_before": 13,
+      "edges_after": 13,
+      "num_candidate_pairs": 0,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

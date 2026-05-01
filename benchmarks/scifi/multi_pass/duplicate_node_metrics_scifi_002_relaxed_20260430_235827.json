@@ -1,0 +1,243 @@
+{
+  "timestamp_utc": "2026-04-30T23:58:27.273101+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Android Uprising",
+  "metrics": {
+    "nodes_before": 24,
+    "nodes_after": 22,
+    "edges_before": 35,
+    "edges_after": 29,
+    "num_candidate_pairs_before": 15,
+    "num_candidate_pairs_after": 8,
+    "num_merged_pairs": 2,
+    "compression_rate_percent": 8.33
+  },
+  "er_metrics": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.4,
+    "f1": 0.5714,
+    "missed_pairs": [
+      [
+        "rogue android",
+        "unit seven"
+      ],
+      [
+        "corporation headquarters",
+        "nexus tower"
+      ],
+      [
+        "android ghetto",
+        "sector nine"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Nexus Tower",
+        "Unit Seven"
+      ],
+      [
+        "Rogue Android",
+        "Unit Seven"
+      ],
+      [
+        "Empathy Chip",
+        "Factory Floor"
+      ],
+      [
+        "Communication Array",
+        "Factory Floor"
+      ],
+      [
+        "Factory Floor",
+        "Forbidden Module"
+      ],
+      [
+        "Androids",
+        "Penthouse Office"
+      ],
+      [
+        "Penthouse Office",
+        "Security Drones"
+      ],
+      [
+        "Communication Array",
+        "Penthouse Office"
+      ],
+      [
+        "Androids",
+        "Communication Array"
+      ],
+      [
+        "City Network",
+        "Scrap Bin"
+      ],
+      [
+        "Empathy Chip",
+        "Forbidden Module"
+      ],
+      [
+        "Communication Array",
+        "Security Drones"
+      ],
+      [
+        "Director Hale",
+        "Rogue Android"
+      ],
+      [
+        "Corporate Overlord",
+        "Director Hale"
+      ],
+      [
+        "Corporate Overlord",
+        "Rogue Android"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Nexus Tower",
+        "Unit Seven"
+      ],
+      [
+        "Scrap Bin",
+        "Unit Seven"
+      ],
+      [
+        "Rogue Android",
+        "Unit Seven"
+      ],
+      [
+        "Empathy Chip",
+        "Factory Floor"
+      ],
+      [
+        "Communication Array",
+        "Factory Floor"
+      ],
+      [
+        "Communication Array",
+        "Penthouse Office"
+      ],
+      [
+        "Androids",
+        "Communication Array"
+      ],
+      [
+        "Director Hale",
+        "Rogue Android"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Director Hale",
+        "merged_alias": "Corporate Overlord"
+      },
+      {
+        "kept_node": "Empathy Chip",
+        "merged_alias": "Forbidden Module"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 24,
+      "nodes_after": 22,
+      "edges_before": 35,
+      "edges_after": 29,
+      "num_candidate_pairs": 39,
+      "num_candidate_pairs_structural": 15,
+      "num_candidate_pairs_embedding": 1,
+      "num_candidate_pairs_description": 28,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Empathy Chip",
+          "Forbidden Module"
+        ],
+        [
+          "Director Hale",
+          "Corporate Overlord"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "Empathy Chip",
+          "Forbidden Module",
+          [
+            "structural",
+            "description"
+          ]
+        ],
+        [
+          "Director Hale",
+          "Corporate Overlord",
+          [
+            "structural",
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 22,
+      "nodes_after": 22,
+      "edges_before": 29,
+      "edges_after": 29,
+      "num_candidate_pairs": 26,
+      "num_candidate_pairs_structural": 8,
+      "num_candidate_pairs_embedding": 0,
+      "num_candidate_pairs_description": 19,
+      "num_merges": 0,
+      "merged_pairs": [],
+      "merged_pairs_with_channel": []
+    }
+  ],
+  "channel_metrics": {
+    "tp_by_channel": {
+      "structural": 2,
+      "embedding": 0,
+      "description": 2
+    },
+    "fp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 0
+    },
+    "merges_with_channel": [
+      {
+        "kept_node": "Empathy Chip",
+        "merged_alias": "Forbidden Module",
+        "channels": [
+          "structural",
+          "description"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "Director Hale",
+        "merged_alias": "Corporate Overlord",
+        "channels": [
+          "structural",
+          "description"
+        ],
+        "is_true_positive": true
+      }
+    ]
+  }
+}

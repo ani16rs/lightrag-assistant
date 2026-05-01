@@ -1,0 +1,122 @@
+{
+  "timestamp_utc": "2026-04-17T21:05:53.437083+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Anansi and the Story Box",
+  "metrics": {
+    "nodes_before": 30,
+    "nodes_after": 29,
+    "edges_before": 24,
+    "edges_after": 21,
+    "num_candidate_pairs_before": 6,
+    "num_candidate_pairs_after": 3,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 3.33
+  },
+  "er_metrics": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "missed_pairs": [
+      [
+        "nyame",
+        "sky god"
+      ],
+      [
+        "story box",
+        "wisdom chest"
+      ],
+      [
+        "great serpent",
+        "python onini"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Python Onini",
+        "Story Box"
+      ],
+      [
+        "Anansi",
+        "The Spider Trickster"
+      ],
+      [
+        "Hornets",
+        "Silk Thread"
+      ],
+      [
+        "Leopard",
+        "Silk Thread"
+      ],
+      [
+        "Hornets",
+        "Leopard"
+      ],
+      [
+        "The Great Serpent",
+        "The Wisdom Chest"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Python Onini",
+        "Story Box"
+      ],
+      [
+        "The Sky God",
+        "Throne Room"
+      ],
+      [
+        "The Great Serpent",
+        "The Wisdom Chest"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Anansi",
+        "merged_alias": "The Spider Trickster"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 30,
+      "nodes_after": 29,
+      "edges_before": 24,
+      "edges_after": 21,
+      "num_candidate_pairs": 6,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Anansi",
+          "The Spider Trickster"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 29,
+      "nodes_after": 29,
+      "edges_before": 21,
+      "edges_after": 21,
+      "num_candidate_pairs": 3,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

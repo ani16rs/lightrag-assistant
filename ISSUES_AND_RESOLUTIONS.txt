@@ -8,7 +8,9 @@ single_pass/multi_pass archives, stale-pair crash fix), and
 7c6e00e3-8771-4df0-88a5-73d18cf4c860 (ground-truth ER metrics P/R/F1,
 extraction-variance behavior on Wizard of Oz), and
 59cd205b-5ff4-44c0-a962-551cbacf122e (thesis handoff, metric inventory,
-implementation priority order, where ground truth comes from).
+implementation priority order, where ground truth comes from), and
+981bb56b-810d-45f1-aecc-611f83c77091 (news_003 failure analysis, embedding
+candidate channel, context/prompt tuning, scoring mismatch on extracted labels).
 
 Each run still overwrites `./rag_storage/duplicate_node_metrics.json`
 (latest convenience copy). Historical copies live under
@@ -268,3 +270,154 @@ and story id in the basename (see items 13-14, 20).
     (pre/post `aquery` with a judge) — trade off cost vs signal. Labeled fable
     `er_metrics` and unlabeled proxies are complementary; implement proxies under
     a separate report key (e.g. `runtime_quality`) when pursued.
+
+31. New labeled benchmark data did not scale with the old hardcoded story setup
+    (`STORY_REGISTRY`, fixed expected pairs in code).
+    Resolution: moved to external JSON-labeled items under `benchmark_data/`
+    and a typed loader (`benchmark_data_loader.py`) with `BenchmarkItem`
+    (`id`, `category`, `title`, `alias_pairs`, `forced_variants`,
+    `natural_variants`). `duplicate_node_benchmark.py` now runs by `--item`
+    and consumes labels directly via `bench_item.expected_alias_pairs`.
+
+32. Data quality risk with external labeled JSON (silent schema drift, duplicate
+    IDs, malformed pairs/variants) while expanding to categories like news/sports.
+    Resolution: added strict validation in `_validate_raw_item` and load path:
+    required keys, alias pair count bounds, per-entry shape checks, exactly two
+    variants per mode, duplicate-id detection across files, and explicit
+    `FileNotFoundError`/`KeyError` for missing category/item.
+
+33. Current labeled-data roadblocks still open (known constraints):
+    (a) each item must have exactly two forced and two natural variants
+    (`REQUIRED_VARIANTS = 2`), limiting richer multi-variant experiments;
+    (b) ER scoring is exact/case-insensitive pair matching only (no fuzzy alias
+    mapping), so extraction surface-form drift can undercount true positives;
+    (c) even with labels (news/sports), extraction variance can make expected
+    pairs fail structural candidacy in a given run, so reported P/R/F1 can
+    fluctuate without code changes.
+
+34. `news_003` failure mode: true duplicates not nominated by structure even with
+    relaxed settings
+    Issue: the duplicate cluster is interdependent; each candidate pair's
+    neighborhood is contaminated by other unresolved aliases. With
+    `jaccard_threshold=0.3`, many true pairs still stayed below threshold while
+    weak pairs were nominated.
+    Resolution: diagnosed as candidate-generation recall limitation (not just
+    verifier precision). Structural-only channel is insufficient on this item.
+
+35. Fix A (implemented): richer LLM context by appending node descriptions
+    Initially added `description` fields to `_context_for` in `graph_optimizer.py`
+    to help role/name coreference (e.g., `Dr. Emil Soren` vs `Lead Researcher`).
+    Outcome: technically worked, but often worsened decisions because descriptions
+    themselves contained duplicate-name contamination.
+
+36. Prompt correction (implemented): concept equality → instance coreference
+    Issue: verifier prompt asked for “same concept,” causing valid role/name
+    coreference rejects.
+    Resolution: rewrote verifier system prompt to coreference framing (“same
+    entity instance”), and later clarified that extracted entity types are weak
+    hints (can differ across docs, e.g., geo vs organization for the same place).
+
+37. Fix B (implemented): embedding candidate channel added to optimizer
+    Resolution: in `graph_optimizer.py` added:
+    - `find_embedding_similar_pairs` (OpenAI embeddings + cosine threshold),
+    - merged structural + embedding candidate sets per pass,
+    - reusable OpenAI client in `run_optimization`,
+    - `embedding_threshold` parameter in optimization config/result.
+    Purpose: surface pairs structurally invisible due to alias-cluster coupling.
+
+38. Context poisoning mitigation iterations (implemented/tuned)
+    - Descriptions were eventually removed from verification context.
+    - Candidate context now centers on neighbor names + entity types.
+    - Type signal kept but treated as non-hard by prompt text.
+    Rationale: descriptions and hard type logic caused false rejections on
+    cross-document aliases in `news_003`.
+
+39. Embedding + threshold tuning results on `news_003` (transcript 981bb56b)
+    - Initial embedding threshold (`0.82`) too strict; lowered to `0.75`.
+    - `MIN_SHARED_NEIGHBORS` toggled to reduce prior false positives.
+    - Multi-pass cascade still helped recover additional true merges after early
+      contractions.
+    Net: quality improved in some runs, but remained extraction-sensitive.
+
+40. Evaluation/scoring roadblock: extraction label drift causes metric mismatch
+    Issue: benchmark expected pair strings can differ from extracted node labels
+    (`the lead researcher` vs `lead researcher`), so a semantically correct merge
+    may be scored as FP+FN by exact pair matching.
+    Resolution direction: adopt normalization/fuzzy alias matching in ER scoring
+    or run-level canonical mapping before TP/FP/FN computation.
+
+41. Current status from this thread
+    `news_003` remains a hard case with run-to-run variability. The optimizer is
+    no longer blocked by a single coding bug; remaining variance is mostly from
+    extraction instability + strict pair-label scoring. Next practical step in
+    transcript: batch test remaining datasets to quantify stability patterns.
+
+42. History benchmark (`history_001`, “The Silk Road Embassy”) — evidence source
+    The referenced terminal log (`terminals/4.txt`) contained no `history_*` runs
+    in this session; the following is grounded in archived relaxed multi-pass
+    metrics `benchmarks/history/multi_pass/duplicate_node_metrics_history_001_relaxed_20260416_221730.json`
+    plus `benchmark_data/history.json`.
+    Snapshot: 26→22 nodes, 4 merges over 3 passes (converged), structural
+    candidates dropped 11→1; ER TP=2 FP=2 FN=2 → P=R=F1=0.5. Two expected pairs
+    were recovered (Samarkand/The Crossroads City; Caravan/Diplomatic Convoy).
+
+43. Extraction surface-form vs labeled aliases (history_001, person node)
+    Issue: graph contained `Li Wei` while the benchmark pair is
+    `Ambassador Li Wei` / `The Imperial Envoy`. The optimizer merged
+    `Li Wei` + `The Imperial Envoy` (semantically right), but exact normalized
+    pair scoring reports a spurious merge on (`imperial envoy`, `li wei`) and
+    misses (`ambassador li wei`, `imperial envoy`) — the same strict-label drift
+    called out in item 40.
+    Resolution direction: unchanged from 40 (canonical alias / fuzzy pair match
+    before ER), or align extraction prompts/post-processing for titled names.
+
+44. Verifier / collocation false merge on place phrasing (history_001)
+    Issue: `Council Chamber` was merged with `Council Chamber of Palace`, which
+    is not an `alias_pairs` target; it reads as one room vs a qualified location
+    string. ER counts this as a spurious merge alongside the person-node drift
+    above.
+    Resolution direction: tighten verifier against substring-only place-name
+    variants, or require stronger cross-document evidence than shared token
+    overlap for near-duplicate labels.
+
+45. Missed document alias despite surviving candidacy (history_001)
+    Issue: `Jade Seal Document` / `The Treaty Scroll` never merged; the archived
+    run still lists that pair in `candidate_pairs_after`, so the pipeline saw
+    them as candidates but the LLM pass(es) did not accept the merge (conservative
+    verifier, weak structural signal after other merges, or prompt ambiguity for
+    “different physical objects, same diplomatic instance”).
+    Resolution direction: same as news-focused items 34–39: richer disambiguation
+    in prompt for artifact/role pairs, and/or embedding channel confidence if
+    structural neighborhoods diverge across forced vs natural variants.
+
+46. `news_003` regression in Fix A + prompt + Fix B v5: organizational false merge
+    Evidence from `terminals/4.txt`: run archived as
+    `duplicate_node_metrics_news_003_relaxed_20260416_213117.json` produced
+    TP=3 FP=1 FN=1 (P/R/F1=0.75), with spurious merge
+    (`expedition team`, `grant committee`).
+    Issue: strong structural overlap (and embedding-assisted candidacy) caused
+    two related but distinct organizations to be merged.
+    Resolution/follow-up: prompt/type guardrails were tightened in the next
+    iteration (v6), and this specific false positive was eliminated.
+
+47. v6 trade-off: reduced false positives but lower recall and label-fragment drift
+    Evidence from `terminals/4.txt`: v6 run archived as
+    `duplicate_node_metrics_news_003_relaxed_20260416_213932.json` dropped to
+    TP=2 FP=1 FN=2 (P=0.67, R=0.50, F1=0.57), with missed pair
+    (`dr. emil soren`, `the lead researcher`) and spurious
+    (`dr. emil soren`, `lead researcher`).
+    Issue: extraction surface forms split the same alias across runs
+    (`The Lead Researcher` vs `Lead Researcher`), and strict exact-pair scoring
+    turns a semantically correct merge into FP+FN.
+    Resolution direction: canonicalize articles/titles in ER scoring and/or map
+    extracted labels to expected aliases before TP/FP/FN.
+
+48. Persistent unresolved alias under both v5 and v6
+    Evidence from `terminals/4.txt`: both runs still missed
+    (`polar institute`, `the research agency`) despite other merges succeeding.
+    Issue: this pair remains structurally and semantically hard in current
+    candidate+verifier setup; embedding channel at current threshold did not
+    consistently recover it.
+    Resolution direction: calibrate embedding threshold per dataset, increase
+    candidate recall for institution aliases, and add targeted verifier guidance
+    for organization-to-organization rephrasings in benchmark narratives.

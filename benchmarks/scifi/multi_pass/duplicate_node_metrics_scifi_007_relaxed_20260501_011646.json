@@ -1,0 +1,327 @@
+{
+  "timestamp_utc": "2026-05-01T01:16:46.937933+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Gravity Mine Collapse",
+  "metrics": {
+    "nodes_before": 23,
+    "nodes_after": 18,
+    "edges_before": 32,
+    "edges_after": 27,
+    "num_candidate_pairs_before": 7,
+    "num_candidate_pairs_after": 10,
+    "num_merged_pairs": 5,
+    "compression_rate_percent": 21.74
+  },
+  "er_metrics": {
+    "tp": 2,
+    "fp": 3,
+    "fn": 2,
+    "precision": 0.4,
+    "recall": 0.5,
+    "f1": 0.4444,
+    "missed_pairs": [
+      [
+        "orbital refinery",
+        "processing station"
+      ],
+      [
+        "foreman kaz",
+        "rig boss"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "deep bore control panel",
+        "shaft nineteen control panel"
+      ],
+      [
+        "primary exit",
+        "ventilation shaft"
+      ],
+      [
+        "emergency tunnel",
+        "primary exit"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Foreman Kaz",
+        "Surface Airlock"
+      ],
+      [
+        "Foreman Kaz",
+        "The Rig Boss"
+      ],
+      [
+        "Miners",
+        "Ventilation Shaft"
+      ],
+      [
+        "Laser Cutter",
+        "Miners"
+      ],
+      [
+        "Miners",
+        "Rescue Shuttle"
+      ],
+      [
+        "Rock Face",
+        "Transport Shuttle"
+      ],
+      [
+        "The Deep Bore",
+        "The Processing Station"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Foreman Kaz",
+        "Surface Airlock"
+      ],
+      [
+        "Foreman Kaz",
+        "The Rig Boss"
+      ],
+      [
+        "Asteroid Belt Outpost",
+        "Miners"
+      ],
+      [
+        "Miners",
+        "Primary Exit"
+      ],
+      [
+        "Laser Cutter",
+        "Miners"
+      ],
+      [
+        "Miners",
+        "Rescue Shuttle"
+      ],
+      [
+        "Gravitite Ore",
+        "The Rig Boss"
+      ],
+      [
+        "Orbital Refinery",
+        "The Processing Station"
+      ],
+      [
+        "Surface Airlock",
+        "The Deep Bore"
+      ],
+      [
+        "The Deep Bore",
+        "The Processing Station"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Gravitite Ore",
+        "merged_alias": "The Exotic Mineral"
+      },
+      {
+        "kept_node": "Primary Exit",
+        "merged_alias": "Emergency Tunnel"
+      },
+      {
+        "kept_node": "Primary Exit",
+        "merged_alias": "Ventilation Shaft"
+      },
+      {
+        "kept_node": "The Deep Bore",
+        "merged_alias": "Shaft Nineteen"
+      },
+      {
+        "kept_node": "The Deep Bore Control Panel",
+        "merged_alias": "Shaft Nineteen Control Panel"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 4,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 23,
+      "nodes_after": 22,
+      "edges_before": 32,
+      "edges_after": 31,
+      "num_candidate_pairs": 33,
+      "num_candidate_pairs_structural": 7,
+      "num_candidate_pairs_embedding": 1,
+      "num_candidate_pairs_description": 28,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "The Deep Bore Control Panel",
+          "Shaft Nineteen Control Panel"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "The Deep Bore Control Panel",
+          "Shaft Nineteen Control Panel",
+          [
+            "embedding",
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 22,
+      "nodes_after": 19,
+      "edges_before": 31,
+      "edges_after": 28,
+      "num_candidate_pairs": 29,
+      "num_candidate_pairs_structural": 7,
+      "num_candidate_pairs_embedding": 0,
+      "num_candidate_pairs_description": 24,
+      "num_merges": 3,
+      "merged_pairs": [
+        [
+          "The Deep Bore",
+          "Shaft Nineteen"
+        ],
+        [
+          "Gravitite Ore",
+          "The Exotic Mineral"
+        ],
+        [
+          "Primary Exit",
+          "Ventilation Shaft"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "The Deep Bore",
+          "Shaft Nineteen",
+          [
+            "description"
+          ]
+        ],
+        [
+          "Gravitite Ore",
+          "The Exotic Mineral",
+          [
+            "description"
+          ]
+        ],
+        [
+          "Primary Exit",
+          "Ventilation Shaft",
+          [
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 19,
+      "nodes_after": 18,
+      "edges_before": 28,
+      "edges_after": 27,
+      "num_candidate_pairs": 23,
+      "num_candidate_pairs_structural": 10,
+      "num_candidate_pairs_embedding": 0,
+      "num_candidate_pairs_description": 17,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Primary Exit",
+          "Emergency Tunnel"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "Primary Exit",
+          "Emergency Tunnel",
+          [
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 4,
+      "nodes_before": 18,
+      "nodes_after": 18,
+      "edges_before": 27,
+      "edges_after": 27,
+      "num_candidate_pairs": 19,
+      "num_candidate_pairs_structural": 10,
+      "num_candidate_pairs_embedding": 1,
+      "num_candidate_pairs_description": 13,
+      "num_merges": 0,
+      "merged_pairs": [],
+      "merged_pairs_with_channel": []
+    }
+  ],
+  "channel_metrics": {
+    "tp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 2
+    },
+    "fp_by_channel": {
+      "structural": 0,
+      "embedding": 1,
+      "description": 3
+    },
+    "merges_with_channel": [
+      {
+        "kept_node": "The Deep Bore Control Panel",
+        "merged_alias": "Shaft Nineteen Control Panel",
+        "channels": [
+          "embedding",
+          "description"
+        ],
+        "is_true_positive": false
+      },
+      {
+        "kept_node": "The Deep Bore",
+        "merged_alias": "Shaft Nineteen",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "Gravitite Ore",
+        "merged_alias": "The Exotic Mineral",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "Primary Exit",
+        "merged_alias": "Ventilation Shaft",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": false
+      },
+      {
+        "kept_node": "Primary Exit",
+        "merged_alias": "Emergency Tunnel",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": false
+      }
+    ]
+  }
+}

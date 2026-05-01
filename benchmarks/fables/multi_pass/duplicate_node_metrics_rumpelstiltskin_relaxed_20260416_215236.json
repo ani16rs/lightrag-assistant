@@ -1,0 +1,85 @@
+{
+  "timestamp_utc": "2026-04-16T21:52:36.137928+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Rumpelstiltskin",
+  "metrics": {
+    "nodes_before": 9,
+    "nodes_after": 8,
+    "edges_before": 10,
+    "edges_after": 8,
+    "num_candidate_pairs_before": 2,
+    "num_candidate_pairs_after": 1,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 11.11
+  },
+  "er_metrics": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "missed_pairs": [],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Little Man",
+        "Rumpelstiltskin"
+      ],
+      [
+        "Baby",
+        "Castle"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Baby",
+        "Castle"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Little Man",
+        "merged_alias": "Rumpelstiltskin"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 9,
+      "nodes_after": 8,
+      "edges_before": 10,
+      "edges_after": 8,
+      "num_candidate_pairs": 2,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Little Man",
+          "Rumpelstiltskin"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 8,
+      "nodes_after": 8,
+      "edges_before": 8,
+      "edges_after": 8,
+      "num_candidate_pairs": 1,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

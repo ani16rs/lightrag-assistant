@@ -1,0 +1,121 @@
+{
+  "timestamp_utc": "2026-04-17T22:31:22.543380+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Marathon World Record",
+  "metrics": {
+    "nodes_before": 16,
+    "nodes_after": 14,
+    "edges_before": 19,
+    "edges_after": 14,
+    "num_candidate_pairs_before": 4,
+    "num_candidate_pairs_after": 1,
+    "num_merged_pairs": 2,
+    "compression_rate_percent": 12.5
+  },
+  "er_metrics": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6667,
+    "missed_pairs": [
+      [
+        "peak athletics",
+        "shoe sponsor"
+      ],
+      [
+        "premier race",
+        "silver city marathon"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Coach Dietrich",
+        "The Head Trainer"
+      ],
+      [
+        "Finish Line",
+        "Starting Line"
+      ],
+      [
+        "Medal Ceremony",
+        "Trackside"
+      ],
+      [
+        "Finish Line",
+        "The Head Trainer"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Coach Dietrich",
+        "Finish Line"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Amina Bekele",
+        "merged_alias": "The Record Breaker"
+      },
+      {
+        "kept_node": "Coach Dietrich",
+        "merged_alias": "The Head Trainer"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 3,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 16,
+      "nodes_after": 15,
+      "edges_before": 19,
+      "edges_after": 17,
+      "num_candidate_pairs": 4,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Coach Dietrich",
+          "The Head Trainer"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 15,
+      "nodes_after": 14,
+      "edges_before": 17,
+      "edges_after": 14,
+      "num_candidate_pairs": 4,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Amina Bekele",
+          "The Record Breaker"
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 14,
+      "nodes_after": 14,
+      "edges_before": 14,
+      "edges_after": 14,
+      "num_candidate_pairs": 1,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

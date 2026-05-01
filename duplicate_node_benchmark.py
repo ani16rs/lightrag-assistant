@@ -34,6 +34,7 @@ import argparse
 import asyncio
 import json
 import os
+import re
 import shutil
 from datetime import datetime, timezone
 from typing import Any
@@ -56,9 +57,24 @@ from utils import _require_openai_api_key
 REPORT_FILENAME = "duplicate_node_metrics.json"
 
 
+def _norm_entity_name(s: str) -> str:
+    """Lowercase + strip leading articles (the/a/an).
+
+    Used by both the predicted and expected sides of ER scoring so that a
+    merge such as 'Neon Arena' <-> 'The Esports Venue' matches the expected
+    pair ('neon arena', 'the esports venue').
+    """
+    s = s.strip().lower()
+    return re.sub(r"^(the|a|an)\s+", "", s)
+
+
 def _normalize_pair(a: str, b: str) -> frozenset[str]:
-    """Canonical form for comparing merge pairs case-insensitively."""
-    return frozenset({a.strip().lower(), b.strip().lower()})
+    """Canonical form for comparing merge pairs case-insensitively.
+
+    Strips leading articles (the/a/an) so that e.g. 'Blood Oath Pact' and
+    'The Blood Oath Pact' are treated as the same entity.
+    """
+    return frozenset({_norm_entity_name(a), _norm_entity_name(b)})
 
 
 def _compute_er_metrics(
@@ -74,8 +90,13 @@ def _compute_er_metrics(
         _normalize_pair(m["kept_node"], m["merged_alias"])
         for m in merged_aliases
     }
+    # Normalize the expected pairs through the SAME pipeline as the predicted
+    # ones, otherwise an alias such as "The Esports Venue" merged into
+    # "Neon Arena" is reported as a FP because the predicted side becomes
+    # {"esports venue", "neon arena"} while the expected side stays
+    # {"the esports venue", "neon arena"}.
     expected_norm = {
-        frozenset({s.lower() for s in pair})
+        frozenset({_norm_entity_name(s) for s in pair})
         for pair in expected_pairs
     }
 
@@ -221,7 +242,36 @@ def _build_report(
         report["total_passes_run"] = optimization_result["total_passes_run"]
         report["converged"] = optimization_result["converged"]
         per_pass_serializable = []
+        # Aggregate per-channel TP/FP across all passes for thesis reporting
+        channel_tp: dict[str, int] = {"structural": 0, "embedding": 0, "description": 0}
+        channel_fp: dict[str, int] = {"structural": 0, "embedding": 0, "description": 0}
+        all_merges_with_channel: list[dict[str, Any]] = []
         for pp in optimization_result["per_pass"]:
+            mwc = pp.get("merged_pairs_with_channel", []) or []
+            mwc_serializable = [
+                [k, r, list(c)] for (k, r, c) in (
+                    (item if isinstance(item, tuple) else (item[0], item[1], item[2]))
+                    for item in mwc
+                )
+            ]
+            for k, r, channels in mwc_serializable:
+                pair_norm = _normalize_pair(k, r)
+                is_tp = pair_norm in {
+                    frozenset({_norm_entity_name(s) for s in pair})
+                    for pair in expected_pairs
+                }
+                bucket = channel_tp if is_tp else channel_fp
+                # Attribute to every channel that surfaced this pair.  A merge
+                # found by multiple channels counts toward each channel's TP/FP.
+                for ch in channels:
+                    if ch in bucket:
+                        bucket[ch] += 1
+                all_merges_with_channel.append({
+                    "kept_node": k,
+                    "merged_alias": r,
+                    "channels": list(channels),
+                    "is_true_positive": is_tp,
+                })
             per_pass_serializable.append({
                 "pass": pp["pass"],
                 "nodes_before": pp["nodes_before"],
@@ -229,12 +279,27 @@ def _build_report(
                 "edges_before": pp["edges_before"],
                 "edges_after": pp["edges_after"],
                 "num_candidate_pairs": pp["num_candidate_pairs"],
+                "num_candidate_pairs_structural": pp.get(
+                    "num_candidate_pairs_structural", 0
+                ),
+                "num_candidate_pairs_embedding": pp.get(
+                    "num_candidate_pairs_embedding", 0
+                ),
+                "num_candidate_pairs_description": pp.get(
+                    "num_candidate_pairs_description", 0
+                ),
                 "num_merges": pp["num_merges"],
                 "merged_pairs": [
                     list(pair) for pair in pp["merged_pairs"]
                 ],
+                "merged_pairs_with_channel": mwc_serializable,
             })
         report["per_pass"] = per_pass_serializable
+        report["channel_metrics"] = {
+            "tp_by_channel": channel_tp,
+            "fp_by_channel": channel_fp,
+            "merges_with_channel": all_merges_with_channel,
+        }
     return report
 
 

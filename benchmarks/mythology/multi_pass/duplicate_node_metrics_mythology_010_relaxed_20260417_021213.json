@@ -1,0 +1,239 @@
+{
+  "timestamp_utc": "2026-04-17T02:12:13.591635+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Izanagi in Yomi",
+  "metrics": {
+    "nodes_before": 31,
+    "nodes_after": 26,
+    "edges_before": 32,
+    "edges_after": 26,
+    "num_candidate_pairs_before": 9,
+    "num_candidate_pairs_after": 11,
+    "num_merged_pairs": 4,
+    "compression_rate_percent": 16.13
+  },
+  "er_metrics": {
+    "tp": 1,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.25,
+    "recall": 0.25,
+    "f1": 0.25,
+    "missed_pairs": [
+      [
+        "barrier stone",
+        "boulder seal"
+      ],
+      [
+        "land of the dead",
+        "yomi"
+      ],
+      [
+        "creator god",
+        "izanagi"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "dark palace",
+        "shrine on heavenly bridge"
+      ],
+      [
+        "dark palace",
+        "dark palace of yomi"
+      ],
+      [
+        "islands of japan"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Final Words",
+        "Thunder Spirits"
+      ],
+      [
+        "Burns",
+        "Thunder Spirits"
+      ],
+      [
+        "Islands of Japan",
+        "Thunder Spirits"
+      ],
+      [
+        "Dark Palace",
+        "Thunder Spirits"
+      ],
+      [
+        "Barrier Stone",
+        "Thunder Spirits"
+      ],
+      [
+        "The Creator God",
+        "The Fallen Goddess"
+      ],
+      [
+        "Dark Palace",
+        "Islands of Japan"
+      ],
+      [
+        "Barrier Stone",
+        "Islands of Japan"
+      ],
+      [
+        "Barrier Stone",
+        "Dark Palace"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Izanami",
+        "The Creator God"
+      ],
+      [
+        "Islands Of Japan",
+        "Thunder Spirits"
+      ],
+      [
+        "Final Words",
+        "Islands Of Japan"
+      ],
+      [
+        "Dark Palace",
+        "Islands Of Japan"
+      ],
+      [
+        "Barrier Stone",
+        "Islands Of Japan"
+      ],
+      [
+        "Final Words",
+        "Thunder Spirits"
+      ],
+      [
+        "Dark Palace",
+        "Thunder Spirits"
+      ],
+      [
+        "Barrier Stone",
+        "Thunder Spirits"
+      ],
+      [
+        "Dark Palace",
+        "Final Words"
+      ],
+      [
+        "Barrier Stone",
+        "Final Words"
+      ],
+      [
+        "Barrier Stone",
+        "Dark Palace"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Dark Palace",
+        "merged_alias": "Dark Palace Of Yomi"
+      },
+      {
+        "kept_node": "Dark Palace",
+        "merged_alias": "Shrine On Heavenly Bridge"
+      },
+      {
+        "kept_node": "Islands Of Japan",
+        "merged_alias": "Islands of Japan"
+      },
+      {
+        "kept_node": "Izanami",
+        "merged_alias": "The Fallen Goddess"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 5,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 31,
+      "nodes_after": 29,
+      "edges_before": 32,
+      "edges_after": 31,
+      "num_candidate_pairs": 12,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Islands Of Japan",
+          "Islands of Japan"
+        ],
+        [
+          "Shrine On Heavenly Bridge",
+          "Shrine on Heavenly Bridge"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 29,
+      "nodes_after": 28,
+      "edges_before": 31,
+      "edges_after": 28,
+      "num_candidate_pairs": 13,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Izanami",
+          "The Fallen Goddess"
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 28,
+      "nodes_after": 27,
+      "edges_before": 28,
+      "edges_after": 28,
+      "num_candidate_pairs": 14,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Dark Palace",
+          "Dark Palace Of Yomi"
+        ]
+      ]
+    },
+    {
+      "pass": 4,
+      "nodes_before": 27,
+      "nodes_after": 26,
+      "edges_before": 28,
+      "edges_after": 26,
+      "num_candidate_pairs": 14,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Dark Palace",
+          "Shrine On Heavenly Bridge"
+        ]
+      ]
+    },
+    {
+      "pass": 5,
+      "nodes_before": 26,
+      "nodes_after": 26,
+      "edges_before": 26,
+      "edges_after": 26,
+      "num_candidate_pairs": 12,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

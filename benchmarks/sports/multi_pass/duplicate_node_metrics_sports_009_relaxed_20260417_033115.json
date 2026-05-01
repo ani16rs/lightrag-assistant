@@ -1,0 +1,114 @@
+{
+  "timestamp_utc": "2026-04-17T03:31:15.626895+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Cricket Test Match Comeback",
+  "metrics": {
+    "nodes_before": 17,
+    "nodes_after": 16,
+    "edges_before": 21,
+    "edges_after": 20,
+    "num_candidate_pairs_before": 2,
+    "num_candidate_pairs_after": 2,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 5.88
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "emerald lions",
+        "touring side"
+      ],
+      [
+        "captain okonkwo",
+        "home skipper"
+      ],
+      [
+        "all-rounder",
+        "rohan kapoor"
+      ],
+      [
+        "dustbowl grounds",
+        "test venue"
+      ],
+      [
+        "decisive bowling figures",
+        "match-winning spell"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "decisive bowling figures"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Century",
+        "The Decisive Bowling Figures"
+      ],
+      [
+        "The All-Rounder",
+        "The Touring Side"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Century",
+        "Decisive Bowling Figures"
+      ],
+      [
+        "The All-Rounder",
+        "The Touring Side"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Decisive Bowling Figures",
+        "merged_alias": "The Decisive Bowling Figures"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 17,
+      "nodes_after": 16,
+      "edges_before": 21,
+      "edges_after": 20,
+      "num_candidate_pairs": 3,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Decisive Bowling Figures",
+          "The Decisive Bowling Figures"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 16,
+      "nodes_after": 16,
+      "edges_before": 20,
+      "edges_after": 20,
+      "num_candidate_pairs": 2,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

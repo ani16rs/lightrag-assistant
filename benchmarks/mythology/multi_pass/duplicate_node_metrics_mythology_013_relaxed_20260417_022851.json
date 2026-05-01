@@ -1,0 +1,158 @@
+{
+  "timestamp_utc": "2026-04-17T02:28:51.123233+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Quetzalcoatl's Departure",
+  "metrics": {
+    "nodes_before": 21,
+    "nodes_after": 18,
+    "edges_before": 28,
+    "edges_after": 19,
+    "num_candidate_pairs_before": 13,
+    "num_candidate_pairs_after": 1,
+    "num_merged_pairs": 3,
+    "compression_rate_percent": 14.29
+  },
+  "er_metrics": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.6667,
+    "recall": 0.5,
+    "f1": 0.5714,
+    "missed_pairs": [
+      [
+        "departure vessel",
+        "raft of serpents"
+      ],
+      [
+        "great city",
+        "tollan"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "great city"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Quetzalcoatl",
+        "The Feathered Serpent"
+      ],
+      [
+        "Market Square",
+        "Pyramid Temple"
+      ],
+      [
+        "Pulque",
+        "Pyramid Temple"
+      ],
+      [
+        "Tezcatlipoca",
+        "The Smoking Mirror"
+      ],
+      [
+        "Pulque",
+        "Sacred Vow"
+      ],
+      [
+        "City Gate",
+        "Pulque"
+      ],
+      [
+        "Desert",
+        "Pulque"
+      ],
+      [
+        "Eastern Shore",
+        "Pulque"
+      ],
+      [
+        "City Gate",
+        "Sacred Vow"
+      ],
+      [
+        "Desert",
+        "Sacred Vow"
+      ],
+      [
+        "Eastern Shore",
+        "Sacred Vow"
+      ],
+      [
+        "City Gate",
+        "Desert"
+      ],
+      [
+        "City Gate",
+        "Eastern Shore"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Pulque",
+        "Pyramid Temple"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Great City",
+        "merged_alias": "The Great City"
+      },
+      {
+        "kept_node": "Quetzalcoatl",
+        "merged_alias": "The Feathered Serpent"
+      },
+      {
+        "kept_node": "Tezcatlipoca",
+        "merged_alias": "The Smoking Mirror"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 21,
+      "nodes_after": 18,
+      "edges_before": 28,
+      "edges_after": 19,
+      "num_candidate_pairs": 14,
+      "num_merges": 3,
+      "merged_pairs": [
+        [
+          "Quetzalcoatl",
+          "The Feathered Serpent"
+        ],
+        [
+          "Tezcatlipoca",
+          "The Smoking Mirror"
+        ],
+        [
+          "Great City",
+          "The Great City"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 18,
+      "nodes_after": 18,
+      "edges_before": 19,
+      "edges_after": 19,
+      "num_candidate_pairs": 2,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

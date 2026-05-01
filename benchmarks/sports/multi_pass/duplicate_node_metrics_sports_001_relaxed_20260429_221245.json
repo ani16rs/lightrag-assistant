@@ -1,0 +1,139 @@
+{
+  "timestamp_utc": "2026-04-29T22:12:45.855895+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Championship Boxing Match",
+  "metrics": {
+    "nodes_before": 17,
+    "nodes_after": 17,
+    "edges_before": 22,
+    "edges_after": 22,
+    "num_candidate_pairs_before": 6,
+    "num_candidate_pairs_after": 6,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "sanctioning body",
+        "world boxing federation"
+      ],
+      [
+        "finishing strike",
+        "knockout blow"
+      ],
+      [
+        "challenger",
+        "diego vargas"
+      ],
+      [
+        "fight venue",
+        "thunderdome arena"
+      ],
+      [
+        "marcus stone",
+        "reigning champion"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Marcus Stone",
+        "World Boxing Federation"
+      ],
+      [
+        "Referee",
+        "Thunderdome Arena"
+      ],
+      [
+        "Marcus Stone vs Diego Vargas Bout",
+        "Referee"
+      ],
+      [
+        "Referee",
+        "Sanctioning Body"
+      ],
+      [
+        "Knockout Blow",
+        "Marcus Stone vs Diego Vargas Bout"
+      ],
+      [
+        "Challenger",
+        "Finishing Strike"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Marcus Stone",
+        "World Boxing Federation"
+      ],
+      [
+        "Referee",
+        "Thunderdome Arena"
+      ],
+      [
+        "Marcus Stone vs Diego Vargas Bout",
+        "Referee"
+      ],
+      [
+        "Referee",
+        "Sanctioning Body"
+      ],
+      [
+        "Knockout Blow",
+        "Marcus Stone vs Diego Vargas Bout"
+      ],
+      [
+        "Challenger",
+        "Finishing Strike"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 17,
+      "nodes_after": 17,
+      "edges_before": 22,
+      "edges_after": 22,
+      "num_candidate_pairs": 7,
+      "num_candidate_pairs_structural": 6,
+      "num_candidate_pairs_embedding": 0,
+      "num_candidate_pairs_description": 2,
+      "num_merges": 0,
+      "merged_pairs": [],
+      "merged_pairs_with_channel": []
+    }
+  ],
+  "channel_metrics": {
+    "tp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 0
+    },
+    "fp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 0
+    },
+    "merges_with_channel": []
+  }
+}

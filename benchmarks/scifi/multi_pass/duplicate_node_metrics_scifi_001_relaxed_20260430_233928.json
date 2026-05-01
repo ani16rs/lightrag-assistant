@@ -1,0 +1,193 @@
+{
+  "timestamp_utc": "2026-04-30T23:39:28.880703+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Colony Ship Mutiny",
+  "metrics": {
+    "nodes_before": 23,
+    "nodes_after": 21,
+    "edges_before": 31,
+    "edges_after": 28,
+    "num_candidate_pairs_before": 7,
+    "num_candidate_pairs_after": 5,
+    "num_merged_pairs": 2,
+    "compression_rate_percent": 8.7
+  },
+  "er_metrics": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6667,
+    "missed_pairs": [
+      [
+        "cryo level",
+        "stasis deck"
+      ],
+      [
+        "captain voss",
+        "ship commander"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Chief Scientist",
+        "Dr. Okafor"
+      ],
+      [
+        "Spare Parts",
+        "Stasis Deck"
+      ],
+      [
+        "Bridge",
+        "Colony Vessel"
+      ],
+      [
+        "Crew",
+        "Life Support"
+      ],
+      [
+        "Airlock Controls",
+        "Life Support"
+      ],
+      [
+        "Airlock Controls",
+        "Crew"
+      ],
+      [
+        "Cryo Level",
+        "Ship Commander"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Bridge",
+        "Genesis Ark"
+      ],
+      [
+        "Spare Parts",
+        "Stasis Deck"
+      ],
+      [
+        "Ship Commander",
+        "Stasis Deck"
+      ],
+      [
+        "Cryo Level",
+        "Stasis Deck"
+      ],
+      [
+        "Cryo Level",
+        "Ship Commander"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Dr. Okafor",
+        "merged_alias": "Chief Scientist"
+      },
+      {
+        "kept_node": "Genesis Ark",
+        "merged_alias": "Colony Vessel"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 23,
+      "nodes_after": 21,
+      "edges_before": 31,
+      "edges_after": 28,
+      "num_candidate_pairs": 28,
+      "num_candidate_pairs_structural": 7,
+      "num_candidate_pairs_embedding": 0,
+      "num_candidate_pairs_description": 22,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Dr. Okafor",
+          "Chief Scientist"
+        ],
+        [
+          "Genesis Ark",
+          "Colony Vessel"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "Dr. Okafor",
+          "Chief Scientist",
+          [
+            "structural",
+            "description"
+          ]
+        ],
+        [
+          "Genesis Ark",
+          "Colony Vessel",
+          [
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 21,
+      "nodes_after": 21,
+      "edges_before": 28,
+      "edges_after": 28,
+      "num_candidate_pairs": 22,
+      "num_candidate_pairs_structural": 5,
+      "num_candidate_pairs_embedding": 0,
+      "num_candidate_pairs_description": 19,
+      "num_merges": 0,
+      "merged_pairs": [],
+      "merged_pairs_with_channel": []
+    }
+  ],
+  "channel_metrics": {
+    "tp_by_channel": {
+      "structural": 1,
+      "embedding": 0,
+      "description": 2
+    },
+    "fp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 0
+    },
+    "merges_with_channel": [
+      {
+        "kept_node": "Dr. Okafor",
+        "merged_alias": "Chief Scientist",
+        "channels": [
+          "structural",
+          "description"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "Genesis Ark",
+        "merged_alias": "Colony Vessel",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "timestamp_utc": "2026-04-17T02:21:40.415714+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Odysseus and the Cyclops",
+  "metrics": {
+    "nodes_before": 25,
+    "nodes_after": 25,
+    "edges_before": 37,
+    "edges_after": 37,
+    "num_candidate_pairs_before": 4,
+    "num_candidate_pairs_after": 4,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "blinding weapon",
+        "wooden stake"
+      ],
+      [
+        "one-eyed giant",
+        "polyphemus"
+      ],
+      [
+        "ship of ithaca",
+        "vessel"
+      ],
+      [
+        "cunning king",
+        "odysseus"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Crew",
+        "Wine"
+      ],
+      [
+        "Cave Of Polyphemus",
+        "Wine"
+      ],
+      [
+        "Belly Of Sheep",
+        "Cave Of Polyphemus"
+      ],
+      [
+        "Cave of The One-Eyed Giant",
+        "Wine"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Crew",
+        "Wine"
+      ],
+      [
+        "Cave Of Polyphemus",
+        "Wine"
+      ],
+      [
+        "Belly Of Sheep",
+        "Cave Of Polyphemus"
+      ],
+      [
+        "Cave of The One-Eyed Giant",
+        "Wine"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 25,
+      "nodes_after": 25,
+      "edges_before": 37,
+      "edges_after": 37,
+      "num_candidate_pairs": 6,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

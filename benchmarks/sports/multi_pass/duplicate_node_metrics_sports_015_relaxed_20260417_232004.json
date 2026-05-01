@@ -1,0 +1,115 @@
+{
+  "timestamp_utc": "2026-04-17T23:20:04.399584+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Esports Championship Final",
+  "metrics": {
+    "nodes_before": 19,
+    "nodes_after": 18,
+    "edges_before": 21,
+    "edges_after": 20,
+    "num_candidate_pairs_before": 2,
+    "num_candidate_pairs_after": 2,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 5.26
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "clutch play",
+        "game-winning move"
+      ],
+      [
+        "byte league",
+        "tournament organiser"
+      ],
+      [
+        "esports organisation",
+        "phantom squad"
+      ],
+      [
+        "esports venue",
+        "neon arena"
+      ],
+      [
+        "pro gamer",
+        "zerox"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "byte league championship",
+        "byte league grand final"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Casters",
+        "Rival Team"
+      ],
+      [
+        "Byte League Championship",
+        "Rival Team"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Byte League Grand Final",
+        "Rival Team"
+      ],
+      [
+        "Casters",
+        "Rival Team"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Byte League Grand Final",
+        "merged_alias": "Byte League Championship"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 19,
+      "nodes_after": 18,
+      "edges_before": 21,
+      "edges_after": 20,
+      "num_candidate_pairs": 3,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Byte League Grand Final",
+          "Byte League Championship"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 18,
+      "nodes_after": 18,
+      "edges_before": 20,
+      "edges_after": 20,
+      "num_candidate_pairs": 2,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "timestamp_utc": "2026-04-17T20:03:55.995870+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Labyrinth of Crete",
+  "metrics": {
+    "nodes_before": 22,
+    "nodes_after": 21,
+    "edges_before": 31,
+    "edges_after": 29,
+    "num_candidate_pairs_before": 8,
+    "num_candidate_pairs_after": 7,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 4.55
+  },
+  "er_metrics": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "missed_pairs": [
+      [
+        "bull monster",
+        "minotaur"
+      ],
+      [
+        "athenian prince",
+        "theseus"
+      ],
+      [
+        "labyrinth",
+        "underground maze"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Ariadne",
+        "Labyrinth"
+      ],
+      [
+        "Ariadne",
+        "Cretan Princess"
+      ],
+      [
+        "Athens",
+        "Ship"
+      ],
+      [
+        "Palace at Knossos",
+        "Thread"
+      ],
+      [
+        "Centre of Labyrinth",
+        "Labyrinth"
+      ],
+      [
+        "Cretan Princess",
+        "The Underground Maze"
+      ],
+      [
+        "Bull Monster",
+        "Gate of The Underground Maze"
+      ],
+      [
+        "Centre of The Underground Maze",
+        "The Underground Maze"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Ariadne",
+        "Athens"
+      ],
+      [
+        "Ariadne",
+        "Labyrinth"
+      ],
+      [
+        "Ariadne",
+        "Ship"
+      ],
+      [
+        "Athens",
+        "Ship"
+      ],
+      [
+        "Centre of Labyrinth",
+        "Labyrinth"
+      ],
+      [
+        "Bull Monster",
+        "Gate of The Underground Maze"
+      ],
+      [
+        "Centre of The Underground Maze",
+        "The Underground Maze"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Ariadne",
+        "merged_alias": "Cretan Princess"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 22,
+      "nodes_after": 21,
+      "edges_before": 31,
+      "edges_after": 29,
+      "num_candidate_pairs": 12,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Ariadne",
+          "Cretan Princess"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 21,
+      "nodes_after": 21,
+      "edges_before": 29,
+      "edges_after": 29,
+      "num_candidate_pairs": 11,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

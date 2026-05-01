@@ -1,0 +1,134 @@
+{
+  "timestamp_utc": "2026-04-17T20:35:15.923266+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Twelve Labours Begin",
+  "metrics": {
+    "nodes_before": 27,
+    "nodes_after": 26,
+    "edges_before": 35,
+    "edges_after": 33,
+    "num_candidate_pairs_before": 6,
+    "num_candidate_pairs_after": 6,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 3.7
+  },
+  "er_metrics": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "missed_pairs": [
+      [
+        "invulnerable beast",
+        "nemean lion"
+      ],
+      [
+        "impenetrable hide",
+        "lion pelt"
+      ],
+      [
+        "heracles",
+        "strongman"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "King Eurystheus",
+        "The Taskmaster"
+      ],
+      [
+        "Mycenae",
+        "Throne Room"
+      ],
+      [
+        "Mycenae",
+        "Nemea"
+      ],
+      [
+        "Bronze Jar",
+        "First Labour"
+      ],
+      [
+        "Arrows",
+        "Valley of Nemea"
+      ],
+      [
+        "Arrows",
+        "Cave"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Mycenae",
+        "Throne Room"
+      ],
+      [
+        "Mycenae",
+        "Nemea"
+      ],
+      [
+        "Mycenae",
+        "The Taskmaster"
+      ],
+      [
+        "Nemea",
+        "The Taskmaster"
+      ],
+      [
+        "Arrows",
+        "Valley of Nemea"
+      ],
+      [
+        "Arrows",
+        "Cave"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "The Taskmaster",
+        "merged_alias": "King Eurystheus"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 27,
+      "nodes_after": 26,
+      "edges_before": 35,
+      "edges_after": 33,
+      "num_candidate_pairs": 6,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "The Taskmaster",
+          "King Eurystheus"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 26,
+      "nodes_after": 26,
+      "edges_before": 33,
+      "edges_after": 33,
+      "num_candidate_pairs": 6,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

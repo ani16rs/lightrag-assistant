@@ -1,0 +1,139 @@
+{
+  "timestamp_utc": "2026-04-17T22:58:38.845473+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Golf Major Playoff",
+  "metrics": {
+    "nodes_before": 18,
+    "nodes_after": 17,
+    "edges_before": 27,
+    "edges_after": 25,
+    "num_candidate_pairs_before": 6,
+    "num_candidate_pairs_after": 5,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 5.56
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "theo langford",
+        "veteran"
+      ],
+      [
+        "championship course",
+        "pine hollow club"
+      ],
+      [
+        "emerald jacket",
+        "winner's prize"
+      ],
+      [
+        "iron rescue shot",
+        "signature club shot"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "playoff hole",
+        "signature club shot"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Final Round",
+        "Rival Player"
+      ],
+      [
+        "Rival Player",
+        "The Championship Course"
+      ],
+      [
+        "Bunker",
+        "Gallery"
+      ],
+      [
+        "Emerald Jacket",
+        "The Winner's Prize"
+      ],
+      [
+        "Clubhouse Steps",
+        "Committee"
+      ],
+      [
+        "Playoff Hole",
+        "The Signature Club Shot"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Final Round",
+        "Rival Player"
+      ],
+      [
+        "Rival Player",
+        "The Championship Course"
+      ],
+      [
+        "Bunker",
+        "Gallery"
+      ],
+      [
+        "Emerald Jacket",
+        "The Winner's Prize"
+      ],
+      [
+        "Clubhouse Steps",
+        "Committee"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Playoff Hole",
+        "merged_alias": "The Signature Club Shot"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 18,
+      "nodes_after": 17,
+      "edges_before": 27,
+      "edges_after": 25,
+      "num_candidate_pairs": 6,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Playoff Hole",
+          "The Signature Club Shot"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 17,
+      "nodes_after": 17,
+      "edges_before": 25,
+      "edges_after": 25,
+      "num_candidate_pairs": 5,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

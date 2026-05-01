@@ -1,0 +1,167 @@
+{
+  "timestamp_utc": "2026-04-17T01:24:58.811582+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Binding of Fenrir",
+  "metrics": {
+    "nodes_before": 25,
+    "nodes_after": 20,
+    "edges_before": 27,
+    "edges_after": 19,
+    "num_candidate_pairs_before": 6,
+    "num_candidate_pairs_after": 1,
+    "num_merged_pairs": 5,
+    "compression_rate_percent": 20.0
+  },
+  "er_metrics": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.6,
+    "recall": 0.75,
+    "f1": 0.6667,
+    "missed_pairs": [
+      [
+        "brave god",
+        "tyr"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "hall of asgard"
+      ],
+      [
+        "forge of asgard"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Fenrir",
+        "Tyr"
+      ],
+      [
+        "Fenrir",
+        "The Great Wolf"
+      ],
+      [
+        "Asgard",
+        "Hand"
+      ],
+      [
+        "Asgard",
+        "Gods"
+      ],
+      [
+        "Hand",
+        "Lyngvi"
+      ],
+      [
+        "Gods",
+        "Hand"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Hand",
+        "Lyngvi"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Fenrir",
+        "merged_alias": "The Great Wolf"
+      },
+      {
+        "kept_node": "Forge Of Asgard",
+        "merged_alias": "Forge of Asgard"
+      },
+      {
+        "kept_node": "Gleipnir",
+        "merged_alias": "The Magic Fetter"
+      },
+      {
+        "kept_node": "Hall Of Asgard",
+        "merged_alias": "Hall of Asgard"
+      },
+      {
+        "kept_node": "Lyngvi",
+        "merged_alias": "The Island Prison"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 4,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 25,
+      "nodes_after": 22,
+      "edges_before": 27,
+      "edges_after": 23,
+      "num_candidate_pairs": 10,
+      "num_merges": 3,
+      "merged_pairs": [
+        [
+          "Fenrir",
+          "The Great Wolf"
+        ],
+        [
+          "Forge Of Asgard",
+          "Forge of Asgard"
+        ],
+        [
+          "Hall Of Asgard",
+          "Hall of Asgard"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 22,
+      "nodes_after": 21,
+      "edges_before": 23,
+      "edges_after": 21,
+      "num_candidate_pairs": 3,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Gleipnir",
+          "The Magic Fetter"
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 21,
+      "nodes_after": 20,
+      "edges_before": 21,
+      "edges_after": 19,
+      "num_candidate_pairs": 4,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Lyngvi",
+          "The Island Prison"
+        ]
+      ]
+    },
+    {
+      "pass": 4,
+      "nodes_before": 20,
+      "nodes_after": 20,
+      "edges_before": 19,
+      "edges_after": 19,
+      "num_candidate_pairs": 2,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

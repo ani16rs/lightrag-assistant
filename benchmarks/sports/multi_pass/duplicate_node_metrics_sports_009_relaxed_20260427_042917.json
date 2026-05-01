@@ -1,0 +1,143 @@
+{
+  "timestamp_utc": "2026-04-27T04:29:17.517121+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Cricket Test Match Comeback",
+  "metrics": {
+    "nodes_before": 16,
+    "nodes_after": 14,
+    "edges_before": 23,
+    "edges_after": 18,
+    "num_candidate_pairs_before": 7,
+    "num_candidate_pairs_after": 3,
+    "num_merged_pairs": 2,
+    "compression_rate_percent": 12.5
+  },
+  "er_metrics": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 4,
+    "precision": 0.5,
+    "recall": 0.2,
+    "f1": 0.2857,
+    "missed_pairs": [
+      [
+        "emerald lions",
+        "touring side"
+      ],
+      [
+        "all-rounder",
+        "rohan kapoor"
+      ],
+      [
+        "dustbowl grounds",
+        "test venue"
+      ],
+      [
+        "decisive bowling figures",
+        "match-winning spell"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "all-rounder",
+        "target"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Dustbowl Grounds",
+        "The Test Venue"
+      ],
+      [
+        "Captain Okonkwo",
+        "The Home Skipper"
+      ],
+      [
+        "First Innings",
+        "Toss"
+      ],
+      [
+        "First Innings",
+        "Target"
+      ],
+      [
+        "Scoreboard",
+        "The All-Rounder"
+      ],
+      [
+        "Target",
+        "The All-Rounder"
+      ],
+      [
+        "The Decisive Bowling Figures",
+        "The Touring Side"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Dustbowl Grounds",
+        "The Test Venue"
+      ],
+      [
+        "Scoreboard",
+        "Toss"
+      ],
+      [
+        "The Decisive Bowling Figures",
+        "The Touring Side"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Captain Okonkwo",
+        "merged_alias": "The Home Skipper"
+      },
+      {
+        "kept_node": "Target",
+        "merged_alias": "The All-Rounder"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 16,
+      "nodes_after": 14,
+      "edges_before": 23,
+      "edges_after": 18,
+      "num_candidate_pairs": 7,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Captain Okonkwo",
+          "The Home Skipper"
+        ],
+        [
+          "Target",
+          "The All-Rounder"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 14,
+      "nodes_after": 14,
+      "edges_before": 18,
+      "edges_after": 18,
+      "num_candidate_pairs": 3,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

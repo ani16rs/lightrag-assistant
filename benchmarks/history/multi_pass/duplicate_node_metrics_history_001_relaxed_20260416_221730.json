@@ -1,0 +1,174 @@
+{
+  "timestamp_utc": "2026-04-16T22:17:30.200178+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Silk Road Embassy",
+  "metrics": {
+    "nodes_before": 26,
+    "nodes_after": 22,
+    "edges_before": 30,
+    "edges_after": 21,
+    "num_candidate_pairs_before": 11,
+    "num_candidate_pairs_after": 1,
+    "num_merged_pairs": 4,
+    "compression_rate_percent": 15.38
+  },
+  "er_metrics": {
+    "tp": 2,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "missed_pairs": [
+      [
+        "jade seal document",
+        "treaty scroll"
+      ],
+      [
+        "ambassador li wei",
+        "imperial envoy"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "imperial envoy",
+        "li wei"
+      ],
+      [
+        "council chamber",
+        "council chamber of palace"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Li Wei",
+        "The Imperial Envoy"
+      ],
+      [
+        "Chang'an",
+        "Oasis Camp"
+      ],
+      [
+        "Chang'an",
+        "Trade Terms"
+      ],
+      [
+        "Caravan of the Eastern Court",
+        "The Diplomatic Convoy"
+      ],
+      [
+        "Desert Road",
+        "Silk"
+      ],
+      [
+        "Desert Road",
+        "Spices"
+      ],
+      [
+        "Desert Road",
+        "Merchants"
+      ],
+      [
+        "Silk",
+        "Spices"
+      ],
+      [
+        "Merchants",
+        "Silk"
+      ],
+      [
+        "Merchants",
+        "Spices"
+      ],
+      [
+        "Oasis Camp",
+        "Trade Terms"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Jade Seal Document",
+        "The Treaty Scroll"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Council Chamber",
+        "merged_alias": "Council Chamber of Palace"
+      },
+      {
+        "kept_node": "Li Wei",
+        "merged_alias": "The Imperial Envoy"
+      },
+      {
+        "kept_node": "Samarkand",
+        "merged_alias": "The Crossroads City"
+      },
+      {
+        "kept_node": "The Diplomatic Convoy",
+        "merged_alias": "Caravan of the Eastern Court"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 3,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 26,
+      "nodes_after": 23,
+      "edges_before": 30,
+      "edges_after": 23,
+      "num_candidate_pairs": 14,
+      "num_merges": 3,
+      "merged_pairs": [
+        [
+          "Li Wei",
+          "The Imperial Envoy"
+        ],
+        [
+          "The Diplomatic Convoy",
+          "Caravan of the Eastern Court"
+        ],
+        [
+          "Council Chamber",
+          "Council Chamber of Palace"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 23,
+      "nodes_after": 22,
+      "edges_before": 23,
+      "edges_after": 21,
+      "num_candidate_pairs": 3,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Samarkand",
+          "The Crossroads City"
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 22,
+      "nodes_after": 22,
+      "edges_before": 21,
+      "edges_after": 21,
+      "num_candidate_pairs": 2,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

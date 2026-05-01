@@ -1,0 +1,105 @@
+{
+  "timestamp_utc": "2026-04-27T01:04:48.416833+00:00",
+  "mode": "natural",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Cycling Tour Controversy",
+  "metrics": {
+    "nodes_before": 15,
+    "nodes_after": 13,
+    "edges_before": 13,
+    "edges_after": 11,
+    "num_candidate_pairs_before": 0,
+    "num_candidate_pairs_after": 2,
+    "num_merged_pairs": 2,
+    "compression_rate_percent": 13.33
+  },
+  "er_metrics": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.5,
+    "recall": 0.25,
+    "f1": 0.3333,
+    "missed_pairs": [
+      [
+        "ethan cartwright",
+        "race leader"
+      ],
+      [
+        "dominant squad",
+        "viper cycling team"
+      ],
+      [
+        "leader bib",
+        "yellow jersey"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "race commissaire"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [],
+    "candidate_pairs_after": [
+      [
+        "Race Commissaire",
+        "Rival Riders"
+      ],
+      [
+        "The Dominant Squad",
+        "Viper Cycling Team"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Mountain Stage",
+        "merged_alias": "Mont Sable Stage"
+      },
+      {
+        "kept_node": "Race Commissaire",
+        "merged_alias": "The Race Commissaire"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 15,
+      "nodes_after": 13,
+      "edges_before": 13,
+      "edges_after": 11,
+      "num_candidate_pairs": 3,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Mountain Stage",
+          "Mont Sable Stage"
+        ],
+        [
+          "Race Commissaire",
+          "The Race Commissaire"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 13,
+      "nodes_after": 13,
+      "edges_before": 11,
+      "edges_after": 11,
+      "num_candidate_pairs": 2,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

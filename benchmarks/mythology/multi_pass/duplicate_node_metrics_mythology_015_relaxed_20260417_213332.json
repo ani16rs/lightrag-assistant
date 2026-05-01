@@ -1,0 +1,137 @@
+{
+  "timestamp_utc": "2026-04-17T21:33:32.180501+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Maui Snares the Sun",
+  "metrics": {
+    "nodes_before": 19,
+    "nodes_after": 17,
+    "edges_before": 26,
+    "edges_after": 21,
+    "num_candidate_pairs_before": 6,
+    "num_candidate_pairs_after": 3,
+    "num_merged_pairs": 2,
+    "compression_rate_percent": 10.53
+  },
+  "er_metrics": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6667,
+    "missed_pairs": [
+      [
+        "sun spirit",
+        "te ra"
+      ],
+      [
+        "pit of dawn",
+        "sun's rising place"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Maui",
+        "The Demigod Trickster"
+      ],
+      [
+        "Brothers",
+        "Grandmother"
+      ],
+      [
+        "Brothers",
+        "Jawbone Club"
+      ],
+      [
+        "Jawbone Club",
+        "Village"
+      ],
+      [
+        "Grandmother",
+        "The Demigod Trickster"
+      ],
+      [
+        "Jawbone Club",
+        "The Enchanted Snare"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Brothers",
+        "Grandmother"
+      ],
+      [
+        "Flax Rope",
+        "Village"
+      ],
+      [
+        "Flax Rope",
+        "Jawbone Club"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Flax Rope",
+        "merged_alias": "The Enchanted Snare"
+      },
+      {
+        "kept_node": "Maui",
+        "merged_alias": "The Demigod Trickster"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 3,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 19,
+      "nodes_after": 18,
+      "edges_before": 26,
+      "edges_after": 23,
+      "num_candidate_pairs": 6,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Maui",
+          "The Demigod Trickster"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 18,
+      "nodes_after": 17,
+      "edges_before": 23,
+      "edges_after": 21,
+      "num_candidate_pairs": 4,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Flax Rope",
+          "The Enchanted Snare"
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 17,
+      "nodes_after": 17,
+      "edges_before": 21,
+      "edges_after": 21,
+      "num_candidate_pairs": 3,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

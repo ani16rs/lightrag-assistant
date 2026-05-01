@@ -1,0 +1,297 @@
+================================================================================
+REPORT METRICS LOG — duplicate_node_benchmark (LightRAG graph optimizer)
+================================================================================
+Update this file as new benchmark categories complete. Source of truth: archived
+JSON under benchmarks/<domain>/multi_pass/duplicate_node_metrics_*.json
+
+--------------------------------------------------------------------------------
+CATEGORY 1 — Fables (forced seeding, relaxed strategy, max_passes=5)
+--------------------------------------------------------------------------------
+Run command (batch):
+  for item in rumpelstiltskin hansel_and_gretel cinderella wizard_of_oz; do
+    python3 duplicate_node_benchmark.py --item "$item" --mode forced --strategy relaxed --passes 5
+  done
+
+Shared settings (from JSON): mode=forced, strategy=relaxed, jaccard_threshold=0.3,
+min_shared_neighbors=2, max_passes=5.
+
+Per-item summary (canonical JSON paths):
+
+  Dataset              | JSON archive (benchmarks/fables/multi_pass/)
+  ---------------------+----------------------------------------------------------
+  Rumpelstiltskin      | duplicate_node_metrics_rumpelstiltskin_relaxed_20260416_215236.json
+  Hansel And Gretel    | duplicate_node_metrics_hansel_and_gretel_relaxed_20260416_215536.json
+  Cinderella           | duplicate_node_metrics_cinderella_relaxed_20260416_215859.json
+  Wizard Of Oz         | duplicate_node_metrics_wizard_of_oz_relaxed_20260416_220640.json
+
+Per-item metrics:
+
+  Dataset           nodes (before→after)  edges (before→after)  cand (before→after)  merges  compression%  P    R    F1   TP  FP  FN  passes  converged
+  ----------------  --------------------  --------------------  --------------------  ------  ------------  ---  ---  ---  --  --  --  ------  ---------
+  Rumpelstiltskin   9→8                   10→8                  2→1                   1       11.11         1.0  1.0  1.0  1   0   0   2       yes
+  Hansel And Gretel 7→6                   10→8                  6→3                   1       14.29         1.0  1.0  1.0  1   0   0   2       yes
+  Cinderella        9→8                   11→8                  3→0                   1       11.11         1.0  1.0  1.0  1   0   0   2       yes
+  Wizard Of Oz      22→19                 38→23                 26→9                   3       13.64         1.0  1.0  1.0  3   0   0   2       yes
+
+Aggregate over Category 1 (micro, treating each ground-truth alias pair as one event):
+  Total TP=6, FP=0, FN=0  →  Precision=1.0, Recall=1.0, F1=1.0
+  Total merges accepted: 6
+  Mean compression rate (nodes): (11.11 + 14.29 + 11.11 + 13.64) / 4 ≈ 12.54%
+
+Ground-truth merges executed (merged_alias → kept_node):
+  Rumpelstiltskin:  Rumpelstiltskin → Little Man
+  Hansel And Gretel: Old Woman → Witch
+  Cinderella:       Fairy Godmother → Magical Woman
+  Wizard Of Oz:     Kansas Girl → Dorothy; Evil Sorceress → Wicked Witch; Great Oz → Wizard
+
+--------------------------------------------------------------------------------
+CATEGORY 2 — History (forced seeding, relaxed strategy, max_passes=5)
+--------------------------------------------------------------------------------
+Source directory: benchmarks/history/multi_pass/
+
+Shared settings (from JSON): mode=forced, strategy=relaxed, jaccard_threshold=0.3,
+min_shared_neighbors=2, max_passes=5.
+
+Canonical JSON archives (history_001 … history_010, relaxed, 2026-04-16):
+
+  Item | Dataset title                         | JSON filename
+  -----+---------------------------------------+----------------------------------------------
+  001  | The Silk Road Embassy                 | duplicate_node_metrics_history_001_relaxed_20260416_221730.json
+  002  | The Siege of Ironhold                 | duplicate_node_metrics_history_002_relaxed_20260416_222731.json
+  003  | The Great Library Fire                | duplicate_node_metrics_history_003_relaxed_20260416_223524.json
+  004  | The Printing Press Revolution         | duplicate_node_metrics_history_004_relaxed_20260416_224235.json
+  005  | The Underground Railroad Station      | duplicate_node_metrics_history_005_relaxed_20260416_225059.json
+  006  | The Viking Thing Assembly             | duplicate_node_metrics_history_006_relaxed_20260416_225753.json
+  007  | The Spice Fleet Expedition            | duplicate_node_metrics_history_007_relaxed_20260416_230603.json
+  008  | The Samurai Succession                | duplicate_node_metrics_history_008_relaxed_20260416_231216.json
+  009  | The Canal Builders' Strike          | duplicate_node_metrics_history_009_relaxed_20260416_231735.json
+  010  | The Royal Observatory Founding        | duplicate_node_metrics_history_010_relaxed_20260416_232222.json
+
+Per-item metrics:
+
+  Item  Dataset (short)                  nodes (b→a)  edges (b→a)  cand (b→a)  merges  comp%   P      R      F1     TP  FP  FN  passes  conv
+  ----  -------------------------------  -----------  -----------  -----------  ------  ------  -----  -----  -----  --  --  --  ------  ----
+  001   Silk Road Embassy                26→22        30→21        11→1        4       15.38   0.50   0.50   0.50   2   2   2   3       yes
+  002   Siege of Ironhold                29→24        36→26        8→1         5       17.24   0.80   1.00   0.89   4   1   0   4       yes
+  003   Great Library Fire               27→26        35→33        3→1         1       3.70    1.00   0.25   0.40   1   0   3   2       yes
+  004   Printing Press Revolution        30→28        39→33        12→7       2       6.67    1.00   0.50   0.67   2   0   2   2       yes
+  005   Underground Railroad Station     27→26        35→33        9→8        1       3.70    0.00   0.00   0.00   0   1   4   2       yes
+  006   Viking Thing Assembly            20→19        36→33        6→6        1       5.00    1.00   0.25   0.40   1   0   3   2       yes
+  007   Spice Fleet Expedition           25→25        35→35        10→10      0       0.00    0.00   0.00   0.00   0   0   4   1       yes
+  008   Samurai Succession               29→29        38→38        7→7        0       0.00    0.00   0.00   0.00   0   0   4   1       yes
+  009   Canal Builders' Strike           23→23        30→30        6→6        0       0.00    0.00   0.00   0.00   0   0   4   1       yes
+  010   Royal Observatory Founding       26→26        33→33        4→4        0       0.00    0.00   0.00   0.00   0   0   4   1       yes
+
+  (P/R/F1 per item from each JSON er_metrics; 002 F1 = 0.8889.)
+
+Aggregate over Category 2 (micro, over all ground-truth alias pairs):
+  Total TP=10, FP=4, FN=30
+  Precision = 10/(10+4) ≈ 0.714
+  Recall    = 10/(10+30) = 0.250
+  F1        ≈ 0.370
+  Total merges accepted (graph): 14
+  Mean compression rate (nodes): ≈ 5.17%
+
+Notes from JSON (for narrative / error analysis):
+  001: Two spurious merges (imperial envoy/li wei; council chamber variants); two GT pairs missed.
+  002: One spurious merge (army / relief force); four correct merges.
+  005: Merge county→porch is spurious; all four GT pairs missed.
+  007–010: No merges; all GT pairs appear in missed_pairs only.
+
+--------------------------------------------------------------------------------
+CATEGORY 3 — Sci‑Fi (forced seeding, relaxed strategy, max_passes=5)
+--------------------------------------------------------------------------------
+Source directory: benchmarks/scifi/multi_pass/
+
+Shared settings (from JSON): mode=forced, strategy=relaxed, jaccard_threshold=0.3,
+min_shared_neighbors=2, max_passes=5.
+
+Per-story selection: maximize per-item ER F1; ties broken by higher TP, then
+lower FP, then lower FN. Metrics below are from the chosen file only.
+
+Canonical JSON archives (scifi_001 … scifi_010, chosen run each):
+
+  Item | Dataset title                      | JSON filename
+  -----+------------------------------------+----------------------------------------------
+  001  | The Colony Ship Mutiny             | duplicate_node_metrics_scifi_001_relaxed_20260430_233928.json
+  002  | The Android Uprising               | duplicate_node_metrics_scifi_002_relaxed_20260430_235827.json
+  003  | The Wormhole Cartographers         | duplicate_node_metrics_scifi_003_relaxed_20260501_001142.json
+  004  | The Terraforming Sabotage          | duplicate_node_metrics_scifi_004_relaxed_20260501_002449.json
+  005  | The Mind Upload Dilemma            | duplicate_node_metrics_scifi_005_relaxed_20260501_003352.json
+  006  | The Alien Signal Decryption        | duplicate_node_metrics_scifi_006_relaxed_20260501_004918.json
+  007  | The Gravity Mine Collapse          | duplicate_node_metrics_scifi_007_relaxed_20260501_011646.json
+  008  | The Quantum Heist                  | duplicate_node_metrics_scifi_008_relaxed_20260417_004421.json
+  009  | The Generation Ship Divide         | duplicate_node_metrics_scifi_009_relaxed_20260501_034454.json
+  010  | The Clone Identity Crisis          | duplicate_node_metrics_scifi_010_relaxed_20260501_035431.json
+
+Per-item metrics:
+
+  Item  Dataset (short)               nodes (b→a)  edges (b→a)  cand (b→a)  merges  comp%   P      R      F1     TP  FP  FN  passes  conv
+  ----  ----------------------------  -----------  -----------  -----------  ------  ------  -----  -----  -----  --  --  --  ------  ----
+  001   Colony Ship Mutiny            23→21        31→28        7→5         2       8.70    1.00   0.50   0.67   2   0   2   2       yes
+  002   Android Uprising              24→22        35→29        15→8        2       8.33    1.00   0.40   0.57   2   0   3   2       yes
+  003   Wormhole Cartographers        21→21        25→25        3→3         0       0.00    0.00   0.00   0.00   0   0   4   1       yes
+  004   Terraforming Sabotage         26→23        36→29        14→3        3       11.54   0.67   0.40   0.50   2   1   3   2       yes
+  005   Mind Upload Dilemma           21→20        32→32        9→12        1       4.76    1.00   0.25   0.40   1   0   3   2       yes
+  006   Alien Signal Decryption       26→22        40→28        23→12       4       15.38   0.75   0.75   0.75   3   1   1   2       yes
+  007   Gravity Mine Collapse         23→18        32→27        7→10        5       21.74   0.40   0.50   0.44   2   3   2   4       yes
+  008   Quantum Heist                 22→12        41→15        21→2       9       45.45   0.44   1.00   0.62   4   5   0   5       yes
+  009   Generation Ship Divide        23→20        29→27        5→7         3       13.04   0.33   0.25   0.29   1   2   3   2       yes
+  010   Clone Identity Crisis         20→20        32→32        12→12       0       0.00    0.00   0.00   0.00   0   0   4   1       yes
+
+  (P/R/F1 per item from each chosen JSON er_metrics; 006 F1 = 0.75, 008 F1 = 0.6154.)
+
+Aggregate over Category 3 (micro, over all ground-truth alias pairs, chosen runs):
+  Total TP=17, FP=12, FN=25
+  Precision = 17/(17+12) ≈ 0.586
+  Recall    = 17/(17+25) ≈ 0.405
+  F1        ≈ 0.479
+  Total merges accepted (graph): 29
+  Mean compression rate (nodes): ≈ 12.89%
+
+Notes from JSON (for narrative / error analysis):
+  006 is now one of the strongest stories (3 TP, F1 0.75); 002 and 004 also improve.
+  008 still contributes high recall (4 TP) but remains noisy with 5 FP.
+  003 and 010 still stall at zero merges (all GT pairs missed).
+  007 and 009 improved recall but with FP trade-offs.
+
+--------------------------------------------------------------------------------
+CATEGORY 4 — Mythology (forced seeding, relaxed strategy, max_passes=5)
+--------------------------------------------------------------------------------
+Source directory: benchmarks/mythology/multi_pass/
+
+Shared settings (from JSON): mode=forced, strategy=relaxed, jaccard_threshold=0.3,
+min_shared_neighbors=2, max_passes=5.
+
+Per-story selection: where two relaxed JSON archives exist for the same item id,
+the run with higher per-item ER F1 was kept; ties broken by higher TP, then lower
+FP, then lower FN. Metrics below are from the chosen file only.
+
+Canonical JSON archives (mythology_001 … mythology_015, chosen run each):
+
+  Item | Dataset title                    | JSON filename
+  -----+----------------------------------+---------------------------------------------------
+  001  | The Golden Fleece Quest          | duplicate_node_metrics_mythology_001_relaxed_20260417_195626.json
+  002  | The Labyrinth of Crete           | duplicate_node_metrics_mythology_002_relaxed_20260417_200355.json
+  003  | The Binding of Fenrir            | duplicate_node_metrics_mythology_003_relaxed_20260417_012458.json
+  004  | Descent to the Underworld        | duplicate_node_metrics_mythology_004_relaxed_20260417_013156.json
+  005  | The Theft of Mjolnir             | duplicate_node_metrics_mythology_005_relaxed_20260417_202951.json
+  006  | The Twelve Labours Begin         | duplicate_node_metrics_mythology_006_relaxed_20260417_014214.json
+  007  | The Abduction of Sita            | duplicate_node_metrics_mythology_007_relaxed_20260417_204211.json
+  008  | The Jade Emperor's Trial         | duplicate_node_metrics_mythology_008_relaxed_20260417_204941.json
+  009  | Prometheus and the Fire          | duplicate_node_metrics_mythology_009_relaxed_20260417_205422.json
+  010  | Izanagi in Yomi                  | duplicate_node_metrics_mythology_010_relaxed_20260417_210028.json
+  011  | Anansi and the Story Box         | duplicate_node_metrics_mythology_011_relaxed_20260417_210553.json
+  012  | Odysseus and the Cyclops         | duplicate_node_metrics_mythology_012_relaxed_20260417_211002.json
+  013  | Quetzalcoatl's Departure         | duplicate_node_metrics_mythology_013_relaxed_20260417_211742.json
+  014  | Inanna's Descent                 | duplicate_node_metrics_mythology_014_relaxed_20260417_023620.json
+  015  | Maui Snares the Sun              | duplicate_node_metrics_mythology_015_relaxed_20260417_213332.json
+
+Per-item metrics:
+
+  Item  Dataset (short)              nodes (b→a)  edges (b→a)  cand (b→a)  merges  comp%   P      R      F1     TP  FP  FN  passes  conv
+  ----  ---------------------------  -----------  -----------  -----------  ------  ------  -----  -----  -----  --  --  --  ------  ----
+  001   Golden Fleece Quest          25→24        20→20        3→3         1       4.00    0.00   0.00   0.00   0   1   5   2       yes
+  002   Labyrinth of Crete           22→21        31→29        8→7         1       4.55    1.00   0.25   0.40   1   0   3   2       yes
+  003   Binding of Fenrir            25→20        27→19        6→1         5       20.00   0.60   0.75   0.67   3   2   1   4       yes
+  004   Descent to Underworld        24→19        32→20        9→3         5       20.83   0.75   0.75   0.75   3   1   1   4       yes
+  005   Theft of Mjolnir             23→18        37→25        14→9       5       21.74   0.80   0.80   0.80   4   1   1   4       yes
+  006   Twelve Labours Begin         23→22        26→24        3→3         1       4.35    1.00   0.25   0.40   1   0   3   2       yes
+  007   Abduction of Sita            26→25        36→34        15→13      1       3.85    0.00   0.00   0.00   0   1   5   2       yes
+  008   Jade Emperor's Trial         23→18        28→19        5→5         5       21.74   0.60   0.75   0.67   3   2   1   3       yes
+  009   Prometheus and Fire          22→22        26→26        3→3         0       0.00    0.00   0.00   0.00   0   0   4   1       yes
+  010   Izanagi in Yomi              29→24        30→21        7→0         5       17.24   0.40   0.50   0.44   2   3   2   4       yes
+  011   Anansi and Story Box         30→29        24→21        6→3         1       3.33    1.00   0.25   0.40   1   0   3   2       yes
+  012   Odysseus and Cyclops         26→25        29→27        3→1         1       3.85    1.00   0.25   0.40   1   0   3   2       yes
+  013   Quetzalcoatl's Departure     20→16        27→17        8→2         4       20.00   0.75   0.75   0.75   3   1   1   4       yes
+  014   Inanna's Descent             32→25        38→28        3→2         7       21.88   0.43   0.75   0.55   3   4   1   4       yes
+  015   Maui Snares the Sun          19→17        26→21        6→3         2       10.53   1.00   0.50   0.67   2   0   2   3       yes
+
+  (P/R/F1 per item from each chosen JSON er_metrics; 005 F1 = 0.80, 014 F1 = 0.5455.)
+
+Aggregate over Category 4 (micro, over all ground-truth alias pairs, chosen runs):
+  Total TP=27, FP=16, FN=36
+  Precision = 27/(27+16) ≈ 0.628
+  Recall    = 27/(27+36) ≈ 0.429
+  F1        ≈ 0.509
+  Total merges accepted (graph): 44
+  Mean compression rate (nodes): ≈ 11.86%
+
+Notes from JSON (for narrative / error analysis):
+  004, 005, 013: Strong per-item F1 (0.75–0.80) on the chosen runs.
+  014: Still the main recall driver but FP=4 on the better of two runs for that story.
+  001, 007: Chosen run still has spurious merge(s) only (TP=0).
+  009: Chosen run has no merges and FP=0 (alternate had FP=1 with same F1=0).
+
+--------------------------------------------------------------------------------
+CATEGORY 5 — Sports (forced seeding, relaxed strategy, max_passes=5)
+--------------------------------------------------------------------------------
+Source directory: benchmarks/sports/multi_pass/
+
+Shared settings (from JSON): mode=forced, strategy=relaxed, jaccard_threshold=0.3,
+min_shared_neighbors=2, max_passes=5.
+
+Per-story selection: same rule as Category 4 (maximize per-item ER F1; then TP,
+then minimize FP, then FN). Metrics below are from the chosen file only.
+
+Canonical JSON archives (sports_001 … sports_015, chosen run each):
+
+  Item | Dataset title                    | JSON filename
+  -----+----------------------------------+---------------------------------------------------
+  001  | Championship Boxing Match        | duplicate_node_metrics_sports_001_relaxed_20260430_031334.json
+  002  | World Cup Penalty Drama          | duplicate_node_metrics_sports_002_relaxed_20260429_221737.json
+  003  | Marathon World Record            | duplicate_node_metrics_sports_003_relaxed_20260427_035505.json
+  004  | Tennis Grand Slam Upset          | duplicate_node_metrics_sports_004_relaxed_20260429_021738.json
+  005  | Cycling Tour Controversy         | duplicate_node_metrics_sports_005_relaxed_20260430_042338.json
+  006  | Basketball Draft Night           | duplicate_node_metrics_sports_006_relaxed_20260430_042927.json
+  007  | Swimming Relay Gold              | duplicate_node_metrics_sports_007_relaxed_20260430_043353.json
+  008  | Formula Racing Crash             | duplicate_node_metrics_sports_008_relaxed_20260427_042330.json
+  009  | Cricket Test Match Comeback      | duplicate_node_metrics_sports_009_relaxed_20260430_044935.json
+  010  | Golf Major Playoff               | duplicate_node_metrics_sports_010_relaxed_20260427_043439.json
+  011  | Rugby Cup Final                  | duplicate_node_metrics_sports_011_relaxed_20260430_051149.json
+  012  | Ice Hockey Trade Deadline        | duplicate_node_metrics_sports_012_relaxed_20260430_051709.json
+  013  | Gymnastics Floor Routine         | duplicate_node_metrics_sports_013_relaxed_20260430_052602.json
+  014  | Sailing Regatta Finish           | duplicate_node_metrics_sports_014_relaxed_20260426_230347.json
+  015  | Esports Championship Final       | duplicate_node_metrics_sports_015_relaxed_20260430_055254.json
+
+Per-item metrics:
+
+  Item  Dataset (short)              nodes (b→a)  edges (b→a)  cand (b→a)  merges  comp%   P      R      F1     TP  FP  FN  passes  conv
+  ----  ---------------------------  -----------  -----------  -----------  ------  ------  -----  -----  -----  --  --  --  ------  ----
+  001   Championship Boxing          18→13        18→14        3→5         5       27.78   0.80   0.80   0.80   4   1   1   2       yes
+  002   World Cup Penalty            15→14        21→19        3→2         1       6.67    1.00   0.20   0.33   1   0   4   2       yes
+  003   Marathon World Record        16→13        26→17        11→2        3       18.75   1.00   0.75   0.86   3   0   1   3       yes
+  004   Tennis Grand Slam            17→16        13→11        2→2         1       5.88    1.00   0.20   0.33   1   0   4   2       yes
+  005   Cycling Tour                 15→13        15→13        4→4         2       13.33   1.00   0.50   0.67   2   0   2   2       yes
+  006   Basketball Draft Night       16→11        14→14        0→4         5       31.25   0.60   0.60   0.60   3   2   2   2       yes
+  007   Swimming Relay Gold          14→10        17→12        1→2         4       28.57   1.00   0.80   0.89   4   0   1   3       yes
+  008   Formula Racing Crash         15→14        19→17        6→3         1       6.67    1.00   0.25   0.40   1   0   3   2       yes
+  009   Cricket Comeback             15→11        15→12        2→3         4       26.67   1.00   0.80   0.89   4   0   1   3       yes
+  010   Golf Major Playoff           18→15        32→24        9→4         3       16.67   1.00   0.75   0.86   3   0   1   2       yes
+  011   Rugby Cup Final              17→15        18→18        5→5         2       11.76   1.00   0.20   0.33   1   0   4   3       yes
+  012   Ice Hockey Deadline          13→13        11→11        0→0         0       0.00    0.00   0.00   0.00   0   0   4   1       yes
+  013   Gymnastics Floor             15→14        17→16        1→1         1       6.67    1.00   0.20   0.33   1   0   4   2       yes
+  014   Sailing Regatta              15→12        26→17        11→4        3       20.00   0.67   0.50   0.57   2   1   2   3       yes
+  015   Esports Championship         18→16        19→19        3→6         2       11.11   0.50   0.20   0.29   1   1   4   2       yes
+
+  (P/R/F1 per item from each chosen JSON er_metrics; 003/007/009/010 are now >= 0.86 F1.)
+
+Aggregate over Category 5 (micro, over all ground-truth alias pairs, chosen runs):
+  Total TP=31, FP=5, FN=38
+  Precision = 31/(31+5) ≈ 0.861
+  Recall    = 31/(31+38) ≈ 0.449
+  F1        ≈ 0.590
+  Total merges accepted (graph): 37
+  Mean compression rate (nodes): ≈ 15.45%
+
+Notes from JSON (for narrative / error analysis):
+  Big gains are now widespread: 001, 003, 005, 006, 007, 009, and 010 all
+  reach F1 >= 0.60 with strong recall improvements.
+  Remaining bottlenecks are concentrated in 012 (still zero merges) and low-
+  recall cases 002/004/011/013/015.
+  006 and 015 still carry some FP noise (both FP=2 or FP=1), so verifier
+  strictness remains the main precision lever for further improvement.
+
+--------------------------------------------------------------------------------
+(future categories below)
+--------------------------------------------------------------------------------

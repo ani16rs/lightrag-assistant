@@ -1,0 +1,192 @@
+{
+  "timestamp_utc": "2026-04-17T21:27:17.358189+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Inanna's Descent",
+  "metrics": {
+    "nodes_before": 35,
+    "nodes_after": 26,
+    "edges_before": 34,
+    "edges_after": 26,
+    "num_candidate_pairs_before": 2,
+    "num_candidate_pairs_after": 3,
+    "num_merged_pairs": 8,
+    "compression_rate_percent": 25.71
+  },
+  "er_metrics": {
+    "tp": 2,
+    "fp": 6,
+    "fn": 2,
+    "precision": 0.25,
+    "recall": 0.5,
+    "f1": 0.3333,
+    "missed_pairs": [
+      [
+        "seven gates",
+        "stripping passages"
+      ],
+      [
+        "seat of judgement",
+        "throne of the deep"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "temple in uruk"
+      ],
+      [
+        "crown"
+      ],
+      [
+        "city of uruk"
+      ],
+      [
+        "regalia"
+      ],
+      [
+        "underworld"
+      ],
+      [
+        "robe"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "First of Seven Gates",
+        "Second of Seven Gates"
+      ],
+      [
+        "Body",
+        "Ereshkigal"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Gatekeeper",
+        "Seven Gates"
+      ],
+      [
+        "First of Seven Gates",
+        "Second of Seven Gates"
+      ],
+      [
+        "Body",
+        "Ereshkigal"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "City Of Uruk",
+        "merged_alias": "City of Uruk"
+      },
+      {
+        "kept_node": "Crown",
+        "merged_alias": "The Crown"
+      },
+      {
+        "kept_node": "Ereshkigal",
+        "merged_alias": "The Underworld Ruler"
+      },
+      {
+        "kept_node": "Inanna",
+        "merged_alias": "The Queen Of Heaven"
+      },
+      {
+        "kept_node": "Regalia",
+        "merged_alias": "The Regalia"
+      },
+      {
+        "kept_node": "Robe",
+        "merged_alias": "The Robe"
+      },
+      {
+        "kept_node": "Temple In Uruk",
+        "merged_alias": "Temple in Uruk"
+      },
+      {
+        "kept_node": "Underworld",
+        "merged_alias": "The Underworld"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 3,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 35,
+      "nodes_after": 28,
+      "edges_before": 34,
+      "edges_after": 29,
+      "num_candidate_pairs": 16,
+      "num_merges": 7,
+      "merged_pairs": [
+        [
+          "Inanna",
+          "The Queen Of Heaven"
+        ],
+        [
+          "Temple in Uruk",
+          "Temple In City Of Uruk"
+        ],
+        [
+          "Temple In Uruk",
+          "Temple in Uruk"
+        ],
+        [
+          "City Of Uruk",
+          "City of Uruk"
+        ],
+        [
+          "Crown",
+          "The Crown"
+        ],
+        [
+          "Robe",
+          "The Robe"
+        ],
+        [
+          "Regalia",
+          "The Regalia"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 28,
+      "nodes_after": 26,
+      "edges_before": 29,
+      "edges_after": 26,
+      "num_candidate_pairs": 9,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Ereshkigal",
+          "The Underworld Ruler"
+        ],
+        [
+          "Underworld",
+          "The Underworld"
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 26,
+      "nodes_after": 26,
+      "edges_before": 26,
+      "edges_after": 26,
+      "num_candidate_pairs": 7,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

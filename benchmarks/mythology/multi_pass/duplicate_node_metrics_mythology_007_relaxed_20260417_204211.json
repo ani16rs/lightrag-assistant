@@ -1,0 +1,211 @@
+{
+  "timestamp_utc": "2026-04-17T20:42:11.319720+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Abduction of Sita",
+  "metrics": {
+    "nodes_before": 26,
+    "nodes_after": 25,
+    "edges_before": 36,
+    "edges_after": 34,
+    "num_candidate_pairs_before": 15,
+    "num_candidate_pairs_after": 13,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 3.85
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "exiled prince",
+        "rama"
+      ],
+      [
+        "captive queen",
+        "sita"
+      ],
+      [
+        "hanuman",
+        "monkey warrior"
+      ],
+      [
+        "demon fortress",
+        "lanka"
+      ],
+      [
+        "demon king",
+        "ravana"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "lanka",
+        "shore"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Lanka",
+        "Rama"
+      ],
+      [
+        "Lanka",
+        "Sita"
+      ],
+      [
+        "Hanuman",
+        "Ravana"
+      ],
+      [
+        "Ashoka Grove",
+        "Ravana"
+      ],
+      [
+        "Ravana",
+        "Ring"
+      ],
+      [
+        "Ashoka Grove",
+        "Hanuman"
+      ],
+      [
+        "Hanuman",
+        "Ring"
+      ],
+      [
+        "Bridge",
+        "Hanuman"
+      ],
+      [
+        "Celestial Arrow",
+        "Lakshmana"
+      ],
+      [
+        "Bridge",
+        "Lakshmana"
+      ],
+      [
+        "Lanka",
+        "Ocean"
+      ],
+      [
+        "Lanka",
+        "Shore"
+      ],
+      [
+        "Ocean",
+        "Shore"
+      ],
+      [
+        "Bridge",
+        "Celestial Arrow"
+      ],
+      [
+        "The Demon King",
+        "The Monkey Warrior"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Lanka",
+        "Rama"
+      ],
+      [
+        "Lanka",
+        "Sita"
+      ],
+      [
+        "Hanuman",
+        "Ravana"
+      ],
+      [
+        "Ashoka Grove",
+        "Ravana"
+      ],
+      [
+        "Ravana",
+        "Ring"
+      ],
+      [
+        "Ashoka Grove",
+        "Hanuman"
+      ],
+      [
+        "Hanuman",
+        "Ring"
+      ],
+      [
+        "Bridge",
+        "Hanuman"
+      ],
+      [
+        "Celestial Arrow",
+        "Lakshmana"
+      ],
+      [
+        "Bridge",
+        "Lakshmana"
+      ],
+      [
+        "Lanka",
+        "Ocean"
+      ],
+      [
+        "Bridge",
+        "Celestial Arrow"
+      ],
+      [
+        "The Demon King",
+        "The Monkey Warrior"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Lanka",
+        "merged_alias": "Shore"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 26,
+      "nodes_after": 25,
+      "edges_before": 36,
+      "edges_after": 34,
+      "num_candidate_pairs": 15,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Lanka",
+          "Shore"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 25,
+      "nodes_after": 25,
+      "edges_before": 34,
+      "edges_after": 34,
+      "num_candidate_pairs": 13,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

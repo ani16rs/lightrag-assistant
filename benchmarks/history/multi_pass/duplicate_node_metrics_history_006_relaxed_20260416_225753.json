@@ -1,0 +1,134 @@
+{
+  "timestamp_utc": "2026-04-16T22:57:53.886287+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Viking Thing Assembly",
+  "metrics": {
+    "nodes_before": 20,
+    "nodes_after": 19,
+    "edges_before": 36,
+    "edges_after": 33,
+    "num_candidate_pairs_before": 6,
+    "num_candidate_pairs_after": 6,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 5.0
+  },
+  "er_metrics": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "missed_pairs": [
+      [
+        "chieftain ragnhild",
+        "southern rival"
+      ],
+      [
+        "assembly grounds",
+        "thingvellir field"
+      ],
+      [
+        "jarl sigurd",
+        "northern chieftain"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Freemen",
+        "Law Speaker"
+      ],
+      [
+        "Freemen",
+        "Standing Stones"
+      ],
+      [
+        "Altar Stone",
+        "Freemen"
+      ],
+      [
+        "Altar Stone",
+        "Law Speaker"
+      ],
+      [
+        "Binding Agreement",
+        "Blood Oath Pact"
+      ],
+      [
+        "Binding Agreement",
+        "The Assembly Grounds"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Chieftain Ragnhild",
+        "The Southern Rival"
+      ],
+      [
+        "Freemen",
+        "Law Speaker"
+      ],
+      [
+        "Freemen",
+        "Standing Stones"
+      ],
+      [
+        "Law Speaker",
+        "The Northern Chieftain"
+      ],
+      [
+        "Blood Oath Pact",
+        "Great Fire"
+      ],
+      [
+        "Blood Oath Pact",
+        "The Assembly Grounds"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Blood Oath Pact",
+        "merged_alias": "Binding Agreement"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 20,
+      "nodes_after": 19,
+      "edges_before": 36,
+      "edges_after": 33,
+      "num_candidate_pairs": 6,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Blood Oath Pact",
+          "Binding Agreement"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 19,
+      "nodes_after": 19,
+      "edges_before": 33,
+      "edges_after": 33,
+      "num_candidate_pairs": 6,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

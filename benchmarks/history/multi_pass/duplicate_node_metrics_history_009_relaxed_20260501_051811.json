@@ -1,0 +1,212 @@
+{
+  "timestamp_utc": "2026-05-01T05:18:11.851482+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Canal Builders' Strike",
+  "metrics": {
+    "nodes_before": 30,
+    "nodes_after": 27,
+    "edges_before": 37,
+    "edges_after": 31,
+    "num_candidate_pairs_before": 7,
+    "num_candidate_pairs_after": 3,
+    "num_merged_pairs": 3,
+    "compression_rate_percent": 10.0
+  },
+  "er_metrics": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.6667,
+    "recall": 0.5,
+    "f1": 0.5714,
+    "missed_pairs": [
+      [
+        "grand junction canal",
+        "waterway project"
+      ],
+      [
+        "contracting company",
+        "lockhart engineering"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "waterway project shutdown"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Foreman O'Brien",
+        "The Labour Leader"
+      ],
+      [
+        "Managers",
+        "Parliament"
+      ],
+      [
+        "Excavation Site",
+        "Managers"
+      ],
+      [
+        "Agreement",
+        "Strike Petition"
+      ],
+      [
+        "Managers",
+        "The Workers' Demand"
+      ],
+      [
+        "The Labour Leader",
+        "The Waterway Project"
+      ],
+      [
+        "The Waterway Project",
+        "The Workers' Demand"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Lockhart Engineering",
+        "The Contracting Company"
+      ],
+      [
+        "Managers",
+        "Parliament"
+      ],
+      [
+        "Managers",
+        "Strike Petition"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Foreman O'Brien",
+        "merged_alias": "The Labour Leader"
+      },
+      {
+        "kept_node": "Strike Petition",
+        "merged_alias": "The Workers' Demand"
+      },
+      {
+        "kept_node": "Waterway Project Shutdown",
+        "merged_alias": "The Waterway Project Shutdown"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 30,
+      "nodes_after": 27,
+      "edges_before": 37,
+      "edges_after": 31,
+      "num_candidate_pairs": 29,
+      "num_candidate_pairs_structural": 7,
+      "num_candidate_pairs_embedding": 2,
+      "num_candidate_pairs_description": 21,
+      "num_merges": 3,
+      "merged_pairs": [
+        [
+          "Foreman O'Brien",
+          "The Labour Leader"
+        ],
+        [
+          "Strike Petition",
+          "The Workers' Demand"
+        ],
+        [
+          "Waterway Project Shutdown",
+          "The Waterway Project Shutdown"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "Foreman O'Brien",
+          "The Labour Leader",
+          [
+            "structural",
+            "description"
+          ]
+        ],
+        [
+          "Strike Petition",
+          "The Workers' Demand",
+          [
+            "description"
+          ]
+        ],
+        [
+          "Waterway Project Shutdown",
+          "The Waterway Project Shutdown",
+          [
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 27,
+      "nodes_after": 27,
+      "edges_before": 31,
+      "edges_after": 31,
+      "num_candidate_pairs": 17,
+      "num_candidate_pairs_structural": 3,
+      "num_candidate_pairs_embedding": 2,
+      "num_candidate_pairs_description": 12,
+      "num_merges": 0,
+      "merged_pairs": [],
+      "merged_pairs_with_channel": []
+    }
+  ],
+  "channel_metrics": {
+    "tp_by_channel": {
+      "structural": 1,
+      "embedding": 0,
+      "description": 2
+    },
+    "fp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 1
+    },
+    "merges_with_channel": [
+      {
+        "kept_node": "Foreman O'Brien",
+        "merged_alias": "The Labour Leader",
+        "channels": [
+          "structural",
+          "description"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "Strike Petition",
+        "merged_alias": "The Workers' Demand",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "Waterway Project Shutdown",
+        "merged_alias": "The Waterway Project Shutdown",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "timestamp_utc": "2026-04-27T04:16:48.029221+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Swimming Relay Gold",
+  "metrics": {
+    "nodes_before": 14,
+    "nodes_after": 11,
+    "edges_before": 22,
+    "edges_after": 15,
+    "num_candidate_pairs_before": 14,
+    "num_candidate_pairs_after": 8,
+    "num_merged_pairs": 3,
+    "compression_rate_percent": 21.43
+  },
+  "er_metrics": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.6,
+    "f1": 0.75,
+    "missed_pairs": [
+      [
+        "aqua dome",
+        "olympic pool"
+      ],
+      [
+        "coach petrov",
+        "team coach"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Kai Andersen",
+        "Team Nordica"
+      ],
+      [
+        "Kai Andersen",
+        "The Anchor Swimmer"
+      ],
+      [
+        "Kai Andersen",
+        "The National Squad"
+      ],
+      [
+        "Final Leg",
+        "Team Nordica"
+      ],
+      [
+        "Team Nordica",
+        "The Anchor Swimmer"
+      ],
+      [
+        "Team Nordica",
+        "The National Squad"
+      ],
+      [
+        "Rival Swimmer",
+        "Timekeepers"
+      ],
+      [
+        "Gold Medal",
+        "Rival Swimmer"
+      ],
+      [
+        "Coach Petrov",
+        "Rival Swimmer"
+      ],
+      [
+        "Aqua Dome",
+        "The Olympic Pool"
+      ],
+      [
+        "Gold Medal",
+        "Relay Event"
+      ],
+      [
+        "Coach Petrov",
+        "Timekeepers"
+      ],
+      [
+        "Final Leg",
+        "The National Squad"
+      ],
+      [
+        "The Anchor Swimmer",
+        "The National Squad"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Kai Andersen",
+        "Team Nordica"
+      ],
+      [
+        "Final Leg",
+        "Team Nordica"
+      ],
+      [
+        "Rival Swimmer",
+        "Timekeepers"
+      ],
+      [
+        "Gold Medal",
+        "Rival Swimmer"
+      ],
+      [
+        "Coach Petrov",
+        "Rival Swimmer"
+      ],
+      [
+        "Aqua Dome",
+        "The Olympic Pool"
+      ],
+      [
+        "Gold Medal",
+        "Relay Event"
+      ],
+      [
+        "Coach Petrov",
+        "Timekeepers"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Final Leg",
+        "merged_alias": "The Closing Relay Split"
+      },
+      {
+        "kept_node": "Kai Andersen",
+        "merged_alias": "The Anchor Swimmer"
+      },
+      {
+        "kept_node": "Team Nordica",
+        "merged_alias": "The National Squad"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 3,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 14,
+      "nodes_after": 12,
+      "edges_before": 22,
+      "edges_after": 17,
+      "num_candidate_pairs": 14,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Kai Andersen",
+          "The Anchor Swimmer"
+        ],
+        [
+          "Team Nordica",
+          "The National Squad"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 12,
+      "nodes_after": 11,
+      "edges_before": 17,
+      "edges_after": 15,
+      "num_candidate_pairs": 9,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Final Leg",
+          "The Closing Relay Split"
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 11,
+      "nodes_after": 11,
+      "edges_before": 15,
+      "edges_after": 15,
+      "num_candidate_pairs": 8,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

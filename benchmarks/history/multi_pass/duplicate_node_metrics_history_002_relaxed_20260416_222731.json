@@ -1,0 +1,168 @@
+{
+  "timestamp_utc": "2026-04-16T22:27:31.117283+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Siege of Ironhold",
+  "metrics": {
+    "nodes_before": 29,
+    "nodes_after": 24,
+    "edges_before": 36,
+    "edges_after": 26,
+    "num_candidate_pairs_before": 8,
+    "num_candidate_pairs_after": 1,
+    "num_merged_pairs": 5,
+    "compression_rate_percent": 17.24
+  },
+  "er_metrics": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.8889,
+    "missed_pairs": [],
+    "spurious_merges": [
+      [
+        "army",
+        "relief force"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Army",
+        "Lord Aldric"
+      ],
+      [
+        "Castle Defender",
+        "Lady Maren"
+      ],
+      [
+        "Ironhold Castle",
+        "Valley Camp"
+      ],
+      [
+        "The Hilltop Fortress",
+        "Valley Camp"
+      ],
+      [
+        "Garrison",
+        "Herald"
+      ],
+      [
+        "Army",
+        "Relief Force"
+      ],
+      [
+        "Relief Force",
+        "The Siege Engine"
+      ],
+      [
+        "Army",
+        "The Siege Engine"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Ironhold Castle",
+        "Valley Camp"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Army",
+        "merged_alias": "Relief Force"
+      },
+      {
+        "kept_node": "Ironhold Castle",
+        "merged_alias": "The Hilltop Fortress"
+      },
+      {
+        "kept_node": "Lady Maren",
+        "merged_alias": "Castle Defender"
+      },
+      {
+        "kept_node": "Lord Aldric",
+        "merged_alias": "Besieging Commander"
+      },
+      {
+        "kept_node": "The Siege Engine",
+        "merged_alias": "Battering Ram Goliath"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 4,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 29,
+      "nodes_after": 27,
+      "edges_before": 36,
+      "edges_after": 32,
+      "num_candidate_pairs": 13,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Lady Maren",
+          "Castle Defender"
+        ],
+        [
+          "Army",
+          "Relief Force"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 27,
+      "nodes_after": 26,
+      "edges_before": 32,
+      "edges_after": 30,
+      "num_candidate_pairs": 8,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Lord Aldric",
+          "Besieging Commander"
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 26,
+      "nodes_after": 24,
+      "edges_before": 30,
+      "edges_after": 26,
+      "num_candidate_pairs": 9,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Ironhold Castle",
+          "The Hilltop Fortress"
+        ],
+        [
+          "The Siege Engine",
+          "Battering Ram Goliath"
+        ]
+      ]
+    },
+    {
+      "pass": 4,
+      "nodes_before": 24,
+      "nodes_after": 24,
+      "edges_before": 26,
+      "edges_after": 26,
+      "num_candidate_pairs": 4,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "timestamp_utc": "2026-05-01T00:11:42.838193+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Wormhole Cartographers",
+  "metrics": {
+    "nodes_before": 21,
+    "nodes_after": 21,
+    "edges_before": 25,
+    "edges_after": 25,
+    "num_candidate_pairs_before": 3,
+    "num_candidate_pairs_after": 3,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "deep-space outpost",
+        "vanguard station"
+      ],
+      [
+        "lead cartographer",
+        "navigator priya"
+      ],
+      [
+        "rift seven",
+        "unstable wormhole"
+      ],
+      [
+        "mapping drone",
+        "starmap probe"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Navigator Priya",
+        "New Star System"
+      ],
+      [
+        "Lab Console",
+        "Shuttle"
+      ],
+      [
+        "Habitable Planet",
+        "Shuttle"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Navigator Priya",
+        "New Star System"
+      ],
+      [
+        "Lab Console",
+        "Shuttle"
+      ],
+      [
+        "Habitable Planet",
+        "Shuttle"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 21,
+      "nodes_after": 21,
+      "edges_before": 25,
+      "edges_after": 25,
+      "num_candidate_pairs": 32,
+      "num_candidate_pairs_structural": 3,
+      "num_candidate_pairs_embedding": 0,
+      "num_candidate_pairs_description": 30,
+      "num_merges": 0,
+      "merged_pairs": [],
+      "merged_pairs_with_channel": []
+    }
+  ],
+  "channel_metrics": {
+    "tp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 0
+    },
+    "fp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 0
+    },
+    "merges_with_channel": []
+  }
+}

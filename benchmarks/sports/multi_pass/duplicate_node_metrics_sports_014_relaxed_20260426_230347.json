@@ -1,0 +1,174 @@
+{
+  "timestamp_utc": "2026-04-26T23:03:47.162640+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Sailing Regatta Finish",
+  "metrics": {
+    "nodes_before": 15,
+    "nodes_after": 12,
+    "edges_before": 26,
+    "edges_after": 17,
+    "num_candidate_pairs_before": 11,
+    "num_candidate_pairs_after": 4,
+    "num_merged_pairs": 3,
+    "compression_rate_percent": 20.0
+  },
+  "er_metrics": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.6667,
+    "recall": 0.5,
+    "f1": 0.5714,
+    "missed_pairs": [
+      [
+        "cape regatta",
+        "ocean race"
+      ],
+      [
+        "aurora sailing club",
+        "home syndicate"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "storm",
+        "trophy dinner"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "The Racing Yacht",
+        "Windchaser"
+      ],
+      [
+        "Cape Regatta",
+        "Race Committee"
+      ],
+      [
+        "Fleet",
+        "Harbor"
+      ],
+      [
+        "Finish Line",
+        "Harbor"
+      ],
+      [
+        "Harbor",
+        "Race Committee"
+      ],
+      [
+        "Finish Line",
+        "Fleet"
+      ],
+      [
+        "Fleet",
+        "Race Committee"
+      ],
+      [
+        "Storm",
+        "Trophy Dinner"
+      ],
+      [
+        "Race Committee",
+        "Storm"
+      ],
+      [
+        "Finish Line",
+        "Race Committee"
+      ],
+      [
+        "The Ocean Race",
+        "The Skipper"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Aurora Sailing Club",
+        "The Home Syndicate"
+      ],
+      [
+        "Cape Regatta",
+        "Storm"
+      ],
+      [
+        "Cape Regatta",
+        "Race Committee"
+      ],
+      [
+        "Race Committee",
+        "Storm"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Nadia Holm",
+        "merged_alias": "The Skipper"
+      },
+      {
+        "kept_node": "Storm",
+        "merged_alias": "Trophy Dinner"
+      },
+      {
+        "kept_node": "Windchaser",
+        "merged_alias": "The Racing Yacht"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 3,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 15,
+      "nodes_after": 14,
+      "edges_before": 26,
+      "edges_after": 22,
+      "num_candidate_pairs": 11,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Windchaser",
+          "The Racing Yacht"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 14,
+      "nodes_after": 12,
+      "edges_before": 22,
+      "edges_after": 17,
+      "num_candidate_pairs": 6,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Nadia Holm",
+          "The Skipper"
+        ],
+        [
+          "Storm",
+          "Trophy Dinner"
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 12,
+      "nodes_after": 12,
+      "edges_before": 17,
+      "edges_after": 17,
+      "num_candidate_pairs": 4,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "timestamp_utc": "2026-04-17T00:55:20.559963+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Clone Identity Crisis",
+  "metrics": {
+    "nodes_before": 21,
+    "nodes_after": 20,
+    "edges_before": 30,
+    "edges_after": 28,
+    "num_candidate_pairs_before": 13,
+    "num_candidate_pairs_after": 10,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 4.76
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "clone",
+        "zara echo"
+      ],
+      [
+        "original",
+        "zara prime"
+      ],
+      [
+        "memory imprint",
+        "neural copy"
+      ],
+      [
+        "cloning facility",
+        "lifeweave clinic"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "growth chamber",
+        "neural station"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Memory Imprint",
+        "Zara Prime"
+      ],
+      [
+        "The Original",
+        "Zara Prime"
+      ],
+      [
+        "Growth Chamber",
+        "LifeWeave Clinic"
+      ],
+      [
+        "Apartment",
+        "LifeWeave Clinic"
+      ],
+      [
+        "Courthouse",
+        "LifeWeave Clinic"
+      ],
+      [
+        "Growth Chamber",
+        "Neural Station"
+      ],
+      [
+        "Apartment",
+        "Growth Chamber"
+      ],
+      [
+        "Courthouse",
+        "Growth Chamber"
+      ],
+      [
+        "Courthouse",
+        "Neural Station"
+      ],
+      [
+        "Apartment",
+        "Courthouse"
+      ],
+      [
+        "Courthouse",
+        "The Cloning Facility"
+      ],
+      [
+        "Courthouse",
+        "Neural Copy"
+      ],
+      [
+        "Neural Copy",
+        "The Cloning Facility"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Memory Imprint",
+        "Zara Prime"
+      ],
+      [
+        "Growth Chamber",
+        "LifeWeave Clinic"
+      ],
+      [
+        "Apartment",
+        "LifeWeave Clinic"
+      ],
+      [
+        "Courthouse",
+        "LifeWeave Clinic"
+      ],
+      [
+        "Apartment",
+        "Growth Chamber"
+      ],
+      [
+        "Courthouse",
+        "Growth Chamber"
+      ],
+      [
+        "Apartment",
+        "Courthouse"
+      ],
+      [
+        "Courthouse",
+        "The Cloning Facility"
+      ],
+      [
+        "Courthouse",
+        "Neural Copy"
+      ],
+      [
+        "Neural Copy",
+        "The Cloning Facility"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Growth Chamber",
+        "merged_alias": "Neural Station"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 21,
+      "nodes_after": 20,
+      "edges_before": 30,
+      "edges_after": 28,
+      "num_candidate_pairs": 13,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Growth Chamber",
+          "Neural Station"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 20,
+      "nodes_after": 20,
+      "edges_before": 28,
+      "edges_after": 28,
+      "num_candidate_pairs": 10,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

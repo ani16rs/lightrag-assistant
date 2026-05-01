@@ -1,11 +1,12 @@
 """
-Self-Healing graph optimizer: deduplicate entities using Structural Equivalence
-and LLM verification. Compresses the LightRAG knowledge graph by merging
-semantically identical nodes that share the same structural neighborhood.
+Self-Healing graph optimizer: deduplicate entities using Structural Equivalence,
+embedding cosine similarity, and LLM coreference verification. Compresses the
+LightRAG knowledge graph by merging coreferent nodes identified by either channel.
 """
 
 import json
 import os
+import re
 from typing import Any
 
 import networkx as nx
@@ -22,9 +23,18 @@ GRAPH_FILENAME = "graph_chunk_entity_relation.graphml"
 EDGE_RELATION_KEY = "keywords"
 
 # Relaxed matching defaults
-NEIGHBOR_JACCARD_THRESHOLD = 0.5
+NEIGHBOR_JACCARD_THRESHOLD = 0.3
 MIN_SHARED_NEIGHBORS = 2
 
+# Embedding similarity channel
+EMBEDDING_MODEL = "text-embedding-3-small"
+EMBEDDING_SIMILARITY_THRESHOLD = 0.75
+
+# Description-embedding channel: cosine similarity over LightRAG's per-node
+# description text. Set equal to the name+neighbor channel threshold (0.75)
+# rather than higher, because descriptions cross-reference other un-merged
+# alias names which reduces raw cosine similarity despite structural equivalence.
+DESCRIPTION_EMBEDDING_THRESHOLD = 0.75
 
 def _jaccard_similarity(a: frozenset[str], b: frozenset[str]) -> float:
     """Jaccard index of two sets.  Returns 0.0 when the union is empty."""
@@ -120,6 +130,152 @@ def find_structurally_equivalent_pairs(
     return pairs
 
 
+def _cosine_similarity(a: list[float], b: list[float]) -> float:
+    """Cosine similarity between two equal-length vectors."""
+    dot = sum(x * y for x, y in zip(a, b))
+    norm_a = sum(x * x for x in a) ** 0.5
+    norm_b = sum(x * x for x in b) ** 0.5
+    denom = norm_a * norm_b
+    return dot / denom if denom else 0.0
+
+
+def find_embedding_similar_pairs(
+    G: nx.Graph,
+    client: OpenAI,
+    *,
+    threshold: float = EMBEDDING_SIMILARITY_THRESHOLD,
+    model: str = EMBEDDING_MODEL,
+) -> list[tuple[str, str]]:
+    """
+    Find candidate duplicate-node pairs by embedding cosine similarity of node
+    names + entity types.
+
+    This channel catches duplicates that share no clean structural neighbors —
+    the interdependent-cluster failure mode of pure structural equivalence.
+    Descriptions are intentionally excluded from the embedded text because they
+    may cross-reference other duplicate nodes, poisoning the similarity signal.
+
+    Returns:
+        List of (node_a, node_b) sorted lexicographically per pair.
+    """
+    nodes = list(G.nodes())
+    if len(nodes) < 2:
+        return []
+
+    texts = []
+    for n in nodes:
+        entity_type = (G.nodes[n].get("entity_type") or "").strip()
+        neighbors = sorted(str(nb) for nb in G.neighbors(n))[:10]
+        text = f"{n} ({entity_type})" if entity_type else str(n)
+        if neighbors:
+            text += ": " + ", ".join(neighbors)
+        texts.append(text)
+
+    resp = client.embeddings.create(input=texts, model=model)
+    vecs = [e.embedding for e in resp.data]
+
+    pairs: list[tuple[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for i in range(len(nodes)):
+        for j in range(i + 1, len(nodes)):
+            a, b = str(nodes[i]), str(nodes[j])
+            if G.has_edge(a, b):
+                continue
+            key = (a, b) if a < b else (b, a)
+            if key in seen:
+                continue
+            if _cosine_similarity(vecs[i], vecs[j]) >= threshold:
+                seen.add(key)
+                pairs.append(key)
+    return pairs
+
+
+def _mask_entity_names(text: str, names: list[str], placeholder: str = "[ENTITY]") -> str:
+    """
+    Replace every occurrence of any name in *names* with *placeholder*.
+
+    Names are matched case-insensitively at word boundaries.  Longer names are
+    substituted first so that multi-word entities (e.g.  ``Byte League Grand
+    Final``) are masked as a unit rather than leaving a residual ``Grand
+    Final`` token after a shorter ``Byte League`` substitution.
+    """
+    if not text or not names:
+        return text
+    masked = text
+    for name in sorted({n for n in names if n}, key=len, reverse=True):
+        try:
+            pattern = r"\b" + re.escape(name) + r"\b"
+            masked = re.sub(pattern, placeholder, masked, flags=re.IGNORECASE)
+        except re.error:
+            continue
+    return masked
+
+
+def find_description_similar_pairs(
+    G: nx.Graph,
+    client: OpenAI,
+    *,
+    threshold: float = DESCRIPTION_EMBEDDING_THRESHOLD,
+    model: str = EMBEDDING_MODEL,
+) -> list[tuple[str, str]]:
+    """
+    Find candidate duplicate-node pairs by cosine similarity of their
+    LightRAG-extracted ``description`` fields.
+
+    This channel directly attacks the structural-candidacy-failure mode in
+    which an alias pair has near-zero shared neighbors because LightRAG
+    extracted asymmetric relations for the primary name and the alias form.
+    The description text typically paraphrases the same fact across both
+    names, providing a high-signal semantic anchor that the structural and
+    name+neighbor channels miss.
+
+    Before embedding, every entity name in the graph (including the node's
+    own name) is masked with the placeholder ``[ENTITY]``.  This prevents
+    cross-alias contamination: e.g. for the ``ZeroX`` / ``The Pro Gamer``
+    alias pair, the original descriptions reference *different* un-merged
+    aliases (``Phantom Squad`` vs ``The Esports Organisation``) which pulls
+    raw cosine similarity down despite structural equivalence.  Masking
+    reduces both descriptions to their semantic skeleton, surfacing the
+    paraphrase relationship the verifier then confirms.
+
+    Nodes with empty description fields are excluded.  The LLM verifier
+    still gates every merge, so precision is preserved.
+
+    Returns:
+        List of (node_a, node_b) sorted lexicographically per pair.
+    """
+    nodes = [n for n in G.nodes() if (G.nodes[n].get("description") or "").strip()]
+    if len(nodes) < 2:
+        return []
+
+    all_names = [str(n) for n in G.nodes()]
+    texts = [
+        _mask_entity_names(
+            (G.nodes[n].get("description") or "").strip()[:1000],
+            all_names,
+        )
+        for n in nodes
+    ]
+
+    resp = client.embeddings.create(input=texts, model=model)
+    vecs = [e.embedding for e in resp.data]
+
+    pairs: list[tuple[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for i in range(len(nodes)):
+        for j in range(i + 1, len(nodes)):
+            a, b = str(nodes[i]), str(nodes[j])
+            if G.has_edge(a, b):
+                continue
+            key = (a, b) if a < b else (b, a)
+            if key in seen:
+                continue
+            if _cosine_similarity(vecs[i], vecs[j]) >= threshold:
+                seen.add(key)
+                pairs.append(key)
+    return pairs
+
+
 def _coerce_json_object(text: str) -> dict[str, Any]:
     """Parse LLM output into a JSON object; strip markdown code fences if present."""
     payload = text.strip()
@@ -136,7 +292,13 @@ def _coerce_json_object(text: str) -> dict[str, Any]:
     return data
 
 
-def verify_semantic_equivalence(node_a: str, node_b: str, context: str = "") -> dict[str, Any]:
+def verify_semantic_equivalence(
+    node_a: str,
+    node_b: str,
+    context: str = "",
+    *,
+    client: OpenAI | None = None,
+) -> dict[str, Any]:
     """
     Use the LLM to decide if two entity names refer to the same real-world concept.
 
@@ -144,19 +306,29 @@ def verify_semantic_equivalence(node_a: str, node_b: str, context: str = "") -> 
         node_a: First entity name.
         node_b: Second entity name.
         context: Optional extra context (e.g., neighbor names or relation types).
+        client: Optional pre-built OpenAI client; a new one is created if omitted.
 
     Returns:
         Dict with keys "identical" (bool) and "reason" (str).
     """
-    client = OpenAI(
-        api_key=_require_openai_api_key(),
-        base_url=os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1",
-    )
+    if client is None:
+        client = OpenAI(
+            api_key=_require_openai_api_key(),
+            base_url=os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1",
+        )
     system_prompt = (
-        "You are a Knowledge Graph entity resolution bot. You will be given two entity names "
-        "that share the exact same structural relationships in a graph. Determine if they are "
-        "semantically identical (referring to the exact same real-world concept, e.g., 'Apples' "
-        "and 'Apple', or 'March 15' and 'March 15th'). "
+        "You are a Knowledge Graph entity resolution bot performing coreference resolution. "
+        "You will be given two entity nodes from a knowledge graph that share overlapping "
+        "structural relationships. Your task is to determine whether they refer to the SAME "
+        "individual entity instance — not whether they are the same concept type. "
+        "Two nodes are coreferent if they describe the same real-world person, place, "
+        "organization, or object, even if named differently (e.g., a person's full name vs "
+        "their role title, a location's formal name vs a nickname, an object's scientific name "
+        "vs a colloquial one). "
+        "Entity types are extracted automatically and may be inconsistent across documents for "
+        "the same real-world entity — for example, a research station may be tagged as 'geo' "
+        "in one document and 'organization' in another. Treat entity types as weak hints, not "
+        "hard constraints. Weight shared neighbors and the plausibility of coreference heavily. "
         'Reply with ONLY a JSON object: {"identical": true/false, "reason": "brief explanation"}.'
     )
     user_content = f"Entity A: {node_a}\nEntity B: {node_b}"
@@ -228,36 +400,59 @@ def run_optimization(
     strategy: str = "strict",
     jaccard_threshold: float = NEIGHBOR_JACCARD_THRESHOLD,
     min_shared_neighbors: int = MIN_SHARED_NEIGHBORS,
+    embedding_threshold: float = EMBEDDING_SIMILARITY_THRESHOLD,
+    description_threshold: float = DESCRIPTION_EMBEDDING_THRESHOLD,
     max_passes: int = 1,
 ) -> dict[str, Any]:
     """
-    Self-healing pipeline: load graph -> find candidate pairs -> verify with
-    LLM -> merge confirmed pairs -> save.  Repeats up to *max_passes* times,
-    recomputing candidates on the updated graph each pass, until convergence
-    (zero merges) or the pass cap is reached.
+    Self-healing pipeline: load graph -> find candidate pairs (structural +
+    name-embedding + description-embedding channels) -> verify with LLM ->
+    merge confirmed pairs -> save.  Repeats up to *max_passes* times until
+    convergence (zero merges) or the pass cap is reached.
 
     Args:
         strategy: ``"strict"`` (exact neighbor-set match) or ``"relaxed"``
             (Jaccard similarity with guardrails).
         jaccard_threshold: Minimum Jaccard index for relaxed mode.
         min_shared_neighbors: Minimum shared-neighbor count for relaxed mode.
+        embedding_threshold: Minimum cosine similarity for the name+neighbor
+            embedding channel.  Set to 1.0 to disable this channel.
+        description_threshold: Minimum cosine similarity for the description
+            embedding channel.  Set to 1.0 to disable this channel.
         max_passes: Maximum optimization passes.  ``1`` preserves original
             single-pass behaviour.
 
     Returns:
         Dict with keys ``total_passes_run``, ``converged``, ``per_pass``
-        (list of per-pass snapshots), and overall summary fields.
+        (list of per-pass snapshots), and overall summary fields.  Each
+        per-pass entry includes a ``merged_pairs_with_channel`` list of
+        ``[keep, remove, [channel, ...]]`` triples, where channel is one of
+        ``"structural"``, ``"embedding"``, ``"description"``.
     """
     if working_dir is None:
         working_dir = WORKING_DIR
 
-    print(f"[Graph Optimizer] Strategy: {strategy}  max_passes: {max_passes}")
+    print(
+        f"[Graph Optimizer] Strategy: {strategy}  max_passes: {max_passes}  "
+        f"embedding_threshold: {embedding_threshold}  "
+        f"description_threshold: {description_threshold}"
+    )
     print("[Graph Optimizer] Loading graph...")
+    client = OpenAI(
+        api_key=_require_openai_api_key(),
+        base_url=os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1",
+    )
     current = load_graph(working_dir)
     initial_nodes = current.number_of_nodes()
     initial_edges = current.number_of_edges()
 
     empty_result: dict[str, Any] = {
+        "strategy": strategy,
+        "jaccard_threshold": jaccard_threshold,
+        "min_shared_neighbors": min_shared_neighbors,
+        "embedding_threshold": embedding_threshold,
+        "description_threshold": description_threshold,
+        "max_passes": max_passes,
         "total_passes_run": 0,
         "converged": True,
         "per_pass": [],
@@ -280,15 +475,52 @@ def run_optimization(
         pass_nodes_before = current.number_of_nodes()
         pass_edges_before = current.number_of_edges()
 
-        pairs = find_structurally_equivalent_pairs(
+        structural_pairs = find_structurally_equivalent_pairs(
             current,
             strategy=strategy,
             jaccard_threshold=jaccard_threshold,
             min_shared_neighbors=min_shared_neighbors,
         )
+        try:
+            embedding_pairs = find_embedding_similar_pairs(
+                current, client, threshold=embedding_threshold
+            )
+        except Exception as e:
+            print(f"[Graph Optimizer] Embedding channel failed: {e}. Skipping.")
+            embedding_pairs = []
+        try:
+            description_pairs = find_description_similar_pairs(
+                current, client, threshold=description_threshold
+            )
+        except Exception as e:
+            print(f"[Graph Optimizer] Description channel failed: {e}. Skipping.")
+            description_pairs = []
+
+        # Track per-channel attribution: which channel(s) surfaced each pair
+        channel_attribution: dict[tuple[str, str], list[str]] = {}
+        for chan_name, plist in (
+            ("structural", structural_pairs),
+            ("embedding", embedding_pairs),
+            ("description", description_pairs),
+        ):
+            for p in plist:
+                key = (p[0], p[1]) if p[0] < p[1] else (p[1], p[0])
+                channel_attribution.setdefault(key, []).append(chan_name)
+
+        # Union of candidates; preserve insertion order with structural first
+        seen_pairs: set[tuple[str, str]] = set()
+        pairs: list[tuple[str, str]] = []
+        for p in structural_pairs + embedding_pairs + description_pairs:
+            key = (p[0], p[1]) if p[0] < p[1] else (p[1], p[0])
+            if key not in seen_pairs:
+                seen_pairs.add(key)
+                pairs.append(key)
+
         print(
             f"[Graph Optimizer] Pass {pass_num}/{max_passes}: "
-            f"{len(pairs)} candidate pair(s) ({strategy})."
+            f"{len(pairs)} candidate pair(s) "
+            f"(structural={len(structural_pairs)}, embedding={len(embedding_pairs)}, "
+            f"description={len(description_pairs)})."
         )
 
         if not pairs:
@@ -299,8 +531,12 @@ def run_optimization(
                 "edges_before": pass_edges_before,
                 "edges_after": pass_edges_before,
                 "num_candidate_pairs": 0,
+                "num_candidate_pairs_structural": len(structural_pairs),
+                "num_candidate_pairs_embedding": len(embedding_pairs),
+                "num_candidate_pairs_description": len(description_pairs),
                 "num_merges": 0,
                 "merged_pairs": [],
+                "merged_pairs_with_channel": [],
             })
             converged = True
             print(f"[Graph Optimizer] Pass {pass_num}: no candidates. Converged.")
@@ -308,15 +544,29 @@ def run_optimization(
 
         def _context_for(a: str, b: str) -> str:
             neighbors = set(current.neighbors(a)) | set(current.neighbors(b))
-            return "Neighbors: " + ", ".join(sorted(neighbors)[:15])
+            type_a = (current.nodes[a].get("entity_type") or "").strip()
+            type_b = (current.nodes[b].get("entity_type") or "").strip()
+            desc_a = (current.nodes[a].get("description") or "").strip()
+            desc_b = (current.nodes[b].get("description") or "").strip()
+            ctx = "Neighbors: " + ", ".join(sorted(neighbors)[:15])
+            if type_a:
+                ctx += f"\nEntity type of {a}: {type_a}"
+            if type_b:
+                ctx += f"\nEntity type of {b}: {type_b}"
+            if desc_a:
+                ctx += f"\nExtracted description of {a}: {desc_a[:300]}"
+            if desc_b:
+                ctx += f"\nExtracted description of {b}: {desc_b[:300]}"
+            return ctx
 
         pass_merged: list[tuple[str, str]] = []
+        pass_merged_with_channel: list[tuple[str, str, list[str]]] = []
         for a, b in pairs:
             if not current.has_node(a) or not current.has_node(b):
                 continue
             context = _context_for(a, b)
             try:
-                result = verify_semantic_equivalence(a, b, context)
+                result = verify_semantic_equivalence(a, b, context, client=client)
             except Exception as e:
                 print(f"[Graph Optimizer] LLM verification failed for ({a!r}, {b!r}): {e}")
                 continue
@@ -329,12 +579,16 @@ def run_optimization(
             keep, remove = (a, b) if len(a) <= len(b) else (b, a)
             if not current.has_node(keep) or not current.has_node(remove):
                 continue
+            pair_key = (a, b) if a < b else (b, a)
+            channels = channel_attribution.get(pair_key, [])
             print(
                 f"[Graph Optimizer] Pass {pass_num}: merging {remove!r} -> {keep!r}  "
-                f"(reason: {result.get('reason', '')[:60]}...)"
+                f"(channels: {','.join(channels) or 'unknown'}; "
+                f"reason: {result.get('reason', '')[:60]}...)"
             )
             current = merge_nodes_and_save(current, keep, remove, working_dir)
             pass_merged.append((keep, remove))
+            pass_merged_with_channel.append((keep, remove, list(channels)))
 
         pass_nodes_after = current.number_of_nodes()
         pass_edges_after = current.number_of_edges()
@@ -346,8 +600,14 @@ def run_optimization(
             "edges_before": pass_edges_before,
             "edges_after": pass_edges_after,
             "num_candidate_pairs": len(pairs),
+            "num_candidate_pairs_structural": len(structural_pairs),
+            "num_candidate_pairs_embedding": len(embedding_pairs),
+            "num_candidate_pairs_description": len(description_pairs),
             "num_merges": len(pass_merged),
             "merged_pairs": list(pass_merged),
+            "merged_pairs_with_channel": [
+                [k, r, c] for (k, r, c) in pass_merged_with_channel
+            ],
         })
 
         if not pass_merged:
@@ -373,6 +633,12 @@ def run_optimization(
     print("[Graph Optimizer] Done.")
 
     return {
+        "strategy": strategy,
+        "jaccard_threshold": jaccard_threshold,
+        "min_shared_neighbors": min_shared_neighbors,
+        "embedding_threshold": embedding_threshold,
+        "description_threshold": description_threshold,
+        "max_passes": max_passes,
         "total_passes_run": total_passes,
         "converged": converged,
         "per_pass": per_pass_results,

@@ -1,0 +1,122 @@
+{
+  "timestamp_utc": "2026-04-26T23:56:47.680122+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Esports Championship Final",
+  "metrics": {
+    "nodes_before": 18,
+    "nodes_after": 18,
+    "edges_before": 20,
+    "edges_after": 20,
+    "num_candidate_pairs_before": 6,
+    "num_candidate_pairs_after": 6,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "esports organisation",
+        "phantom squad"
+      ],
+      [
+        "clutch play",
+        "game-winning move"
+      ],
+      [
+        "esports venue",
+        "neon arena"
+      ],
+      [
+        "pro gamer",
+        "zerox"
+      ],
+      [
+        "byte league",
+        "tournament organiser"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Byte League Grand Final",
+        "Phantom Squad"
+      ],
+      [
+        "Byte League",
+        "Rival Team"
+      ],
+      [
+        "Main Stage",
+        "Rival Team"
+      ],
+      [
+        "Casters",
+        "Rival Team"
+      ],
+      [
+        "Rival Team",
+        "The Tournament Organiser"
+      ],
+      [
+        "Main Stage",
+        "The Tournament Organiser"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Byte League Grand Final",
+        "Phantom Squad"
+      ],
+      [
+        "Byte League",
+        "Rival Team"
+      ],
+      [
+        "Main Stage",
+        "Rival Team"
+      ],
+      [
+        "Casters",
+        "Rival Team"
+      ],
+      [
+        "Rival Team",
+        "The Tournament Organiser"
+      ],
+      [
+        "Main Stage",
+        "The Tournament Organiser"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 18,
+      "nodes_after": 18,
+      "edges_before": 20,
+      "edges_after": 20,
+      "num_candidate_pairs": 7,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

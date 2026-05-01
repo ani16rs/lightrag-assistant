@@ -1,0 +1,164 @@
+{
+  "timestamp_utc": "2026-05-01T04:35:08.994411+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Spice Fleet Expedition",
+  "metrics": {
+    "nodes_before": 24,
+    "nodes_after": 23,
+    "edges_before": 25,
+    "edges_after": 25,
+    "num_candidate_pairs_before": 4,
+    "num_candidate_pairs_after": 6,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 4.17
+  },
+  "er_metrics": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "missed_pairs": [
+      [
+        "flagship",
+        "santa fortuna"
+      ],
+      [
+        "colonial viceroy",
+        "governor almeida"
+      ],
+      [
+        "captain reis",
+        "fleet admiral"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Flagship",
+        "Santa Fortuna"
+      ],
+      [
+        "Cape of Storms",
+        "Lisbon Harbour"
+      ],
+      [
+        "Indian Ocean",
+        "Lisbon Harbour"
+      ],
+      [
+        "Cape of Storms",
+        "Indian Ocean"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Flagship",
+        "Santa Fortuna"
+      ],
+      [
+        "Cape of Storms",
+        "Lisbon Harbour"
+      ],
+      [
+        "Indian Ocean",
+        "Lisbon Harbour"
+      ],
+      [
+        "Cape of Storms",
+        "Indian Ocean"
+      ],
+      [
+        "Spice Islands",
+        "Star Charts"
+      ],
+      [
+        "Port on Malabar Coast",
+        "Spice Islands"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Spice Islands",
+        "merged_alias": "Eastern Archipelago"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 24,
+      "nodes_after": 23,
+      "edges_before": 25,
+      "edges_after": 25,
+      "num_candidate_pairs": 35,
+      "num_candidate_pairs_structural": 4,
+      "num_candidate_pairs_embedding": 1,
+      "num_candidate_pairs_description": 33,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Spice Islands",
+          "Eastern Archipelago"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "Spice Islands",
+          "Eastern Archipelago",
+          [
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 23,
+      "nodes_after": 23,
+      "edges_before": 25,
+      "edges_after": 25,
+      "num_candidate_pairs": 32,
+      "num_candidate_pairs_structural": 6,
+      "num_candidate_pairs_embedding": 1,
+      "num_candidate_pairs_description": 28,
+      "num_merges": 0,
+      "merged_pairs": [],
+      "merged_pairs_with_channel": []
+    }
+  ],
+  "channel_metrics": {
+    "tp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 1
+    },
+    "fp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 0
+    },
+    "merges_with_channel": [
+      {
+        "kept_node": "Spice Islands",
+        "merged_alias": "Eastern Archipelago",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": true
+      }
+    ]
+  }
+}

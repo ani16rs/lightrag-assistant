@@ -1,0 +1,223 @@
+{
+  "timestamp_utc": "2026-04-30T04:49:35.254981+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Cricket Test Match Comeback",
+  "metrics": {
+    "nodes_before": 15,
+    "nodes_after": 11,
+    "edges_before": 15,
+    "edges_after": 12,
+    "num_candidate_pairs_before": 2,
+    "num_candidate_pairs_after": 3,
+    "num_merged_pairs": 4,
+    "compression_rate_percent": 26.67
+  },
+  "er_metrics": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.8889,
+    "missed_pairs": [
+      [
+        "emerald lions",
+        "touring side"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Captain Okonkwo",
+        "Emerald Lions"
+      ],
+      [
+        "Dustbowl Grounds",
+        "Rohan Kapoor"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Captain Okonkwo",
+        "Emerald Lions"
+      ],
+      [
+        "Rohan Kapoor",
+        "The Test Venue"
+      ],
+      [
+        "The Touring Side",
+        "Toss"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Captain Okonkwo",
+        "merged_alias": "The Home Skipper"
+      },
+      {
+        "kept_node": "Match-Winning Spell",
+        "merged_alias": "The Decisive Bowling Figures"
+      },
+      {
+        "kept_node": "Rohan Kapoor",
+        "merged_alias": "The All-Rounder"
+      },
+      {
+        "kept_node": "The Test Venue",
+        "merged_alias": "Dustbowl Grounds"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 3,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 15,
+      "nodes_after": 13,
+      "edges_before": 15,
+      "edges_after": 15,
+      "num_candidate_pairs": 18,
+      "num_candidate_pairs_structural": 2,
+      "num_candidate_pairs_embedding": 0,
+      "num_candidate_pairs_description": 16,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "The Test Venue",
+          "Dustbowl Grounds"
+        ],
+        [
+          "Match-Winning Spell",
+          "The Decisive Bowling Figures"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "The Test Venue",
+          "Dustbowl Grounds",
+          [
+            "description"
+          ]
+        ],
+        [
+          "Match-Winning Spell",
+          "The Decisive Bowling Figures",
+          [
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 13,
+      "nodes_after": 11,
+      "edges_before": 15,
+      "edges_after": 12,
+      "num_candidate_pairs": 15,
+      "num_candidate_pairs_structural": 4,
+      "num_candidate_pairs_embedding": 0,
+      "num_candidate_pairs_description": 13,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Captain Okonkwo",
+          "The Home Skipper"
+        ],
+        [
+          "Rohan Kapoor",
+          "The All-Rounder"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "Captain Okonkwo",
+          "The Home Skipper",
+          [
+            "structural",
+            "description"
+          ]
+        ],
+        [
+          "Rohan Kapoor",
+          "The All-Rounder",
+          [
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 11,
+      "nodes_after": 11,
+      "edges_before": 12,
+      "edges_after": 12,
+      "num_candidate_pairs": 9,
+      "num_candidate_pairs_structural": 3,
+      "num_candidate_pairs_embedding": 1,
+      "num_candidate_pairs_description": 7,
+      "num_merges": 0,
+      "merged_pairs": [],
+      "merged_pairs_with_channel": []
+    }
+  ],
+  "channel_metrics": {
+    "tp_by_channel": {
+      "structural": 1,
+      "embedding": 0,
+      "description": 4
+    },
+    "fp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 0
+    },
+    "merges_with_channel": [
+      {
+        "kept_node": "The Test Venue",
+        "merged_alias": "Dustbowl Grounds",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "Match-Winning Spell",
+        "merged_alias": "The Decisive Bowling Figures",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "Captain Okonkwo",
+        "merged_alias": "The Home Skipper",
+        "channels": [
+          "structural",
+          "description"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "Rohan Kapoor",
+        "merged_alias": "The All-Rounder",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": true
+      }
+    ]
+  }
+}

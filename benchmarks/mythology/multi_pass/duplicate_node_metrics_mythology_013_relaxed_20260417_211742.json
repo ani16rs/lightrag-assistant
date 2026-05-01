@@ -1,0 +1,169 @@
+{
+  "timestamp_utc": "2026-04-17T21:17:42.167819+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Quetzalcoatl's Departure",
+  "metrics": {
+    "nodes_before": 20,
+    "nodes_after": 16,
+    "edges_before": 27,
+    "edges_after": 17,
+    "num_candidate_pairs_before": 8,
+    "num_candidate_pairs_after": 2,
+    "num_merged_pairs": 4,
+    "compression_rate_percent": 20.0
+  },
+  "er_metrics": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75,
+    "missed_pairs": [
+      [
+        "great city",
+        "tollan"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "market square",
+        "pyramid temple"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Market Square",
+        "Pyramid Temple"
+      ],
+      [
+        "Pulque",
+        "Pyramid Temple"
+      ],
+      [
+        "Feast",
+        "Tezcatlipoca"
+      ],
+      [
+        "City Gate",
+        "Sacred Vow"
+      ],
+      [
+        "Desert",
+        "Sacred Vow"
+      ],
+      [
+        "City Gate",
+        "Desert"
+      ],
+      [
+        "Eastern Shore",
+        "Sea"
+      ],
+      [
+        "Departure Vessel",
+        "Raft of Serpents"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Market Square",
+        "Pulque"
+      ],
+      [
+        "Feast",
+        "Tezcatlipoca"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Departure Vessel",
+        "merged_alias": "Raft of Serpents"
+      },
+      {
+        "kept_node": "Market Square",
+        "merged_alias": "Pyramid Temple"
+      },
+      {
+        "kept_node": "Quetzalcoatl",
+        "merged_alias": "The Feathered Serpent"
+      },
+      {
+        "kept_node": "Tezcatlipoca",
+        "merged_alias": "The Smoking Mirror"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 4,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 20,
+      "nodes_after": 18,
+      "edges_before": 27,
+      "edges_after": 23,
+      "num_candidate_pairs": 8,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Market Square",
+          "Pyramid Temple"
+        ],
+        [
+          "Departure Vessel",
+          "Raft of Serpents"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 18,
+      "nodes_after": 17,
+      "edges_before": 23,
+      "edges_after": 19,
+      "num_candidate_pairs": 9,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Quetzalcoatl",
+          "The Feathered Serpent"
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 17,
+      "nodes_after": 16,
+      "edges_before": 19,
+      "edges_after": 17,
+      "num_candidate_pairs": 4,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Tezcatlipoca",
+          "The Smoking Mirror"
+        ]
+      ]
+    },
+    {
+      "pass": 4,
+      "nodes_before": 16,
+      "nodes_after": 16,
+      "edges_before": 17,
+      "edges_after": 17,
+      "num_candidate_pairs": 4,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

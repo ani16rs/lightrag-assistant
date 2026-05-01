@@ -1,0 +1,192 @@
+{
+  "timestamp_utc": "2026-04-30T05:52:54.507338+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Esports Championship Final",
+  "metrics": {
+    "nodes_before": 18,
+    "nodes_after": 16,
+    "edges_before": 19,
+    "edges_after": 19,
+    "num_candidate_pairs_before": 3,
+    "num_candidate_pairs_after": 6,
+    "num_merged_pairs": 2,
+    "compression_rate_percent": 11.11
+  },
+  "er_metrics": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 4,
+    "precision": 0.5,
+    "recall": 0.2,
+    "f1": 0.2857,
+    "missed_pairs": [
+      [
+        "esports organisation",
+        "phantom squad"
+      ],
+      [
+        "clutch play",
+        "game-winning move"
+      ],
+      [
+        "pro gamer",
+        "zerox"
+      ],
+      [
+        "byte league",
+        "tournament organiser"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "byte league",
+        "esports organisation"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Casters",
+        "Rival Team"
+      ],
+      [
+        "Byte League",
+        "Rival Team"
+      ],
+      [
+        "Rival Team",
+        "The Tournament Organiser"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "The Pro Gamer",
+        "ZeroX"
+      ],
+      [
+        "Phantom Squad",
+        "The Pro Gamer"
+      ],
+      [
+        "Neon Arena",
+        "The Pro Gamer"
+      ],
+      [
+        "Casters",
+        "Rival Team"
+      ],
+      [
+        "Rival Team",
+        "The Tournament Organiser"
+      ],
+      [
+        "Byte League",
+        "Casters"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Byte League",
+        "merged_alias": "The Esports Organisation"
+      },
+      {
+        "kept_node": "Neon Arena",
+        "merged_alias": "The Esports Venue"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 18,
+      "nodes_after": 16,
+      "edges_before": 19,
+      "edges_after": 19,
+      "num_candidate_pairs": 41,
+      "num_candidate_pairs_structural": 3,
+      "num_candidate_pairs_embedding": 0,
+      "num_candidate_pairs_description": 38,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Neon Arena",
+          "The Esports Venue"
+        ],
+        [
+          "Byte League",
+          "The Esports Organisation"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "Neon Arena",
+          "The Esports Venue",
+          [
+            "description"
+          ]
+        ],
+        [
+          "Byte League",
+          "The Esports Organisation",
+          [
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 16,
+      "nodes_after": 16,
+      "edges_before": 19,
+      "edges_after": 19,
+      "num_candidate_pairs": 43,
+      "num_candidate_pairs_structural": 6,
+      "num_candidate_pairs_embedding": 0,
+      "num_candidate_pairs_description": 42,
+      "num_merges": 0,
+      "merged_pairs": [],
+      "merged_pairs_with_channel": []
+    }
+  ],
+  "channel_metrics": {
+    "tp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 1
+    },
+    "fp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 1
+    },
+    "merges_with_channel": [
+      {
+        "kept_node": "Neon Arena",
+        "merged_alias": "The Esports Venue",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "Byte League",
+        "merged_alias": "The Esports Organisation",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": false
+      }
+    ]
+  }
+}

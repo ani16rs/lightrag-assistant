@@ -1,0 +1,110 @@
+{
+  "timestamp_utc": "2026-04-17T02:16:28.811884+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Anansi and the Story Box",
+  "metrics": {
+    "nodes_before": 29,
+    "nodes_after": 29,
+    "edges_before": 33,
+    "edges_after": 33,
+    "num_candidate_pairs_before": 5,
+    "num_candidate_pairs_after": 5,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "nyame",
+        "sky god"
+      ],
+      [
+        "story box",
+        "wisdom chest"
+      ],
+      [
+        "anansi",
+        "spider trickster"
+      ],
+      [
+        "great serpent",
+        "python onini"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Python Onini",
+        "Story Box"
+      ],
+      [
+        "Hornets",
+        "Silk Thread"
+      ],
+      [
+        "Leopard",
+        "Silk Thread"
+      ],
+      [
+        "Hornets",
+        "Leopard"
+      ],
+      [
+        "Great Serpent",
+        "Wisdom Chest"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Python Onini",
+        "Story Box"
+      ],
+      [
+        "Hornets",
+        "Silk Thread"
+      ],
+      [
+        "Leopard",
+        "Silk Thread"
+      ],
+      [
+        "Hornets",
+        "Leopard"
+      ],
+      [
+        "Great Serpent",
+        "Wisdom Chest"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 29,
+      "nodes_after": 29,
+      "edges_before": 33,
+      "edges_after": 33,
+      "num_candidate_pairs": 6,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

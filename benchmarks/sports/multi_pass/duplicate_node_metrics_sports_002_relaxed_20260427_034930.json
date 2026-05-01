@@ -1,0 +1,90 @@
+{
+  "timestamp_utc": "2026-04-27T03:49:30.720835+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "World Cup Penalty Drama",
+  "metrics": {
+    "nodes_before": 16,
+    "nodes_after": 16,
+    "edges_before": 18,
+    "edges_after": 18,
+    "num_candidate_pairs_before": 2,
+    "num_candidate_pairs_after": 2,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "azuria",
+        "underdog nation"
+      ],
+      [
+        "meridian stadium",
+        "world cup ground"
+      ],
+      [
+        "golden boot",
+        "top scorer award"
+      ],
+      [
+        "captain",
+        "luca ferreira"
+      ],
+      [
+        "rival keeper",
+        "volkov"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Meridian Stadium",
+        "The World Cup Ground"
+      ],
+      [
+        "Final",
+        "Trophy"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Meridian Stadium",
+        "The World Cup Ground"
+      ],
+      [
+        "Final",
+        "Trophy"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 16,
+      "nodes_after": 16,
+      "edges_before": 18,
+      "edges_after": 18,
+      "num_candidate_pairs": 2,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

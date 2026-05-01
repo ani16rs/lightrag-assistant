@@ -1,0 +1,309 @@
+{
+  "timestamp_utc": "2026-05-01T05:35:27.430385+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Royal Observatory Founding",
+  "metrics": {
+    "nodes_before": 24,
+    "nodes_after": 19,
+    "edges_before": 33,
+    "edges_after": 26,
+    "num_candidate_pairs_before": 9,
+    "num_candidate_pairs_after": 9,
+    "num_merged_pairs": 5,
+    "compression_rate_percent": 20.83
+  },
+  "er_metrics": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.6,
+    "recall": 0.75,
+    "f1": 0.6667,
+    "missed_pairs": [
+      [
+        "meridian house",
+        "observatory building"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "brick and copper dome",
+        "observatory building dome"
+      ],
+      [
+        "copper dome",
+        "meridian house dome"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Apprentices",
+        "King Frederick"
+      ],
+      [
+        "Great Telescope",
+        "Meridian House"
+      ],
+      [
+        "Meridian House",
+        "Star Catalogue"
+      ],
+      [
+        "Great Telescope",
+        "Stars"
+      ],
+      [
+        "Great Telescope",
+        "Star Catalogue"
+      ],
+      [
+        "Royal Press",
+        "University Near Capital"
+      ],
+      [
+        "The Observatory Building Desk",
+        "The Patron Monarch"
+      ],
+      [
+        "The Observatory Building Desk",
+        "The Royal Stargazer"
+      ],
+      [
+        "The Celestial Atlas",
+        "The Observatory Building"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Apprentices",
+        "King Frederick"
+      ],
+      [
+        "Brick and Copper Dome",
+        "King Frederick"
+      ],
+      [
+        "King Frederick",
+        "The Observatory Building Desk"
+      ],
+      [
+        "Great Telescope",
+        "Meridian House"
+      ],
+      [
+        "Meridian House",
+        "Star Catalogue"
+      ],
+      [
+        "Meridian House",
+        "The Observatory Building"
+      ],
+      [
+        "Great Telescope",
+        "Star Catalogue"
+      ],
+      [
+        "Great Telescope",
+        "The Observatory Building"
+      ],
+      [
+        "Star Catalogue",
+        "The Observatory Building"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Astronomer Halley",
+        "merged_alias": "The Royal Stargazer"
+      },
+      {
+        "kept_node": "Brick and Copper Dome",
+        "merged_alias": "The Observatory Building Dome"
+      },
+      {
+        "kept_node": "Copper Dome",
+        "merged_alias": "Meridian House Dome"
+      },
+      {
+        "kept_node": "King Frederick",
+        "merged_alias": "The Patron Monarch"
+      },
+      {
+        "kept_node": "Star Catalogue",
+        "merged_alias": "The Celestial Atlas"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 3,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 24,
+      "nodes_after": 21,
+      "edges_before": 33,
+      "edges_after": 31,
+      "num_candidate_pairs": 29,
+      "num_candidate_pairs_structural": 9,
+      "num_candidate_pairs_embedding": 4,
+      "num_candidate_pairs_description": 20,
+      "num_merges": 3,
+      "merged_pairs": [
+        [
+          "Copper Dome",
+          "Meridian House Dome"
+        ],
+        [
+          "Brick and Copper Dome",
+          "The Observatory Building Dome"
+        ],
+        [
+          "Astronomer Halley",
+          "The Royal Stargazer"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "Copper Dome",
+          "Meridian House Dome",
+          [
+            "embedding",
+            "description"
+          ]
+        ],
+        [
+          "Brick and Copper Dome",
+          "The Observatory Building Dome",
+          [
+            "embedding",
+            "description"
+          ]
+        ],
+        [
+          "Astronomer Halley",
+          "The Royal Stargazer",
+          [
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 21,
+      "nodes_after": 19,
+      "edges_before": 31,
+      "edges_after": 26,
+      "num_candidate_pairs": 23,
+      "num_candidate_pairs_structural": 9,
+      "num_candidate_pairs_embedding": 0,
+      "num_candidate_pairs_description": 15,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Star Catalogue",
+          "The Celestial Atlas"
+        ],
+        [
+          "King Frederick",
+          "The Patron Monarch"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "Star Catalogue",
+          "The Celestial Atlas",
+          [
+            "structural"
+          ]
+        ],
+        [
+          "King Frederick",
+          "The Patron Monarch",
+          [
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 19,
+      "nodes_after": 19,
+      "edges_before": 26,
+      "edges_after": 26,
+      "num_candidate_pairs": 19,
+      "num_candidate_pairs_structural": 9,
+      "num_candidate_pairs_embedding": 0,
+      "num_candidate_pairs_description": 11,
+      "num_merges": 0,
+      "merged_pairs": [],
+      "merged_pairs_with_channel": []
+    }
+  ],
+  "channel_metrics": {
+    "tp_by_channel": {
+      "structural": 1,
+      "embedding": 0,
+      "description": 2
+    },
+    "fp_by_channel": {
+      "structural": 0,
+      "embedding": 2,
+      "description": 2
+    },
+    "merges_with_channel": [
+      {
+        "kept_node": "Copper Dome",
+        "merged_alias": "Meridian House Dome",
+        "channels": [
+          "embedding",
+          "description"
+        ],
+        "is_true_positive": false
+      },
+      {
+        "kept_node": "Brick and Copper Dome",
+        "merged_alias": "The Observatory Building Dome",
+        "channels": [
+          "embedding",
+          "description"
+        ],
+        "is_true_positive": false
+      },
+      {
+        "kept_node": "Astronomer Halley",
+        "merged_alias": "The Royal Stargazer",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "Star Catalogue",
+        "merged_alias": "The Celestial Atlas",
+        "channels": [
+          "structural"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "King Frederick",
+        "merged_alias": "The Patron Monarch",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": true
+      }
+    ]
+  }
+}

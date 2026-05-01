@@ -1,0 +1,138 @@
+{
+  "timestamp_utc": "2026-04-27T04:50:27.322156+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Gymnastics Floor Routine",
+  "metrics": {
+    "nodes_before": 17,
+    "nodes_after": 17,
+    "edges_before": 24,
+    "edges_after": 24,
+    "num_candidate_pairs_before": 8,
+    "num_candidate_pairs_after": 8,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "competition hall",
+        "starlight gymnasium"
+      ],
+      [
+        "constellation tumble",
+        "signature move"
+      ],
+      [
+        "elena sato",
+        "floor specialist"
+      ],
+      [
+        "judge panel",
+        "scoring committee"
+      ],
+      [
+        "elite competition",
+        "national gymnastics gala"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Elena Sato",
+        "National Gymnastics Gala"
+      ],
+      [
+        "Floor",
+        "Gold"
+      ],
+      [
+        "National Gymnastics Gala",
+        "Starlight Gymnasium"
+      ],
+      [
+        "Floor Specialist",
+        "Starlight Gymnasium"
+      ],
+      [
+        "Judge Panel",
+        "National Gymnastics Gala"
+      ],
+      [
+        "Floor Specialist",
+        "National Gymnastics Gala"
+      ],
+      [
+        "Execution Score",
+        "Gold"
+      ],
+      [
+        "The Scoring Committee",
+        "The Signature Move"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Elena Sato",
+        "National Gymnastics Gala"
+      ],
+      [
+        "Floor",
+        "Gold"
+      ],
+      [
+        "National Gymnastics Gala",
+        "Starlight Gymnasium"
+      ],
+      [
+        "Floor Specialist",
+        "Starlight Gymnasium"
+      ],
+      [
+        "Judge Panel",
+        "National Gymnastics Gala"
+      ],
+      [
+        "Floor Specialist",
+        "National Gymnastics Gala"
+      ],
+      [
+        "Execution Score",
+        "Gold"
+      ],
+      [
+        "The Scoring Committee",
+        "The Signature Move"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 17,
+      "nodes_after": 17,
+      "edges_before": 24,
+      "edges_after": 24,
+      "num_candidate_pairs": 8,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

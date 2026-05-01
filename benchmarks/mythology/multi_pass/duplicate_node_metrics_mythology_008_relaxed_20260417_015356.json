@@ -1,0 +1,165 @@
+{
+  "timestamp_utc": "2026-04-17T01:53:56.474587+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Jade Emperor's Trial",
+  "metrics": {
+    "nodes_before": 21,
+    "nodes_after": 18,
+    "edges_before": 27,
+    "edges_after": 21,
+    "num_candidate_pairs_before": 6,
+    "num_candidate_pairs_after": 4,
+    "num_merged_pairs": 3,
+    "compression_rate_percent": 14.29
+  },
+  "er_metrics": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.6667,
+    "recall": 0.5,
+    "f1": 0.5714,
+    "missed_pairs": [
+      [
+        "heavenly ruler",
+        "jade emperor"
+      ],
+      [
+        "five elements mountain",
+        "stone prison"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "cave",
+        "cave on flower fruit mountain"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Buddha",
+        "Heaven Gate"
+      ],
+      [
+        "Heaven Gate",
+        "Palm Contest"
+      ],
+      [
+        "Heaven Gate",
+        "Heavenly Ruler"
+      ],
+      [
+        "Buddha",
+        "Celestial Army"
+      ],
+      [
+        "Celestial Army",
+        "Five Elements Mountain"
+      ],
+      [
+        "Heavenly Ruler",
+        "Palm Contest"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Heaven Gate",
+        "Heavenly Ruler"
+      ],
+      [
+        "Buddha",
+        "Celestial Army"
+      ],
+      [
+        "Celestial Army",
+        "Five Elements Mountain"
+      ],
+      [
+        "Heavenly Ruler",
+        "Palm Contest"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Cave",
+        "merged_alias": "Cave on Flower Fruit Mountain"
+      },
+      {
+        "kept_node": "Iron Staff",
+        "merged_alias": "Celestial Weapon"
+      },
+      {
+        "kept_node": "Sun Wukong",
+        "merged_alias": "Monkey King"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 4,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 21,
+      "nodes_after": 20,
+      "edges_before": 27,
+      "edges_after": 24,
+      "num_candidate_pairs": 7,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Sun Wukong",
+          "Monkey King"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 20,
+      "nodes_after": 19,
+      "edges_before": 24,
+      "edges_after": 22,
+      "num_candidate_pairs": 7,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Iron Staff",
+          "Celestial Weapon"
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 19,
+      "nodes_after": 18,
+      "edges_before": 22,
+      "edges_after": 21,
+      "num_candidate_pairs": 6,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Cave",
+          "Cave on Flower Fruit Mountain"
+        ]
+      ]
+    },
+    {
+      "pass": 4,
+      "nodes_before": 18,
+      "nodes_after": 18,
+      "edges_before": 21,
+      "edges_after": 21,
+      "num_candidate_pairs": 5,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "timestamp_utc": "2026-04-26T22:49:10.754420+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Rugby Cup Final",
+  "metrics": {
+    "nodes_before": 17,
+    "nodes_after": 16,
+    "edges_before": 21,
+    "edges_after": 19,
+    "num_candidate_pairs_before": 5,
+    "num_candidate_pairs_after": 4,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 5.88
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "cup holders",
+        "ironside rfc"
+      ],
+      [
+        "coach maguire",
+        "mastermind"
+      ],
+      [
+        "ashford park",
+        "national stadium"
+      ],
+      [
+        "callum byrne",
+        "fly-half"
+      ],
+      [
+        "drop goal",
+        "winning kick"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "fly-half",
+        "mastermind"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Callum Byrne",
+        "Cup Final"
+      ],
+      [
+        "Callum Byrne",
+        "Coach Maguire"
+      ],
+      [
+        "Drop Goal",
+        "Ironside RFC"
+      ],
+      [
+        "The Fly-Half",
+        "The Mastermind"
+      ],
+      [
+        "The Trophy",
+        "The Winning Kick"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Callum Byrne",
+        "Cup Final"
+      ],
+      [
+        "Callum Byrne",
+        "Coach Maguire"
+      ],
+      [
+        "Drop Goal",
+        "Ironside RFC"
+      ],
+      [
+        "The Trophy",
+        "The Winning Kick"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "The Fly-Half",
+        "merged_alias": "The Mastermind"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 17,
+      "nodes_after": 16,
+      "edges_before": 21,
+      "edges_after": 19,
+      "num_candidate_pairs": 5,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "The Fly-Half",
+          "The Mastermind"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 16,
+      "nodes_after": 16,
+      "edges_before": 19,
+      "edges_after": 19,
+      "num_candidate_pairs": 4,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

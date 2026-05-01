@@ -1,0 +1,111 @@
+{
+  "timestamp_utc": "2026-04-17T23:09:45.802982+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Gymnastics Floor Routine",
+  "metrics": {
+    "nodes_before": 15,
+    "nodes_after": 14,
+    "edges_before": 18,
+    "edges_after": 16,
+    "num_candidate_pairs_before": 2,
+    "num_candidate_pairs_after": 1,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 6.67
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "competition hall",
+        "starlight gymnasium"
+      ],
+      [
+        "constellation tumble",
+        "signature move"
+      ],
+      [
+        "judge panel",
+        "scoring committee"
+      ],
+      [
+        "elite competition",
+        "national gymnastics gala"
+      ],
+      [
+        "elena sato",
+        "floor specialist"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "execution score",
+        "signature move"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Coach",
+        "The Scoring Committee"
+      ],
+      [
+        "Execution Score",
+        "The Signature Move"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Coach",
+        "The Scoring Committee"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Execution Score",
+        "merged_alias": "The Signature Move"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 15,
+      "nodes_after": 14,
+      "edges_before": 18,
+      "edges_after": 16,
+      "num_candidate_pairs": 4,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Execution Score",
+          "The Signature Move"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 14,
+      "nodes_after": 14,
+      "edges_before": 16,
+      "edges_after": 16,
+      "num_candidate_pairs": 2,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

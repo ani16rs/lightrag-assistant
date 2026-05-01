@@ -1,0 +1,86 @@
+{
+  "timestamp_utc": "2026-04-27T04:45:08.530567+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Ice Hockey Trade Deadline",
+  "metrics": {
+    "nodes_before": 14,
+    "nodes_after": 14,
+    "edges_before": 13,
+    "edges_after": 13,
+    "num_candidate_pairs_before": 2,
+    "num_candidate_pairs_after": 2,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "jake thornton",
+        "star centre"
+      ],
+      [
+        "blockbuster deal",
+        "trade package"
+      ],
+      [
+        "northwind blades",
+        "selling franchise"
+      ],
+      [
+        "contending club",
+        "glacier city bears"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Draft Picks",
+        "Jake Thornton"
+      ],
+      [
+        "Glacier City Bears",
+        "Northwind Blades"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Draft Picks",
+        "Jake Thornton"
+      ],
+      [
+        "Glacier City Bears",
+        "Northwind Blades"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 14,
+      "nodes_after": 14,
+      "edges_before": 13,
+      "edges_after": 13,
+      "num_candidate_pairs": 2,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

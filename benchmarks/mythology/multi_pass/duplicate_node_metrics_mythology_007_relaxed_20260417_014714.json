@@ -1,0 +1,141 @@
+{
+  "timestamp_utc": "2026-04-17T01:47:14.461903+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Abduction of Sita",
+  "metrics": {
+    "nodes_before": 28,
+    "nodes_after": 26,
+    "edges_before": 29,
+    "edges_after": 29,
+    "num_candidate_pairs_before": 4,
+    "num_candidate_pairs_after": 4,
+    "num_merged_pairs": 2,
+    "compression_rate_percent": 7.14
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "exiled prince",
+        "rama"
+      ],
+      [
+        "captive queen",
+        "sita"
+      ],
+      [
+        "hanuman",
+        "monkey warrior"
+      ],
+      [
+        "demon fortress",
+        "lanka"
+      ],
+      [
+        "demon king",
+        "ravana"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "celestial arrow"
+      ],
+      [
+        "forest of dandaka"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Hanuman",
+        "Ravana"
+      ],
+      [
+        "Bridge",
+        "Lakshmana"
+      ],
+      [
+        "The Demon Fortress",
+        "The Exiled Prince"
+      ],
+      [
+        "The Demon King",
+        "The Monkey Warrior"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Hanuman",
+        "Ravana"
+      ],
+      [
+        "Bridge",
+        "Lakshmana"
+      ],
+      [
+        "The Demon Fortress",
+        "The Exiled Prince"
+      ],
+      [
+        "The Demon King",
+        "The Monkey Warrior"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Celestial Arrow",
+        "merged_alias": "The Celestial Arrow"
+      },
+      {
+        "kept_node": "Forest Of Dandaka",
+        "merged_alias": "Forest of Dandaka"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 28,
+      "nodes_after": 26,
+      "edges_before": 29,
+      "edges_after": 29,
+      "num_candidate_pairs": 6,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Forest Of Dandaka",
+          "Forest of Dandaka"
+        ],
+        [
+          "Celestial Arrow",
+          "The Celestial Arrow"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 26,
+      "nodes_after": 26,
+      "edges_before": 29,
+      "edges_after": 29,
+      "num_candidate_pairs": 4,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

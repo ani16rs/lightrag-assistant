@@ -1,0 +1,137 @@
+{
+  "timestamp_utc": "2026-04-17T00:05:52.658640+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Colony Ship Mutiny",
+  "metrics": {
+    "nodes_before": 21,
+    "nodes_after": 19,
+    "edges_before": 26,
+    "edges_after": 19,
+    "num_candidate_pairs_before": 8,
+    "num_candidate_pairs_after": 1,
+    "num_merged_pairs": 2,
+    "compression_rate_percent": 9.52
+  },
+  "er_metrics": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6667,
+    "missed_pairs": [
+      [
+        "cryo level",
+        "stasis deck"
+      ],
+      [
+        "colony vessel",
+        "genesis ark"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Chief Scientist",
+        "Dr. Okafor"
+      ],
+      [
+        "Bridge",
+        "Distress Signal"
+      ],
+      [
+        "Crew",
+        "Life Support"
+      ],
+      [
+        "Airlock Controls",
+        "Life Support"
+      ],
+      [
+        "Life Support",
+        "Spare Parts"
+      ],
+      [
+        "Airlock Controls",
+        "Crew"
+      ],
+      [
+        "Crew",
+        "Spare Parts"
+      ],
+      [
+        "Airlock Controls",
+        "Spare Parts"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Bridge",
+        "Diversion"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Captain Voss",
+        "merged_alias": "Ship Commander"
+      },
+      {
+        "kept_node": "Dr. Okafor",
+        "merged_alias": "Chief Scientist"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 3,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 21,
+      "nodes_after": 20,
+      "edges_before": 26,
+      "edges_after": 22,
+      "num_candidate_pairs": 8,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Dr. Okafor",
+          "Chief Scientist"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 20,
+      "nodes_after": 19,
+      "edges_before": 22,
+      "edges_after": 19,
+      "num_candidate_pairs": 3,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Captain Voss",
+          "Ship Commander"
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 19,
+      "nodes_after": 19,
+      "edges_before": 19,
+      "edges_after": 19,
+      "num_candidate_pairs": 1,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

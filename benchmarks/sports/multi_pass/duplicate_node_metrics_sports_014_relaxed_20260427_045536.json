@@ -1,0 +1,134 @@
+{
+  "timestamp_utc": "2026-04-27T04:55:36.683690+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Sailing Regatta Finish",
+  "metrics": {
+    "nodes_before": 15,
+    "nodes_after": 15,
+    "edges_before": 24,
+    "edges_after": 24,
+    "num_candidate_pairs_before": 8,
+    "num_candidate_pairs_after": 8,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "nadia holm",
+        "skipper"
+      ],
+      [
+        "cape regatta",
+        "ocean race"
+      ],
+      [
+        "aurora sailing club",
+        "home syndicate"
+      ],
+      [
+        "racing yacht",
+        "windchaser"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Aurora Sailing Club",
+        "The Skipper"
+      ],
+      [
+        "Cape Regatta",
+        "The Racing Yacht"
+      ],
+      [
+        "Cape Regatta",
+        "The Ocean Race"
+      ],
+      [
+        "Finish Line",
+        "Storm"
+      ],
+      [
+        "Finish Line",
+        "Harbor"
+      ],
+      [
+        "Shore Team",
+        "Trophy Dinner"
+      ],
+      [
+        "Harbor",
+        "The Skipper"
+      ],
+      [
+        "The Ocean Race",
+        "The Racing Yacht"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Aurora Sailing Club",
+        "The Skipper"
+      ],
+      [
+        "Cape Regatta",
+        "The Racing Yacht"
+      ],
+      [
+        "Cape Regatta",
+        "The Ocean Race"
+      ],
+      [
+        "Finish Line",
+        "Storm"
+      ],
+      [
+        "Finish Line",
+        "Harbor"
+      ],
+      [
+        "Shore Team",
+        "Trophy Dinner"
+      ],
+      [
+        "Harbor",
+        "The Skipper"
+      ],
+      [
+        "The Ocean Race",
+        "The Racing Yacht"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 15,
+      "nodes_after": 15,
+      "edges_before": 24,
+      "edges_after": 24,
+      "num_candidate_pairs": 8,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

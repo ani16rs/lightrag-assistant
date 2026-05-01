@@ -1,0 +1,208 @@
+{
+  "timestamp_utc": "2026-05-01T00:33:52.935706+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Mind Upload Dilemma",
+  "metrics": {
+    "nodes_before": 21,
+    "nodes_after": 20,
+    "edges_before": 32,
+    "edges_after": 32,
+    "num_candidate_pairs_before": 9,
+    "num_candidate_pairs_after": 12,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 4.76
+  },
+  "er_metrics": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "missed_pairs": [
+      [
+        "digital afterlife",
+        "elysium server"
+      ],
+      [
+        "neural bridge",
+        "upload interface"
+      ],
+      [
+        "neuroscientist",
+        "professor kade"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Elysium Server",
+        "Professor Kade"
+      ],
+      [
+        "Human Brain",
+        "Research Lab"
+      ],
+      [
+        "Research Lab",
+        "Scanner Pod"
+      ],
+      [
+        "Human Brain",
+        "Scanner Pod"
+      ],
+      [
+        "Ethics Board",
+        "Scanner Pod"
+      ],
+      [
+        "Scanner Pod",
+        "The Neuroscientist"
+      ],
+      [
+        "Scanner Pod",
+        "The Digital Afterlife"
+      ],
+      [
+        "The Upload Interface",
+        "Volunteer"
+      ],
+      [
+        "The Digital Afterlife",
+        "The Neuroscientist"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Elysium Server",
+        "Professor Kade"
+      ],
+      [
+        "Neural Bridge",
+        "The Upload Interface"
+      ],
+      [
+        "Human Brain",
+        "Research Lab"
+      ],
+      [
+        "Research Lab",
+        "Scanner Pod"
+      ],
+      [
+        "Human Brain",
+        "Scanner Pod"
+      ],
+      [
+        "Elysium Server",
+        "The Neuroscientist"
+      ],
+      [
+        "Ethics Board",
+        "Scanner Pod"
+      ],
+      [
+        "Scanner Pod",
+        "The Neuroscientist"
+      ],
+      [
+        "Scanner Pod",
+        "The Digital Afterlife"
+      ],
+      [
+        "Ethics Board",
+        "Volunteer"
+      ],
+      [
+        "The Upload Interface",
+        "Volunteer"
+      ],
+      [
+        "The Digital Afterlife",
+        "The Neuroscientist"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Ethics Board",
+        "merged_alias": "The Oversight Council"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 21,
+      "nodes_after": 20,
+      "edges_before": 32,
+      "edges_after": 32,
+      "num_candidate_pairs": 15,
+      "num_candidate_pairs_structural": 9,
+      "num_candidate_pairs_embedding": 1,
+      "num_candidate_pairs_description": 8,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Ethics Board",
+          "The Oversight Council"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "Ethics Board",
+          "The Oversight Council",
+          [
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 20,
+      "nodes_after": 20,
+      "edges_before": 32,
+      "edges_after": 32,
+      "num_candidate_pairs": 18,
+      "num_candidate_pairs_structural": 12,
+      "num_candidate_pairs_embedding": 1,
+      "num_candidate_pairs_description": 8,
+      "num_merges": 0,
+      "merged_pairs": [],
+      "merged_pairs_with_channel": []
+    }
+  ],
+  "channel_metrics": {
+    "tp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 1
+    },
+    "fp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 0
+    },
+    "merges_with_channel": [
+      {
+        "kept_node": "Ethics Board",
+        "merged_alias": "The Oversight Council",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": true
+      }
+    ]
+  }
+}

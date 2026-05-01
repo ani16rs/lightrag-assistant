@@ -1,0 +1,334 @@
+{
+  "timestamp_utc": "2026-05-01T00:49:18.034787+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Alien Signal Decryption",
+  "metrics": {
+    "nodes_before": 26,
+    "nodes_after": 22,
+    "edges_before": 40,
+    "edges_after": 28,
+    "num_candidate_pairs_before": 23,
+    "num_candidate_pairs_after": 12,
+    "num_merged_pairs": 4,
+    "compression_rate_percent": 15.38
+  },
+  "er_metrics": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75,
+    "missed_pairs": [
+      [
+        "black mesa bunker",
+        "secure facility"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "second signal echo",
+        "signal echo"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Signal Echo",
+        "The Alien Transmission"
+      ],
+      [
+        "Andromeda Sector",
+        "Military Liaison"
+      ],
+      [
+        "Andromeda Sector",
+        "Star Map"
+      ],
+      [
+        "Andromeda Sector",
+        "Mathematical Sequence"
+      ],
+      [
+        "Andromeda Sector",
+        "The Radio Telescope"
+      ],
+      [
+        "Dr. Amara Johal",
+        "The Lead Cryptographer"
+      ],
+      [
+        "Deepwell Array Control Room",
+        "Military Liaison"
+      ],
+      [
+        "Committee",
+        "Deepwell Array Control Room"
+      ],
+      [
+        "Briefing Room",
+        "Deepwell Array Control Room"
+      ],
+      [
+        "Decryption Lab",
+        "Military Liaison"
+      ],
+      [
+        "Military Liaison",
+        "Star Map"
+      ],
+      [
+        "Mathematical Sequence",
+        "Military Liaison"
+      ],
+      [
+        "Committee",
+        "Military Liaison"
+      ],
+      [
+        "Briefing Room",
+        "Military Liaison"
+      ],
+      [
+        "Military Liaison",
+        "Reply"
+      ],
+      [
+        "Intelligent Origin",
+        "Military Liaison"
+      ],
+      [
+        "Decryption Lab",
+        "Reply"
+      ],
+      [
+        "Mathematical Sequence",
+        "Star Map"
+      ],
+      [
+        "Committee",
+        "Star Map"
+      ],
+      [
+        "Committee",
+        "Mathematical Sequence"
+      ],
+      [
+        "Committee",
+        "Intelligent Origin"
+      ],
+      [
+        "Reply",
+        "The Alien Transmission"
+      ],
+      [
+        "Reply",
+        "Second Alien Transmission"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Andromeda Sector",
+        "Deepwell Array"
+      ],
+      [
+        "Reply",
+        "Signal Echo"
+      ],
+      [
+        "Deepwell Array Control Room",
+        "Military Liaison"
+      ],
+      [
+        "Committee",
+        "Deepwell Array Control Room"
+      ],
+      [
+        "Briefing Room",
+        "Deepwell Array Control Room"
+      ],
+      [
+        "Deepwell Array Control Room",
+        "Intelligent Origin"
+      ],
+      [
+        "Committee",
+        "Military Liaison"
+      ],
+      [
+        "Briefing Room",
+        "Military Liaison"
+      ],
+      [
+        "Intelligent Origin",
+        "Military Liaison"
+      ],
+      [
+        "Committee",
+        "Intelligent Origin"
+      ],
+      [
+        "Briefing Room",
+        "Intelligent Origin"
+      ],
+      [
+        "Reply",
+        "Second Alien Transmission"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Deepwell Array",
+        "merged_alias": "The Radio Telescope"
+      },
+      {
+        "kept_node": "Dr. Amara Johal",
+        "merged_alias": "The Lead Cryptographer"
+      },
+      {
+        "kept_node": "Signal Echo",
+        "merged_alias": "Second Signal Echo"
+      },
+      {
+        "kept_node": "Signal Echo",
+        "merged_alias": "The Alien Transmission"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 26,
+      "nodes_after": 22,
+      "edges_before": 40,
+      "edges_after": 28,
+      "num_candidate_pairs": 39,
+      "num_candidate_pairs_structural": 23,
+      "num_candidate_pairs_embedding": 3,
+      "num_candidate_pairs_description": 21,
+      "num_merges": 4,
+      "merged_pairs": [
+        [
+          "Signal Echo",
+          "The Alien Transmission"
+        ],
+        [
+          "Dr. Amara Johal",
+          "The Lead Cryptographer"
+        ],
+        [
+          "Deepwell Array",
+          "The Radio Telescope"
+        ],
+        [
+          "Signal Echo",
+          "Second Signal Echo"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "Signal Echo",
+          "The Alien Transmission",
+          [
+            "structural",
+            "description"
+          ]
+        ],
+        [
+          "Dr. Amara Johal",
+          "The Lead Cryptographer",
+          [
+            "structural",
+            "description"
+          ]
+        ],
+        [
+          "Deepwell Array",
+          "The Radio Telescope",
+          [
+            "description"
+          ]
+        ],
+        [
+          "Signal Echo",
+          "Second Signal Echo",
+          [
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 22,
+      "nodes_after": 22,
+      "edges_before": 28,
+      "edges_after": 28,
+      "num_candidate_pairs": 41,
+      "num_candidate_pairs_structural": 12,
+      "num_candidate_pairs_embedding": 2,
+      "num_candidate_pairs_description": 30,
+      "num_merges": 0,
+      "merged_pairs": [],
+      "merged_pairs_with_channel": []
+    }
+  ],
+  "channel_metrics": {
+    "tp_by_channel": {
+      "structural": 2,
+      "embedding": 0,
+      "description": 3
+    },
+    "fp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 1
+    },
+    "merges_with_channel": [
+      {
+        "kept_node": "Signal Echo",
+        "merged_alias": "The Alien Transmission",
+        "channels": [
+          "structural",
+          "description"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "Dr. Amara Johal",
+        "merged_alias": "The Lead Cryptographer",
+        "channels": [
+          "structural",
+          "description"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "Deepwell Array",
+        "merged_alias": "The Radio Telescope",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "Signal Echo",
+        "merged_alias": "Second Signal Echo",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": false
+      }
+    ]
+  }
+}

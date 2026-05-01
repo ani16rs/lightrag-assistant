@@ -1,0 +1,106 @@
+{
+  "timestamp_utc": "2026-04-15T16:27:10.033839+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Greenfield Mayoral Election",
+  "metrics": {
+    "nodes_before": 15,
+    "nodes_after": 15,
+    "edges_before": 16,
+    "edges_after": 16,
+    "num_candidate_pairs_before": 4,
+    "num_candidate_pairs_after": 4,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "city leader",
+        "mayor whitfield"
+      ],
+      [
+        "new policy",
+        "reform bill"
+      ],
+      [
+        "greenfield gazette",
+        "local newspaper"
+      ],
+      [
+        "challenger",
+        "clara voss"
+      ],
+      [
+        "central square",
+        "downtown plaza"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Clara Voss",
+        "Mayor Whitfield"
+      ],
+      [
+        "Greenfield Gazette",
+        "Reform Bill"
+      ],
+      [
+        "City Leader",
+        "The Challenger"
+      ],
+      [
+        "Local Newspaper",
+        "New Policy"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Clara Voss",
+        "Mayor Whitfield"
+      ],
+      [
+        "Greenfield Gazette",
+        "Reform Bill"
+      ],
+      [
+        "City Leader",
+        "The Challenger"
+      ],
+      [
+        "Local Newspaper",
+        "New Policy"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.5,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 15,
+      "nodes_after": 15,
+      "edges_before": 16,
+      "edges_after": 16,
+      "num_candidate_pairs": 4,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

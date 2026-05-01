@@ -1,0 +1,155 @@
+{
+  "timestamp_utc": "2026-04-15T16:55:27.875018+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Greenfield Mayoral Election",
+  "metrics": {
+    "nodes_before": 15,
+    "nodes_after": 14,
+    "edges_before": 20,
+    "edges_after": 18,
+    "num_candidate_pairs_before": 8,
+    "num_candidate_pairs_after": 6,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 6.67
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "city leader",
+        "mayor whitfield"
+      ],
+      [
+        "greenfield gazette",
+        "local newspaper"
+      ],
+      [
+        "central square",
+        "downtown plaza"
+      ],
+      [
+        "new policy",
+        "reform bill"
+      ],
+      [
+        "challenger",
+        "clara voss"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "greenfield",
+        "rally"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Clara Voss",
+        "Mayor Whitfield"
+      ],
+      [
+        "Greenfield Gazette",
+        "Reform Bill"
+      ],
+      [
+        "Central Square",
+        "Downtown Plaza"
+      ],
+      [
+        "Greenfield",
+        "Rally"
+      ],
+      [
+        "Greenfield",
+        "Voters"
+      ],
+      [
+        "Rally",
+        "Voters"
+      ],
+      [
+        "City Leader",
+        "The Challenger"
+      ],
+      [
+        "Local Newspaper",
+        "New Policy"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Clara Voss",
+        "Mayor Whitfield"
+      ],
+      [
+        "Greenfield Gazette",
+        "Reform Bill"
+      ],
+      [
+        "Central Square",
+        "Downtown Plaza"
+      ],
+      [
+        "Rally",
+        "Voters"
+      ],
+      [
+        "City Leader",
+        "The Challenger"
+      ],
+      [
+        "Local Newspaper",
+        "New Policy"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Rally",
+        "merged_alias": "Greenfield"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.4,
+    "min_shared_neighbors": 1
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 15,
+      "nodes_after": 14,
+      "edges_before": 20,
+      "edges_after": 18,
+      "num_candidate_pairs": 8,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Rally",
+          "Greenfield"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 14,
+      "nodes_after": 14,
+      "edges_before": 18,
+      "edges_after": 18,
+      "num_candidate_pairs": 6,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

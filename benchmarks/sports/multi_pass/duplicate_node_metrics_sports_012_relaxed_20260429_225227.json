@@ -1,0 +1,103 @@
+{
+  "timestamp_utc": "2026-04-29T22:52:27.417930+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Ice Hockey Trade Deadline",
+  "metrics": {
+    "nodes_before": 13,
+    "nodes_after": 13,
+    "edges_before": 11,
+    "edges_after": 11,
+    "num_candidate_pairs_before": 2,
+    "num_candidate_pairs_after": 2,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "jake thornton",
+        "star centre"
+      ],
+      [
+        "blockbuster deal",
+        "trade package"
+      ],
+      [
+        "northwind blades",
+        "selling franchise"
+      ],
+      [
+        "contending club",
+        "glacier city bears"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Draft Picks",
+        "General Manager"
+      ],
+      [
+        "The Blockbuster Deal",
+        "Trade Package"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Draft Picks",
+        "General Manager"
+      ],
+      [
+        "The Blockbuster Deal",
+        "Trade Package"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 13,
+      "nodes_after": 13,
+      "edges_before": 11,
+      "edges_after": 11,
+      "num_candidate_pairs": 4,
+      "num_candidate_pairs_structural": 2,
+      "num_candidate_pairs_embedding": 1,
+      "num_candidate_pairs_description": 2,
+      "num_merges": 0,
+      "merged_pairs": [],
+      "merged_pairs_with_channel": []
+    }
+  ],
+  "channel_metrics": {
+    "tp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 0
+    },
+    "fp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 0
+    },
+    "merges_with_channel": []
+  }
+}

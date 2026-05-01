@@ -1,0 +1,228 @@
+{
+  "timestamp_utc": "2026-04-17T20:29:51.925815+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Theft of Mjolnir",
+  "metrics": {
+    "nodes_before": 23,
+    "nodes_after": 18,
+    "edges_before": 37,
+    "edges_after": 25,
+    "num_candidate_pairs_before": 14,
+    "num_candidate_pairs_after": 9,
+    "num_merged_pairs": 5,
+    "compression_rate_percent": 21.74
+  },
+  "er_metrics": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8,
+    "missed_pairs": [
+      [
+        "bridal gift",
+        "freya's necklace"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "hall of asgard"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Loki",
+        "Mjolnir"
+      ],
+      [
+        "Freya's Necklace",
+        "Mjolnir"
+      ],
+      [
+        "Freya",
+        "Loki"
+      ],
+      [
+        "Freya's Necklace",
+        "Loki"
+      ],
+      [
+        "Loki",
+        "Trickster"
+      ],
+      [
+        "Falcon Cloak",
+        "Jotunheim"
+      ],
+      [
+        "Asgard",
+        "Jotunheim"
+      ],
+      [
+        "Asgard",
+        "Falcon Cloak"
+      ],
+      [
+        "Falcon Cloak",
+        "Frost Giant King"
+      ],
+      [
+        "Freya",
+        "Trickster"
+      ],
+      [
+        "Asgard",
+        "Thrym"
+      ],
+      [
+        "Feast Hall",
+        "Freya's Necklace"
+      ],
+      [
+        "Feast Hall",
+        "Veil"
+      ],
+      [
+        "Trickster",
+        "War Hammer"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Loki",
+        "Mjolnir"
+      ],
+      [
+        "Freya's Necklace",
+        "Mjolnir"
+      ],
+      [
+        "Freya",
+        "Loki"
+      ],
+      [
+        "Feast Hall",
+        "Loki"
+      ],
+      [
+        "Freya's Necklace",
+        "Loki"
+      ],
+      [
+        "Falcon Cloak",
+        "Thrym"
+      ],
+      [
+        "Asgard",
+        "Thrym"
+      ],
+      [
+        "Feast Hall",
+        "Freya's Necklace"
+      ],
+      [
+        "Asgard",
+        "Feast Hall"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Hall Of Asgard",
+        "merged_alias": "Hall of Asgard"
+      },
+      {
+        "kept_node": "Loki",
+        "merged_alias": "Trickster"
+      },
+      {
+        "kept_node": "Mjolnir",
+        "merged_alias": "War Hammer"
+      },
+      {
+        "kept_node": "Thor",
+        "merged_alias": "Thunder God"
+      },
+      {
+        "kept_node": "Thrym",
+        "merged_alias": "Frost Giant King"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 4,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 23,
+      "nodes_after": 21,
+      "edges_before": 37,
+      "edges_after": 34,
+      "num_candidate_pairs": 15,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Loki",
+          "Trickster"
+        ],
+        [
+          "Hall Of Asgard",
+          "Hall of Asgard"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 21,
+      "nodes_after": 20,
+      "edges_before": 34,
+      "edges_after": 31,
+      "num_candidate_pairs": 10,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Thor",
+          "Thunder God"
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 20,
+      "nodes_after": 18,
+      "edges_before": 31,
+      "edges_after": 25,
+      "num_candidate_pairs": 13,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Mjolnir",
+          "War Hammer"
+        ],
+        [
+          "Thrym",
+          "Frost Giant King"
+        ]
+      ]
+    },
+    {
+      "pass": 4,
+      "nodes_before": 18,
+      "nodes_after": 18,
+      "edges_before": 25,
+      "edges_after": 25,
+      "num_candidate_pairs": 9,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

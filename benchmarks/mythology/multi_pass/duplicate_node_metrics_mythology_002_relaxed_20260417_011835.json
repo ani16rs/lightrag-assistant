@@ -1,0 +1,147 @@
+{
+  "timestamp_utc": "2026-04-17T01:18:35.259978+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Labyrinth of Crete",
+  "metrics": {
+    "nodes_before": 23,
+    "nodes_after": 21,
+    "edges_before": 29,
+    "edges_after": 26,
+    "num_candidate_pairs_before": 7,
+    "num_candidate_pairs_after": 5,
+    "num_merged_pairs": 2,
+    "compression_rate_percent": 8.7
+  },
+  "er_metrics": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.5,
+    "recall": 0.25,
+    "f1": 0.3333,
+    "missed_pairs": [
+      [
+        "bull monster",
+        "minotaur"
+      ],
+      [
+        "athenian prince",
+        "theseus"
+      ],
+      [
+        "labyrinth",
+        "underground maze"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "king minos",
+        "minos"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Gate of Labyrinth",
+        "Theseus"
+      ],
+      [
+        "Athens",
+        "Tributes"
+      ],
+      [
+        "King Minos",
+        "Thread"
+      ],
+      [
+        "Gate of Labyrinth",
+        "Palace at Knossos"
+      ],
+      [
+        "Ariadne",
+        "Labyrinth"
+      ],
+      [
+        "Ariadne",
+        "Cretan Princess"
+      ],
+      [
+        "Centre of Labyrinth",
+        "Minotaur"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Gate of Labyrinth",
+        "Theseus"
+      ],
+      [
+        "Athens",
+        "Tributes"
+      ],
+      [
+        "Gate of Labyrinth",
+        "Palace at Knossos"
+      ],
+      [
+        "Ariadne",
+        "Labyrinth"
+      ],
+      [
+        "Centre of Labyrinth",
+        "Minotaur"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Ariadne",
+        "merged_alias": "Cretan Princess"
+      },
+      {
+        "kept_node": "Minos",
+        "merged_alias": "King Minos"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 23,
+      "nodes_after": 21,
+      "edges_before": 29,
+      "edges_after": 26,
+      "num_candidate_pairs": 9,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Ariadne",
+          "Cretan Princess"
+        ],
+        [
+          "Minos",
+          "King Minos"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 21,
+      "nodes_after": 21,
+      "edges_before": 26,
+      "edges_after": 26,
+      "num_candidate_pairs": 6,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

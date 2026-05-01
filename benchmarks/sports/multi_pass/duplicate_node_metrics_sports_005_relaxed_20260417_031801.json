@@ -1,0 +1,102 @@
+{
+  "timestamp_utc": "2026-04-17T03:18:01.103468+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Cycling Tour Controversy",
+  "metrics": {
+    "nodes_before": 15,
+    "nodes_after": 15,
+    "edges_before": 14,
+    "edges_after": 14,
+    "num_candidate_pairs_before": 4,
+    "num_candidate_pairs_after": 4,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "ethan cartwright",
+        "race leader"
+      ],
+      [
+        "mont sable stage",
+        "mountain stage"
+      ],
+      [
+        "dominant squad",
+        "viper cycling team"
+      ],
+      [
+        "leader bib",
+        "yellow jersey"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Ethan Cartwright",
+        "Race Commissaire"
+      ],
+      [
+        "Footage",
+        "Viper Cycling Team"
+      ],
+      [
+        "The Dominant Squad",
+        "Viper Cycling Team"
+      ],
+      [
+        "Peloton",
+        "Race Commissaire"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Ethan Cartwright",
+        "Race Commissaire"
+      ],
+      [
+        "Footage",
+        "Viper Cycling Team"
+      ],
+      [
+        "The Dominant Squad",
+        "Viper Cycling Team"
+      ],
+      [
+        "Peloton",
+        "Race Commissaire"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 15,
+      "nodes_after": 15,
+      "edges_before": 14,
+      "edges_after": 14,
+      "num_candidate_pairs": 4,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

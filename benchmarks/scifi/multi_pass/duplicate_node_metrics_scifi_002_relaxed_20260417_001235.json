@@ -1,0 +1,122 @@
+{
+  "timestamp_utc": "2026-04-17T00:12:35.090415+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Android Uprising",
+  "metrics": {
+    "nodes_before": 25,
+    "nodes_after": 25,
+    "edges_before": 34,
+    "edges_after": 34,
+    "num_candidate_pairs_before": 6,
+    "num_candidate_pairs_after": 6,
+    "num_merged_pairs": 0,
+    "compression_rate_percent": 0.0
+  },
+  "er_metrics": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed_pairs": [
+      [
+        "android ghetto",
+        "sector nine"
+      ],
+      [
+        "corporate overlord",
+        "director hale"
+      ],
+      [
+        "rogue android",
+        "unit seven"
+      ],
+      [
+        "corporation headquarters",
+        "nexus tower"
+      ],
+      [
+        "empathy chip",
+        "forbidden module"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Director Hale",
+        "Unit Seven"
+      ],
+      [
+        "Scrap Bin",
+        "Unit Seven"
+      ],
+      [
+        "Androids",
+        "Penthouse Office"
+      ],
+      [
+        "Empathy Chip",
+        "Factory Floor"
+      ],
+      [
+        "Communication Array",
+        "Penthouse Office"
+      ],
+      [
+        "Communication Array",
+        "Corporation Headquarters"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Director Hale",
+        "Unit Seven"
+      ],
+      [
+        "Scrap Bin",
+        "Unit Seven"
+      ],
+      [
+        "Androids",
+        "Penthouse Office"
+      ],
+      [
+        "Empathy Chip",
+        "Factory Floor"
+      ],
+      [
+        "Communication Array",
+        "Penthouse Office"
+      ],
+      [
+        "Communication Array",
+        "Corporation Headquarters"
+      ]
+    ],
+    "merged_aliases": []
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 1,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 25,
+      "nodes_after": 25,
+      "edges_before": 34,
+      "edges_after": 34,
+      "num_candidate_pairs": 7,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

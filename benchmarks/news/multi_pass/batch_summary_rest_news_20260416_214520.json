@@ -1,0 +1,72 @@
+[
+  {
+    "item": "news_001",
+    "exit_code": 1,
+    "parse_error": true
+  },
+  {
+    "item": "news_002",
+    "exit_code": 1,
+    "parse_error": true
+  },
+  {
+    "item": "news_004",
+    "exit_code": 1,
+    "parse_error": true
+  },
+  {
+    "item": "news_005",
+    "exit_code": 1,
+    "parse_error": true
+  },
+  {
+    "item": "news_006",
+    "exit_code": 1,
+    "parse_error": true
+  },
+  {
+    "item": "news_007",
+    "exit_code": 1,
+    "parse_error": true
+  },
+  {
+    "item": "news_008",
+    "exit_code": 1,
+    "parse_error": true
+  },
+  {
+    "item": "news_009",
+    "exit_code": 1,
+    "parse_error": true
+  },
+  {
+    "item": "news_010",
+    "exit_code": 1,
+    "parse_error": true
+  },
+  {
+    "item": "news_011",
+    "exit_code": 1,
+    "parse_error": true
+  },
+  {
+    "item": "news_012",
+    "exit_code": 1,
+    "parse_error": true
+  },
+  {
+    "item": "news_013",
+    "exit_code": 1,
+    "parse_error": true
+  },
+  {
+    "item": "news_014",
+    "exit_code": 1,
+    "parse_error": true
+  },
+  {
+    "item": "news_015",
+    "exit_code": 1,
+    "parse_error": true
+  }
+]

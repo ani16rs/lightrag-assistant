@@ -1,0 +1,142 @@
+{
+  "timestamp_utc": "2026-04-27T04:09:03.632093+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Basketball Draft Night",
+  "metrics": {
+    "nodes_before": 16,
+    "nodes_after": 15,
+    "edges_before": 24,
+    "edges_after": 22,
+    "num_candidate_pairs_before": 8,
+    "num_candidate_pairs_after": 5,
+    "num_merged_pairs": 1,
+    "compression_rate_percent": 6.25
+  },
+  "er_metrics": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.2,
+    "f1": 0.3333,
+    "missed_pairs": [
+      [
+        "crestview condors",
+        "franchise team"
+      ],
+      [
+        "coach ballard",
+        "head coach"
+      ],
+      [
+        "max deal",
+        "rookie contract"
+      ],
+      [
+        "home court",
+        "skyline arena"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Crestview Condors",
+        "Jaylen Odom"
+      ],
+      [
+        "Jaylen Odom",
+        "The Number One Pick"
+      ],
+      [
+        "Crestview Condors",
+        "Skyline Arena"
+      ],
+      [
+        "Draft Night",
+        "Jersey"
+      ],
+      [
+        "Draft Night",
+        "Rookie Contract Signing"
+      ],
+      [
+        "Rookie Contract",
+        "The Max Deal"
+      ],
+      [
+        "Agent",
+        "Front Office"
+      ],
+      [
+        "The Franchise Team",
+        "The Head Coach"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Crestview Condors",
+        "Skyline Arena"
+      ],
+      [
+        "Draft Night",
+        "Rookie Contract Signing"
+      ],
+      [
+        "Rookie Contract",
+        "The Max Deal"
+      ],
+      [
+        "Agent",
+        "Front Office"
+      ],
+      [
+        "The Franchise Team",
+        "The Head Coach"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Jaylen Odom",
+        "merged_alias": "The Number One Pick"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 16,
+      "nodes_after": 15,
+      "edges_before": 24,
+      "edges_after": 22,
+      "num_candidate_pairs": 8,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Jaylen Odom",
+          "The Number One Pick"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 15,
+      "nodes_after": 15,
+      "edges_before": 22,
+      "edges_after": 22,
+      "num_candidate_pairs": 5,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

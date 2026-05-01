@@ -1,0 +1,157 @@
+{
+  "timestamp_utc": "2026-04-27T03:55:05.440399+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Marathon World Record",
+  "metrics": {
+    "nodes_before": 16,
+    "nodes_after": 13,
+    "edges_before": 26,
+    "edges_after": 17,
+    "num_candidate_pairs_before": 11,
+    "num_candidate_pairs_after": 2,
+    "num_merged_pairs": 3,
+    "compression_rate_percent": 18.75
+  },
+  "er_metrics": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.8571,
+    "missed_pairs": [
+      [
+        "peak athletics",
+        "shoe sponsor"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Amina Bekele",
+        "The Record Breaker"
+      ],
+      [
+        "Pace Group",
+        "Starting Line"
+      ],
+      [
+        "Starting Line",
+        "Trackside"
+      ],
+      [
+        "Starting Line",
+        "World Record"
+      ],
+      [
+        "Medal Ceremony",
+        "Starting Line"
+      ],
+      [
+        "Finish Line",
+        "Starting Line"
+      ],
+      [
+        "Silver City Marathon",
+        "The Premier Race"
+      ],
+      [
+        "Pace Group",
+        "Trackside"
+      ],
+      [
+        "Pace Group",
+        "World Record"
+      ],
+      [
+        "Trackside",
+        "World Record"
+      ],
+      [
+        "Finish Line",
+        "Medal Ceremony"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Finish Line",
+        "Starting Line"
+      ],
+      [
+        "Peak Athletics",
+        "Shoe Sponsor"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Amina Bekele",
+        "merged_alias": "The Record Breaker"
+      },
+      {
+        "kept_node": "Coach Dietrich",
+        "merged_alias": "The Head Trainer"
+      },
+      {
+        "kept_node": "The Premier Race",
+        "merged_alias": "Silver City Marathon"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 3,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 16,
+      "nodes_after": 14,
+      "edges_before": 26,
+      "edges_after": 19,
+      "num_candidate_pairs": 11,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Amina Bekele",
+          "The Record Breaker"
+        ],
+        [
+          "The Premier Race",
+          "Silver City Marathon"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 14,
+      "nodes_after": 13,
+      "edges_before": 19,
+      "edges_after": 17,
+      "num_candidate_pairs": 3,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Coach Dietrich",
+          "The Head Trainer"
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 13,
+      "nodes_after": 13,
+      "edges_before": 17,
+      "edges_after": 17,
+      "num_candidate_pairs": 2,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

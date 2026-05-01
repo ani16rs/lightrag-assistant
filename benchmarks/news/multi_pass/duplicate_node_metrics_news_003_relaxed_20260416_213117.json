@@ -1,0 +1,182 @@
+{
+  "timestamp_utc": "2026-04-16T21:31:17.511640+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Arctic Research Discovery",
+  "metrics": {
+    "nodes_before": 13,
+    "nodes_after": 9,
+    "edges_before": 24,
+    "edges_after": 16,
+    "num_candidate_pairs_before": 8,
+    "num_candidate_pairs_after": 8,
+    "num_merged_pairs": 4,
+    "compression_rate_percent": 30.77
+  },
+  "er_metrics": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75,
+    "missed_pairs": [
+      [
+        "polar institute",
+        "research agency"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "expedition team",
+        "grant committee"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Dr. Emil Soren",
+        "Polar Institute"
+      ],
+      [
+        "Dr. Emil Soren",
+        "The Lead Researcher"
+      ],
+      [
+        "Frostholm Station",
+        "Ice Core Sample"
+      ],
+      [
+        "Arctic Circle",
+        "The Frozen Specimen"
+      ],
+      [
+        "Expedition Team",
+        "Grant Committee"
+      ],
+      [
+        "Grant Committee",
+        "The Frozen Specimen"
+      ],
+      [
+        "Climate Data",
+        "The Arctic Lab"
+      ],
+      [
+        "The Lead Researcher",
+        "The Research Agency"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Dr. Emil Soren",
+        "Polar Institute"
+      ],
+      [
+        "Dr. Emil Soren",
+        "The Research Agency"
+      ],
+      [
+        "Arctic Circle",
+        "Ice Core Sample"
+      ],
+      [
+        "Polar Institute",
+        "The Research Agency"
+      ],
+      [
+        "Expedition Team",
+        "Ice Core Sample"
+      ],
+      [
+        "Climate Data",
+        "University"
+      ],
+      [
+        "Climate Data",
+        "The Arctic Lab"
+      ],
+      [
+        "The Arctic Lab",
+        "University"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Dr. Emil Soren",
+        "merged_alias": "The Lead Researcher"
+      },
+      {
+        "kept_node": "Expedition Team",
+        "merged_alias": "Grant Committee"
+      },
+      {
+        "kept_node": "Ice Core Sample",
+        "merged_alias": "The Frozen Specimen"
+      },
+      {
+        "kept_node": "The Arctic Lab",
+        "merged_alias": "Frostholm Station"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 1
+  },
+  "max_passes": 5,
+  "total_passes_run": 3,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 13,
+      "nodes_after": 11,
+      "edges_before": 24,
+      "edges_after": 21,
+      "num_candidate_pairs": 8,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Dr. Emil Soren",
+          "The Lead Researcher"
+        ],
+        [
+          "Expedition Team",
+          "Grant Committee"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 11,
+      "nodes_after": 9,
+      "edges_before": 21,
+      "edges_after": 16,
+      "num_candidate_pairs": 12,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "The Arctic Lab",
+          "Frostholm Station"
+        ],
+        [
+          "Ice Core Sample",
+          "The Frozen Specimen"
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 9,
+      "nodes_after": 9,
+      "edges_before": 16,
+      "edges_after": 16,
+      "num_candidate_pairs": 8,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

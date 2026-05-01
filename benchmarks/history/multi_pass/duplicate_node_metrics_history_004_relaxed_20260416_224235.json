@@ -1,0 +1,166 @@
+{
+  "timestamp_utc": "2026-04-16T22:42:35.025992+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "The Printing Press Revolution",
+  "metrics": {
+    "nodes_before": 30,
+    "nodes_after": 28,
+    "edges_before": 39,
+    "edges_after": 33,
+    "num_candidate_pairs_before": 12,
+    "num_candidate_pairs_after": 7,
+    "num_merged_pairs": 2,
+    "compression_rate_percent": 6.67
+  },
+  "er_metrics": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6667,
+    "missed_pairs": [
+      [
+        "bishop hartmann",
+        "church censor"
+      ],
+      [
+        "master aldric voss",
+        "master printer"
+      ]
+    ],
+    "spurious_merges": []
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Iron Press",
+        "The Printing Machine"
+      ],
+      [
+        "Apprentices",
+        "Reform Ideas"
+      ],
+      [
+        "Apprentices",
+        "Guards"
+      ],
+      [
+        "Apprentices",
+        "Cellar"
+      ],
+      [
+        "Apprentices",
+        "Neighbouring Towns"
+      ],
+      [
+        "First Broadsheet",
+        "The Forbidden Publication"
+      ],
+      [
+        "Neighbouring Towns",
+        "Reform Ideas"
+      ],
+      [
+        "Market Square",
+        "Townspeople"
+      ],
+      [
+        "Bishop Hartmann",
+        "Townspeople"
+      ],
+      [
+        "Arrest of Master Aldric Voss",
+        "Cathedral"
+      ],
+      [
+        "Cellar",
+        "Guards"
+      ],
+      [
+        "The Church Censor",
+        "The Printing Machine"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Iron Press",
+        "The Church Censor"
+      ],
+      [
+        "Apprentices",
+        "The Master Printer"
+      ],
+      [
+        "First Broadsheet",
+        "Guards"
+      ],
+      [
+        "Market Square",
+        "Townspeople"
+      ],
+      [
+        "Bishop Hartmann",
+        "Townspeople"
+      ],
+      [
+        "Bishop Hartmann",
+        "The Church Censor"
+      ],
+      [
+        "Arrest of Master Aldric Voss",
+        "Cathedral"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "First Broadsheet",
+        "merged_alias": "The Forbidden Publication"
+      },
+      {
+        "kept_node": "Iron Press",
+        "merged_alias": "The Printing Machine"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 2,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 30,
+      "nodes_after": 28,
+      "edges_before": 39,
+      "edges_after": 33,
+      "num_candidate_pairs": 12,
+      "num_merges": 2,
+      "merged_pairs": [
+        [
+          "Iron Press",
+          "The Printing Machine"
+        ],
+        [
+          "First Broadsheet",
+          "The Forbidden Publication"
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 28,
+      "nodes_after": 28,
+      "edges_before": 33,
+      "edges_after": 33,
+      "num_candidate_pairs": 8,
+      "num_merges": 0,
+      "merged_pairs": []
+    }
+  ]
+}

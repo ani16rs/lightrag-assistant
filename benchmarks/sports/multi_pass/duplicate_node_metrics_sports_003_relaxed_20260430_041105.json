@@ -1,0 +1,241 @@
+{
+  "timestamp_utc": "2026-04-30T04:11:05.375331+00:00",
+  "mode": "forced",
+  "strategy": "relaxed",
+  "working_dir": "./rag_storage",
+  "dataset": "Marathon World Record",
+  "metrics": {
+    "nodes_before": 15,
+    "nodes_after": 12,
+    "edges_before": 18,
+    "edges_after": 12,
+    "num_candidate_pairs_before": 7,
+    "num_candidate_pairs_after": 1,
+    "num_merged_pairs": 3,
+    "compression_rate_percent": 20.0
+  },
+  "er_metrics": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.6667,
+    "recall": 0.5,
+    "f1": 0.5714,
+    "missed_pairs": [
+      [
+        "premier race",
+        "silver city marathon"
+      ],
+      [
+        "coach dietrich",
+        "head trainer"
+      ]
+    ],
+    "spurious_merges": [
+      [
+        "medal ceremony",
+        "press conference"
+      ]
+    ]
+  },
+  "details": {
+    "candidate_pairs_before": [
+      [
+        "Amina Bekele",
+        "The Record Breaker"
+      ],
+      [
+        "Pace Group",
+        "Starting Line"
+      ],
+      [
+        "Starting Line",
+        "World Record"
+      ],
+      [
+        "Finish Line",
+        "Starting Line"
+      ],
+      [
+        "Pace Group",
+        "World Record"
+      ],
+      [
+        "Finish Line",
+        "Pace Group"
+      ],
+      [
+        "Finish Line",
+        "World Record"
+      ]
+    ],
+    "candidate_pairs_after": [
+      [
+        "Peak Athletics",
+        "The Head Trainer"
+      ]
+    ],
+    "merged_aliases": [
+      {
+        "kept_node": "Amina Bekele",
+        "merged_alias": "The Record Breaker"
+      },
+      {
+        "kept_node": "Medal Ceremony",
+        "merged_alias": "Press Conference"
+      },
+      {
+        "kept_node": "Peak Athletics",
+        "merged_alias": "The Shoe Sponsor"
+      }
+    ]
+  },
+  "relaxed_params": {
+    "jaccard_threshold": 0.3,
+    "min_shared_neighbors": 2
+  },
+  "max_passes": 5,
+  "total_passes_run": 4,
+  "converged": true,
+  "per_pass": [
+    {
+      "pass": 1,
+      "nodes_before": 15,
+      "nodes_after": 14,
+      "edges_before": 18,
+      "edges_after": 14,
+      "num_candidate_pairs": 18,
+      "num_candidate_pairs_structural": 7,
+      "num_candidate_pairs_embedding": 3,
+      "num_candidate_pairs_description": 14,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Amina Bekele",
+          "The Record Breaker"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "Amina Bekele",
+          "The Record Breaker",
+          [
+            "structural",
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 2,
+      "nodes_before": 14,
+      "nodes_after": 13,
+      "edges_before": 14,
+      "edges_after": 14,
+      "num_candidate_pairs": 34,
+      "num_candidate_pairs_structural": 1,
+      "num_candidate_pairs_embedding": 1,
+      "num_candidate_pairs_description": 34,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Medal Ceremony",
+          "Press Conference"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "Medal Ceremony",
+          "Press Conference",
+          [
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 3,
+      "nodes_before": 13,
+      "nodes_after": 12,
+      "edges_before": 14,
+      "edges_after": 12,
+      "num_candidate_pairs": 23,
+      "num_candidate_pairs_structural": 4,
+      "num_candidate_pairs_embedding": 3,
+      "num_candidate_pairs_description": 21,
+      "num_merges": 1,
+      "merged_pairs": [
+        [
+          "Peak Athletics",
+          "The Shoe Sponsor"
+        ]
+      ],
+      "merged_pairs_with_channel": [
+        [
+          "Peak Athletics",
+          "The Shoe Sponsor",
+          [
+            "structural",
+            "embedding",
+            "description"
+          ]
+        ]
+      ]
+    },
+    {
+      "pass": 4,
+      "nodes_before": 12,
+      "nodes_after": 12,
+      "edges_before": 12,
+      "edges_after": 12,
+      "num_candidate_pairs": 18,
+      "num_candidate_pairs_structural": 1,
+      "num_candidate_pairs_embedding": 2,
+      "num_candidate_pairs_description": 17,
+      "num_merges": 0,
+      "merged_pairs": [],
+      "merged_pairs_with_channel": []
+    }
+  ],
+  "channel_metrics": {
+    "tp_by_channel": {
+      "structural": 2,
+      "embedding": 1,
+      "description": 2
+    },
+    "fp_by_channel": {
+      "structural": 0,
+      "embedding": 0,
+      "description": 1
+    },
+    "merges_with_channel": [
+      {
+        "kept_node": "Amina Bekele",
+        "merged_alias": "The Record Breaker",
+        "channels": [
+          "structural",
+          "description"
+        ],
+        "is_true_positive": true
+      },
+      {
+        "kept_node": "Medal Ceremony",
+        "merged_alias": "Press Conference",
+        "channels": [
+          "description"
+        ],
+        "is_true_positive": false
+      },
+      {
+        "kept_node": "Peak Athletics",
+        "merged_alias": "The Shoe Sponsor",
+        "channels": [
+          "structural",
+          "embedding",
+          "description"
+        ],
+        "is_true_positive": true
+      }
+    ]
+  }
+}
